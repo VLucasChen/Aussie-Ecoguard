@@ -1,0 +1,968 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Transform: AWS::Serverless-2016-10-31
+Description: Aussie EcoGuard - AWS core (Cognito auth, REST API, media storage, file metadata)
+
+Parameters:
+  StageName:
+    Type: String
+    Default: dev
+  AllowedOrigin:
+    Type: String
+    # The only web origin that browsers may call the API from. There is no wildcard.
+    # The default is the Vercel-hosted web UI, so a deploy that omits this parameter keeps it;
+    # pass AllowedOrigin=http://localhost:5173 to work against a local dev server instead.
+    Default: https://fit-3184-aussie-eco-guard.vercel.app
+    AllowedPattern: "^https?://[A-Za-z0-9.-]+(:[0-9]+)?$"
+    ConstraintDescription: an exact origin such as https://ecoguard.vercel.app (no "*", path or trailing slash)
+    Description: Web origin allowed by CORS (same value as ALLOWED_ORIGIN on the Cloud Run services).
+
+  DetectorUrl:
+    Type: String
+    # Set this to your deployed detector (see docs/deployment.md). Left empty, the tagger skips
+    # every file and leaves it PENDING. Keep it in samconfig.toml or pass it on every deploy.
+    Default: ""
+    Description: HTTPS URL of the Cloud Run detector service (empty skips tagging).
+
+Globals:
+  Function:
+    Runtime: python3.12
+    Architectures: [arm64]
+    Timeout: 10
+    MemorySize: 256
+    Layers: [!Ref CommonLayer]
+    Environment:
+      Variables:
+        ALLOWED_ORIGIN: !Ref AllowedOrigin
+        # Users' time zone for "yesterday" in the chatbot; Lex is told the same zone.
+        TIME_ZONE: Australia/Melbourne
+
+Resources:
+  # ------------------------------------------------------------------ auth
+  UserPool:
+    Type: AWS::Cognito::UserPool
+    Properties:
+      UserPoolName: !Sub ecoguard-${StageName}-users
+      UsernameAttributes: [email]
+      AutoVerifiedAttributes: [email]
+      Schema:
+        - { Name: email, AttributeDataType: String, Required: true, Mutable: true }
+        - { Name: given_name, AttributeDataType: String, Required: true, Mutable: true }
+        - { Name: family_name, AttributeDataType: String, Required: true, Mutable: true }
+      AdminCreateUserConfig:
+        # Accounts are created only by the sign-up function, so every new user
+        # receives a temporary password by email (spec section 3).
+        AllowAdminCreateUserOnly: true
+        InviteMessageTemplate:
+          EmailSubject: Your Aussie EcoGuard account
+          EmailMessage: >-
+            Welcome to Aussie EcoGuard. Your username is {username} and your temporary
+            password is {####}. Sign in to choose your own password and verify your email.
+      Policies:
+        PasswordPolicy:
+          MinimumLength: 8
+          RequireLowercase: true
+          RequireUppercase: true
+          RequireNumbers: true
+          RequireSymbols: false
+          TemporaryPasswordValidityDays: 7
+      AccountRecoverySetting:
+        RecoveryMechanisms:
+          - { Name: verified_email, Priority: 1 }
+
+  UserPoolClient:
+    Type: AWS::Cognito::UserPoolClient
+    Properties:
+      UserPoolId: !Ref UserPool
+      ClientName: !Sub ecoguard-${StageName}-web
+      GenerateSecret: false
+      ExplicitAuthFlows: [ALLOW_USER_SRP_AUTH, ALLOW_REFRESH_TOKEN_AUTH]
+      PreventUserExistenceErrors: ENABLED
+      EnableTokenRevocation: true
+      # Short-lived tokens: the API Gateway authorizer checks signature and expiry only,
+      # so a signed-out ID token stays usable until it expires.
+      IdTokenValidity: 15
+      AccessTokenValidity: 15
+      RefreshTokenValidity: 7
+      TokenValidityUnits: { IdToken: minutes, AccessToken: minutes, RefreshToken: days }
+
+  # Machine-to-machine access from AWS Lambda to the Google Cloud services
+  # (OAuth 2.0 client credentials). Cloud Run verifies these tokens with the pool's JWKS.
+  UserPoolDomain:
+    Type: AWS::Cognito::UserPoolDomain
+    Properties:
+      UserPoolId: !Ref UserPool
+      Domain: !Sub ecoguard-${StageName}-${AWS::AccountId}
+
+  MlResourceServer:
+    Type: AWS::Cognito::UserPoolResourceServer
+    Properties:
+      UserPoolId: !Ref UserPool
+      Identifier: ecoguard-ml
+      Name: Aussie EcoGuard ML services
+      Scopes:
+        - ScopeName: detect
+          ScopeDescription: Call the Google Cloud detector service
+
+  MachineClient:
+    Type: AWS::Cognito::UserPoolClient
+    DependsOn: MlResourceServer
+    Properties:
+      UserPoolId: !Ref UserPool
+      ClientName: !Sub ecoguard-${StageName}-machine
+      # The secret is never stored: functions read it with DescribeUserPoolClient at runtime.
+      GenerateSecret: true
+      AllowedOAuthFlowsUserPoolClient: true
+      AllowedOAuthFlows: [client_credentials]
+      AllowedOAuthScopes: [ecoguard-ml/detect]
+      SupportedIdentityProviders: [COGNITO]
+      AccessTokenValidity: 60
+      TokenValidityUnits: { AccessToken: minutes }
+
+  # ------------------------------------------------------------------ API
+  Api:
+    Type: AWS::Serverless::Api
+    Properties:
+      StageName: !Ref StageName
+      Cors:
+        AllowOrigin: !Sub "'${AllowedOrigin}'"
+        AllowHeaders: "'Content-Type,Authorization'"
+        AllowMethods: "'GET,POST,DELETE,OPTIONS'"
+      Auth:
+        # Every route needs a Cognito ID token unless it opts out (only /signup does).
+        DefaultAuthorizer: CognitoAuthorizer
+        AddDefaultAuthorizerToCorsPreflight: false
+        Authorizers:
+          CognitoAuthorizer:
+            UserPoolArn: !GetAtt UserPool.Arn
+      GatewayResponses:
+        DEFAULT_4XX:
+          ResponseParameters:
+            Headers:
+              Access-Control-Allow-Origin: !Sub "'${AllowedOrigin}'"
+        DEFAULT_5XX:
+          ResponseParameters:
+            Headers:
+              Access-Control-Allow-Origin: !Sub "'${AllowedOrigin}'"
+      MethodSettings:
+        - ResourcePath: "/*"
+          HttpMethod: "*"
+          ThrottlingRateLimit: 20
+          ThrottlingBurstLimit: 40
+        - ResourcePath: "/~1signup"
+          HttpMethod: POST
+          ThrottlingRateLimit: 1
+          ThrottlingBurstLimit: 5
+
+  # ------------------------------------------------------------------ storage
+  MediaBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      OwnershipControls:
+        Rules:
+          - ObjectOwnership: BucketOwnerEnforced
+      NotificationConfiguration:
+        EventBridgeConfiguration:
+          EventBridgeEnabled: true
+      CorsConfiguration:
+        CorsRules:
+          - AllowedOrigins: [!Ref AllowedOrigin]
+            AllowedMethods: [PUT, GET]
+            AllowedHeaders: ["*"]
+            ExposedHeaders: [ETag]
+            MaxAge: 3000
+      LifecycleConfiguration:
+        Rules:
+          - Id: AbortIncompleteUploads
+            Status: Enabled
+            AbortIncompleteMultipartUpload:
+              DaysAfterInitiation: 1
+
+  FilesTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - { AttributeName: PK, AttributeType: S }
+        - { AttributeName: SK, AttributeType: S }
+        - { AttributeName: GSI1PK, AttributeType: S }
+        - { AttributeName: GSI1SK, AttributeType: S }
+      KeySchema:
+        - { AttributeName: PK, KeyType: HASH }
+        - { AttributeName: SK, KeyType: RANGE }
+      GlobalSecondaryIndexes:
+        - IndexName: GSI1
+          KeySchema:
+            - { AttributeName: GSI1PK, KeyType: HASH }
+            - { AttributeName: GSI1SK, KeyType: RANGE }
+          Projection: { ProjectionType: ALL }
+      StreamSpecification:
+        StreamViewType: NEW_AND_OLD_IMAGES
+      TimeToLiveSpecification:
+        AttributeName: expiresAt
+        Enabled: true
+
+  AlertsTopic:
+    Type: AWS::SNS::Topic
+    Properties:
+      DisplayName: Aussie EcoGuard alerts
+
+  # ------------------------------------------------------------------ functions
+  # OpenCV + NumPy for the media functions, downloaded as Lambda (arm64) wheels by
+  # infra/aws/build_layers.sh, so no Docker is needed to build or deploy.
+  OpenCvLayer:
+    Type: AWS::Serverless::LayerVersion
+    Properties:
+      LayerName: !Sub ecoguard-${StageName}-opencv
+      ContentUri: .build/opencv-layer/
+      CompatibleRuntimes: [python3.12]
+      CompatibleArchitectures: [arm64]
+
+  CommonLayer:
+    Type: AWS::Serverless::LayerVersion
+    Properties:
+      LayerName: !Sub ecoguard-${StageName}-common
+      ContentUri: ../../services/aws/common/
+      CompatibleRuntimes: [python3.12]
+
+  SignUpFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: ../../services/aws/signup/
+      Handler: app.handler
+      Environment:
+        Variables:
+          USER_POOL_ID: !Ref UserPool
+      Policies:
+        - Statement:
+            - Effect: Allow
+              Action: cognito-idp:AdminCreateUser
+              Resource: !GetAtt UserPool.Arn
+      Events:
+        SignUp:
+          Type: Api
+          Properties:
+            RestApiId: !Ref Api
+            Path: /signup
+            Method: post
+            Auth:
+              Authorizer: NONE
+
+  MeFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: ../../services/aws/me/
+      Handler: app.handler
+      # Reads the verified token claims only, so it needs no AWS permissions.
+      Events:
+        Me:
+          Type: Api
+          Properties:
+            RestApiId: !Ref Api
+            Path: /me
+            Method: get
+
+  UploadInitFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: ../../services/aws/upload_init/
+      Handler: app.handler
+      Environment:
+        Variables:
+          TABLE_NAME: !Ref FilesTable
+          MEDIA_BUCKET: !Ref MediaBucket
+      Policies:
+        - Statement:
+            - Effect: Allow
+              Action: [dynamodb:PutItem, dynamodb:GetItem]
+              Resource: !GetAtt FilesTable.Arn
+            # The presigned URL is signed with this role, so it may only write new uploads.
+            - Effect: Allow
+              Action: s3:PutObject
+              Resource:
+                - !Sub "${MediaBucket.Arn}/images/*"
+                - !Sub "${MediaBucket.Arn}/videos/*"
+      Events:
+        Upload:
+          Type: Api
+          Properties:
+            RestApiId: !Ref Api
+            Path: /uploads
+            Method: post
+        UploadStatus:
+          Type: Api
+          Properties:
+            RestApiId: !Ref Api
+            Path: /uploads/{sha256}
+            Method: get
+
+  ThumbnailFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: ../../services/aws/media/
+      Handler: thumbnail.handler
+      MemorySize: 1024
+      Timeout: 60
+      Layers: [!Ref OpenCvLayer]
+      Environment:
+        Variables:
+          TABLE_NAME: !Ref FilesTable
+      Policies:
+        - Statement:
+            - Effect: Allow
+              Action: s3:GetObject
+              Resource: !Sub "${MediaBucket.Arn}/images/*"
+            - Effect: Allow
+              Action: s3:PutObject
+              Resource: !Sub "${MediaBucket.Arn}/thumbnails/*"
+            # Only to remove an upload that turns out not to be a readable image.
+            - Effect: Allow
+              Action: s3:DeleteObject
+              Resource: !Sub "${MediaBucket.Arn}/images/*"
+            - Effect: Allow
+              Action: dynamodb:UpdateItem
+              Resource: !GetAtt FilesTable.Arn
+      Events:
+        ImageUploaded:
+          Type: EventBridgeRule
+          Properties:
+            Pattern:
+              source: [aws.s3]
+              detail-type: [Object Created]
+              detail:
+                bucket:
+                  name: [!Ref MediaBucket]
+                object:
+                  key: [{ prefix: images/ }]
+
+  VideoFramesFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: ../../services/aws/media/
+      Handler: video_frames.handler
+      MemorySize: 2048
+      Timeout: 600
+      EphemeralStorage:
+        Size: 2048
+      Layers: [!Ref OpenCvLayer]
+      Environment:
+        Variables:
+          TABLE_NAME: !Ref FilesTable
+          TAGGER_FUNCTION: !Ref TaggerFunction
+      Policies:
+        - Statement:
+            - Effect: Allow
+              Action: lambda:InvokeFunction
+              Resource: !GetAtt TaggerFunction.Arn
+            - Effect: Allow
+              Action: s3:GetObject
+              Resource: !Sub "${MediaBucket.Arn}/videos/*"
+            # Only to remove an upload that turns out not to be a readable video.
+            - Effect: Allow
+              Action: s3:DeleteObject
+              Resource: !Sub "${MediaBucket.Arn}/videos/*"
+            - Effect: Allow
+              Action: s3:PutObject
+              Resource:
+                - !Sub "${MediaBucket.Arn}/frames/*"
+                - !Sub "${MediaBucket.Arn}/thumbnails/*"
+            - Effect: Allow
+              Action: dynamodb:UpdateItem
+              Resource: !GetAtt FilesTable.Arn
+      Events:
+        VideoUploaded:
+          Type: EventBridgeRule
+          Properties:
+            Pattern:
+              source: [aws.s3]
+              detail-type: [Object Created]
+              detail:
+                bucket:
+                  name: [!Ref MediaBucket]
+                object:
+                  key: [{ prefix: videos/ }]
+
+  QueryFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: ../../services/aws/query/
+      Handler: app.handler
+      Timeout: 15
+      Environment:
+        Variables:
+          TABLE_NAME: !Ref FilesTable
+          MEDIA_BUCKET: !Ref MediaBucket
+      Policies:
+        - Statement:
+            - Effect: Allow
+              Action: [dynamodb:GetItem, dynamodb:Query, dynamodb:BatchGetItem]
+              Resource: !GetAtt FilesTable.Arn
+            # Recent public sightings for the lost-pet search.
+            - Effect: Allow
+              Action: dynamodb:Query
+              Resource: !Sub "${FilesTable.Arn}/index/GSI1"
+            # Needed only to sign the time-limited links returned to the browser.
+            - Effect: Allow
+              Action: s3:GetObject
+              Resource:
+                - !Sub "${MediaBucket.Arn}/images/*"
+                - !Sub "${MediaBucket.Arn}/videos/*"
+                - !Sub "${MediaBucket.Arn}/thumbnails/*"
+      Events:
+        ByTags:
+          Type: Api
+          Properties: { RestApiId: !Ref Api, Path: /query/tags, Method: post }
+        BySpecies:
+          Type: Api
+          Properties: { RestApiId: !Ref Api, Path: /query/species, Method: get }
+        ByThumbnail:
+          Type: Api
+          Properties: { RestApiId: !Ref Api, Path: /query/thumbnail, Method: get }
+        LostPet:
+          Type: Api
+          Properties: { RestApiId: !Ref Api, Path: /query/lost-pet, Method: post }
+        OpenLink:
+          Type: Api
+          Properties: { RestApiId: !Ref Api, Path: /query/link, Method: get }
+
+  TagEditFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: ../../services/aws/tag_edit/
+      Handler: app.handler
+      Timeout: 30
+      Environment:
+        Variables:
+          TABLE_NAME: !Ref FilesTable
+          MEDIA_BUCKET: !Ref MediaBucket
+      Policies:
+        - Statement:
+            # Tags map + tag index items change together in TransactWriteItems.
+            - Effect: Allow
+              Action: [dynamodb:GetItem, dynamodb:UpdateItem, dynamodb:PutItem, dynamodb:DeleteItem]
+              Resource: !GetAtt FilesTable.Arn
+      Events:
+        EditTags:
+          Type: Api
+          Properties: { RestApiId: !Ref Api, Path: /tags, Method: post }
+
+  DeleteFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: ../../services/aws/delete/
+      Handler: app.handler
+      Timeout: 30
+      Environment:
+        Variables:
+          TABLE_NAME: !Ref FilesTable
+          MEDIA_BUCKET: !Ref MediaBucket
+      Policies:
+        - Statement:
+            - Effect: Allow
+              Action: [dynamodb:GetItem, dynamodb:DeleteItem]
+              Resource: !GetAtt FilesTable.Arn
+            - Effect: Allow
+              Action: s3:DeleteObject
+              Resource:
+                - !Sub "${MediaBucket.Arn}/images/*"
+                - !Sub "${MediaBucket.Arn}/videos/*"
+                - !Sub "${MediaBucket.Arn}/thumbnails/*"
+                - !Sub "${MediaBucket.Arn}/frames/*"
+            - Effect: Allow
+              Action: s3:ListBucket
+              Resource: !GetAtt MediaBucket.Arn
+              Condition:
+                StringLike:
+                  s3:prefix: frames/*
+      Events:
+        DeleteFiles:
+          Type: Api
+          Properties: { RestApiId: !Ref Api, Path: /files/delete, Method: post }
+
+  NotifierFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: ../../services/aws/notifier/
+      Handler: app.handler
+      Timeout: 30
+      Environment:
+        Variables:
+          TOPIC_ARN: !Ref AlertsTopic
+          MEDIA_BUCKET: !Ref MediaBucket
+      Policies:
+        - Statement:
+            - Effect: Allow
+              Action: sns:Publish
+              Resource: !Ref AlertsTopic
+            # Needed only to sign the preview link in the e-mail.
+            - Effect: Allow
+              Action: s3:GetObject
+              Resource:
+                - !Sub "${MediaBucket.Arn}/videos/*"
+                - !Sub "${MediaBucket.Arn}/thumbnails/*"
+            - Effect: Allow
+              Action: [dynamodb:DescribeStream, dynamodb:GetRecords, dynamodb:GetShardIterator, dynamodb:ListStreams]
+              Resource: !Sub "${FilesTable.Arn}/stream/*"
+
+  # Defined by hand rather than as a SAM DynamoDB event, whose managed policy would allow
+  # reading every stream in the account; the statement above covers this table's stream only.
+  NotifierStreamMapping:
+    Type: AWS::Lambda::EventSourceMapping
+    Properties:
+      FunctionName: !Ref NotifierFunction
+      EventSourceArn: !GetAtt FilesTable.StreamArn
+      StartingPosition: LATEST
+      BatchSize: 10
+      MaximumRetryAttempts: 3
+      BisectBatchOnFunctionError: true
+      # Only file items; tag index and subscription items never reach the function.
+      FilterCriteria:
+        Filters:
+          - Pattern: '{"eventName": ["INSERT", "MODIFY"], "dynamodb": {"Keys": {"SK": {"S": ["META"]}}}}'
+
+  SubscriptionsFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: ../../services/aws/subscriptions/
+      Handler: app.handler
+      Timeout: 15
+      Environment:
+        Variables:
+          TOPIC_ARN: !Ref AlertsTopic
+          TABLE_NAME: !Ref FilesTable
+      Policies:
+        - Statement:
+            - Effect: Allow
+              Action: [sns:Subscribe, sns:Unsubscribe, sns:ListSubscriptionsByTopic, sns:SetSubscriptionAttributes]
+              Resource: [!Ref AlertsTopic, !Sub "${AlertsTopic}:*"]
+            - Effect: Allow
+              Action: [dynamodb:GetItem, dynamodb:PutItem, dynamodb:DeleteItem]
+              Resource: !GetAtt FilesTable.Arn
+      Events:
+        GetSubscription:
+          Type: Api
+          Properties: { RestApiId: !Ref Api, Path: /subscriptions, Method: get }
+        SetSubscription:
+          Type: Api
+          Properties: { RestApiId: !Ref Api, Path: /subscriptions, Method: post }
+
+  TaggerFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: ../../services/aws/tagger/
+      Handler: app.handler
+      Timeout: 900
+      Environment:
+        Variables:
+          TABLE_NAME: !Ref FilesTable
+          MEDIA_BUCKET: !Ref MediaBucket
+          DETECTOR_URL: !Ref DetectorUrl
+          USER_POOL_ID: !Ref UserPool
+          M2M_CLIENT_ID: !Ref MachineClient
+          M2M_SCOPE: ecoguard-ml/detect
+          TOKEN_ENDPOINT: !Sub "https://${UserPoolDomain}.auth.${AWS::Region}.amazoncognito.com/oauth2/token"
+      Policies:
+        - Statement:
+            # Only to sign the short-lived download links handed to the detector.
+            - Effect: Allow
+              Action: s3:GetObject
+              Resource:
+                - !Sub "${MediaBucket.Arn}/images/*"
+                - !Sub "${MediaBucket.Arn}/frames/*"
+            # Tags map + tag index + status change together in TransactWriteItems.
+            - Effect: Allow
+              Action: [dynamodb:GetItem, dynamodb:UpdateItem, dynamodb:PutItem, dynamodb:DeleteItem]
+              Resource: !GetAtt FilesTable.Arn
+            # Reads the machine client's secret at runtime; it is never stored anywhere.
+            - Effect: Allow
+              Action: cognito-idp:DescribeUserPoolClient
+              Resource: !GetAtt UserPool.Arn
+      Events:
+        ImageUploaded:
+          Type: EventBridgeRule
+          Properties:
+            Pattern:
+              source: [aws.s3]
+              detail-type: [Object Created]
+              detail:
+                bucket:
+                  name: [!Ref MediaBucket]
+                object:
+                  key: [{ prefix: images/ }]
+
+  # ------------------------------------------------------------------ chatbot (Lex V2)
+  # Text-only bot: its role needs no permissions (no speech), only to be assumable by Lex.
+  ChatBotRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal: { Service: lexv2.amazonaws.com }
+            Action: sts:AssumeRole
+
+  ChatBot:
+    Type: AWS::Lex::Bot
+    Properties:
+      Name: !Sub ecoguard-${StageName}-bot
+      Description: Natural-language sightings and lost-pet search
+      RoleArn: !GetAtt ChatBotRole.Arn
+      DataPrivacy: { ChildDirected: false }
+      IdleSessionTTLInSeconds: 300
+      AutoBuildBotLocales: true
+      # The built-in test alias (TSTALIASID) serves the latest build of the draft bot, so a
+      # template change reaches the chat without managing bot versions.
+      TestBotAliasSettings:
+        BotAliasLocaleSettings:
+          - LocaleId: en_AU
+            BotAliasLocaleSetting:
+              Enabled: true
+              CodeHookSpecification:
+                LambdaCodeHook:
+                  CodeHookInterfaceVersion: "1.0"
+                  LambdaArn: !GetAtt ChatFulfilmentFunction.Arn
+      BotLocales:
+        - LocaleId: en_AU
+          Description: English (Australia)
+          NluConfidenceThreshold: 0.4
+          SlotTypes:
+            - Name: Species
+              Description: Pest and pet species the detector tags
+              ValueSelectionSetting: { ResolutionStrategy: TOP_RESOLUTION }
+              SlotTypeValues:
+                - { SampleValue: { Value: "fox" }, Synonyms: [{ Value: "foxes" }, { Value: "red fox" }, { Value: "red foxes" }] }
+                - { SampleValue: { Value: "feral pig" }, Synonyms: [{ Value: "feral pigs" }, { Value: "pig" }, { Value: "pigs" }, { Value: "wild pig" }, { Value: "wild pigs" }, { Value: "boar" }, { Value: "wild boar" }, { Value: "hog" }, { Value: "hogs" }] }
+                - { SampleValue: { Value: "cane toad" }, Synonyms: [{ Value: "cane toads" }, { Value: "toad" }, { Value: "toads" }] }
+                - { SampleValue: { Value: "cat" }, Synonyms: [{ Value: "cats" }, { Value: "feral cat" }, { Value: "feral cats" }, { Value: "kitten" }, { Value: "kittens" }] }
+                - { SampleValue: { Value: "dog" }, Synonyms: [{ Value: "dogs" }, { Value: "wild dog" }, { Value: "wild dogs" }, { Value: "puppy" }, { Value: "puppies" }] }
+                - { SampleValue: { Value: "rabbit" }, Synonyms: [{ Value: "rabbits" }, { Value: "bunny" }, { Value: "bunnies" }, { Value: "hare" }, { Value: "hares" }] }
+            - Name: PetSpecies
+              Description: Pets the lost-pet search describes
+              ValueSelectionSetting: { ResolutionStrategy: TOP_RESOLUTION }
+              SlotTypeValues:
+                - { SampleValue: { Value: "cat" }, Synonyms: [{ Value: "cats" }, { Value: "kitten" }, { Value: "kitty" }, { Value: "pussycat" }] }
+                - { SampleValue: { Value: "dog" }, Synonyms: [{ Value: "dogs" }, { Value: "puppy" }, { Value: "pup" }, { Value: "doggo" }] }
+            - Name: PetColour
+              Description: Colours the detector names (model_config.json)
+              ValueSelectionSetting: { ResolutionStrategy: TOP_RESOLUTION }
+              SlotTypeValues:
+                - { SampleValue: { Value: "ginger" }, Synonyms: [{ Value: "orange" }, { Value: "marmalade" }] }
+                - { SampleValue: { Value: "black" } }
+                - { SampleValue: { Value: "white" } }
+                - { SampleValue: { Value: "grey" }, Synonyms: [{ Value: "gray" }] }
+                - { SampleValue: { Value: "tabby" }, Synonyms: [{ Value: "striped" }, { Value: "brown tabby" }] }
+                - { SampleValue: { Value: "tortoiseshell" }, Synonyms: [{ Value: "tortie" }] }
+                - { SampleValue: { Value: "calico" }, Synonyms: [{ Value: "tricolour" }, { Value: "tri colour" }] }
+                - { SampleValue: { Value: "black and white" }, Synonyms: [{ Value: "tuxedo" }] }
+                - { SampleValue: { Value: "cream" }, Synonyms: [{ Value: "beige" }, { Value: "fawn" }] }
+                - { SampleValue: { Value: "brown" }, Synonyms: [{ Value: "chocolate" }, { Value: "liver" }, { Value: "tan" }] }
+                - { SampleValue: { Value: "golden" }, Synonyms: [{ Value: "gold" }, { Value: "yellow" }, { Value: "blonde" }] }
+                - { SampleValue: { Value: "red" } }
+                - { SampleValue: { Value: "brown and white" } }
+                - { SampleValue: { Value: "black and tan" } }
+                - { SampleValue: { Value: "brindle" }, Synonyms: [{ Value: "brindled" }] }
+            - Name: PetBreed
+              Description: Breeds the detector names (model_config.json)
+              ValueSelectionSetting: { ResolutionStrategy: TOP_RESOLUTION }
+              SlotTypeValues:
+                - { SampleValue: { Value: "domestic shorthair" }, Synonyms: [{ Value: "short haired" }, { Value: "moggy" }] }
+                - { SampleValue: { Value: "domestic longhair" }, Synonyms: [{ Value: "long haired" }] }
+                - { SampleValue: { Value: "siamese" } }
+                - { SampleValue: { Value: "persian" } }
+                - { SampleValue: { Value: "ragdoll" } }
+                - { SampleValue: { Value: "british shorthair" } }
+                - { SampleValue: { Value: "maine coon" } }
+                - { SampleValue: { Value: "bengal" } }
+                - { SampleValue: { Value: "burmese" } }
+                - { SampleValue: { Value: "russian blue" } }
+                - { SampleValue: { Value: "sphynx" } }
+                - { SampleValue: { Value: "scottish fold" } }
+                - { SampleValue: { Value: "labrador retriever" }, Synonyms: [{ Value: "labrador" }, { Value: "lab" }] }
+                - { SampleValue: { Value: "golden retriever" } }
+                - { SampleValue: { Value: "german shepherd" }, Synonyms: [{ Value: "alsatian" }] }
+                - { SampleValue: { Value: "border collie" }, Synonyms: [{ Value: "collie" }] }
+                - { SampleValue: { Value: "kelpie" } }
+                - { SampleValue: { Value: "australian cattle dog" }, Synonyms: [{ Value: "cattle dog" }, { Value: "blue heeler" }, { Value: "red heeler" }, { Value: "heeler" }] }
+                - { SampleValue: { Value: "staffordshire bull terrier" }, Synonyms: [{ Value: "staffy" }, { Value: "staffie" }] }
+                - { SampleValue: { Value: "jack russell terrier" }, Synonyms: [{ Value: "jack russell" }] }
+                - { SampleValue: { Value: "beagle" } }
+                - { SampleValue: { Value: "poodle" } }
+                - { SampleValue: { Value: "cavalier king charles spaniel" }, Synonyms: [{ Value: "cavalier" }] }
+                - { SampleValue: { Value: "chihuahua" } }
+                - { SampleValue: { Value: "siberian husky" }, Synonyms: [{ Value: "husky" }] }
+                - { SampleValue: { Value: "pug" } }
+                - { SampleValue: { Value: "dachshund" }, Synonyms: [{ Value: "sausage dog" }] }
+                - { SampleValue: { Value: "french bulldog" }, Synonyms: [{ Value: "frenchie" }] }
+                - { SampleValue: { Value: "greyhound" } }
+                - { SampleValue: { Value: "maltese" } }
+                - { SampleValue: { Value: "shih tzu" } }
+                - { SampleValue: { Value: "cocker spaniel" } }
+                - { SampleValue: { Value: "rottweiler" } }
+                - { SampleValue: { Value: "boxer" } }
+                - { SampleValue: { Value: "mixed breed" }, Synonyms: [{ Value: "mixed" }, { Value: "mutt" }, { Value: "cross breed" }] }
+          Intents:
+            - Name: FindSightings
+              Description: Photos and videos of a species, optionally with a minimum count and a date
+              FulfillmentCodeHook: { Enabled: true }
+              SampleUtterances:
+                - Utterance: "Show me all photos of {species} spotted {date}"
+                - Utterance: "Show me all photos of {species}"
+                - Utterance: "Show me photos of {species}"
+                - Utterance: "Show me {species} photos"
+                - Utterance: "Show me {species} spotted {date}"
+                - Utterance: "Show me {species} seen {date}"
+                - Utterance: "Show me videos of {species}"
+                - Utterance: "Show me all {species} sightings"
+                - Utterance: "Find photos of {species}"
+                - Utterance: "Find {species} sightings {date}"
+                - Utterance: "Find {species}"
+                - Utterance: "Were any {species} seen {date}"
+                - Utterance: "Were any {species} spotted {date}"
+                - Utterance: "Any {species} {date}"
+                - Utterance: "Which {species} were spotted {date}"
+                - Utterance: "Show me photos with at least {count} {species}"
+                - Utterance: "Find files with at least {count} {species}"
+                - Utterance: "Show me at least {count} {species} spotted {date}"
+                - Utterance: "Find photos with {count} {species}"
+                - Utterance: "I want to see {species}"
+                - Utterance: "{species} sightings {date}"
+                - Utterance: "{species} sightings"
+                # Other ways of naming the date ("from", "on", "taken", or none): Lex fills
+                # {date} only where an utterance has it, so without these "from yesterday"
+                # was dropped and every date was searched.
+                - Utterance: "Show photos of {species}"
+                - Utterance: "Show photos of {species} from {date}"
+                - Utterance: "Show me photos of {species} from {date}"
+                - Utterance: "Show me all photos of {species} from {date}"
+                - Utterance: "Show me photos of {species} {date}"
+                - Utterance: "Show me all photos of {species} {date}"
+                - Utterance: "Show me photos of {species} taken {date}"
+                - Utterance: "Show me all photos of {species} seen {date}"
+                - Utterance: "Show me {species} photos from {date}"
+                - Utterance: "Show me {species} from {date}"
+                - Utterance: "Show me {species} {date}"
+                - Utterance: "Show me videos of {species} from {date}"
+                - Utterance: "Find photos of {species} from {date}"
+                - Utterance: "Find {species} from {date}"
+                - Utterance: "Find {species} {date}"
+                - Utterance: "Were any {species} seen on {date}"
+                - Utterance: "Were any {species} spotted on {date}"
+                - Utterance: "Show me at least {count} {species} from {date}"
+                - Utterance: "{species} from {date}"
+                - Utterance: "{species} on {date}"
+                - Utterance: "{species} spotted {date}"
+                # Times AMAZON.Date cannot hold (ranges, hours); the fulfilment function reads them.
+                - Utterance: "Show me {species} from today and yesterday"
+                - Utterance: "Show me {species} spotted in the last 24 hours"
+                - Utterance: "Show me {species} taken 24 hours ago"
+                - Utterance: "Show me {species} seen in the past few hours"
+                - Utterance: "Show me {species} from this week"
+                - Utterance: "Show me {species} from this month"
+                - Utterance: "Show me photos of {species} from the last 2 days"
+              SlotPriorities:
+                - { Priority: 1, SlotName: species }
+                - { Priority: 2, SlotName: date }
+                - { Priority: 3, SlotName: count }
+              Slots:
+                - Name: species
+                  SlotTypeName: Species
+                  ValueElicitationSetting:
+                    SlotConstraint: Required
+                    PromptSpecification:
+                      MaxRetries: 2
+                      MessageGroupsList:
+                        - Message: { PlainTextMessage: { Value: "Which animal are you looking for? For example fox, feral pig, cane toad, cat, dog or rabbit." } }
+                - Name: date
+                  SlotTypeName: AMAZON.Date
+                  ValueElicitationSetting:
+                    SlotConstraint: Optional
+                - Name: count
+                  SlotTypeName: AMAZON.Number
+                  ValueElicitationSetting:
+                    SlotConstraint: Optional
+            - Name: FindLostPet
+              Description: Recent public sightings of a lost cat or dog, by colour and breed
+              FulfillmentCodeHook: { Enabled: true }
+              SampleUtterances:
+                - Utterance: "Help me find a lost {colour} {petSpecies}"
+                - Utterance: "Help me find my lost {petSpecies}"
+                - Utterance: "Help me find my {colour} {breed}"
+                - Utterance: "Help me find my lost {breed}"
+                - Utterance: "Help me find a lost {petSpecies}"
+                - Utterance: "Help me find my lost {colour} {petSpecies}"
+                - Utterance: "I lost my {colour} {petSpecies}"
+                - Utterance: "I lost my {petSpecies}"
+                - Utterance: "I lost my {breed}"
+                - Utterance: "I lost my {colour} {breed}"
+                - Utterance: "My {petSpecies} is missing"
+                - Utterance: "My {colour} {petSpecies} is missing"
+                - Utterance: "My {breed} is missing"
+                - Utterance: "Find my lost {breed}"
+                - Utterance: "Find my lost {colour} {breed}"
+                - Utterance: "Lost {colour} {petSpecies}"
+                - Utterance: "Lost {colour} {breed}"
+                - Utterance: "Lost {colour} {breed} {petSpecies}"
+                - Utterance: "Has anyone seen a {colour} {petSpecies}"
+                - Utterance: "Has anyone seen my {breed}"
+                - Utterance: "Have you seen my {colour} {petSpecies}"
+                - Utterance: "Search for my missing {petSpecies}"
+                - Utterance: "I lost my pet"
+                - Utterance: "Find my lost pet"
+                - Utterance: "Help me find my missing pet"
+                - Utterance: "My pet is missing"
+              SlotPriorities:
+                - { Priority: 1, SlotName: petSpecies }
+                - { Priority: 2, SlotName: colour }
+                - { Priority: 3, SlotName: breed }
+              Slots:
+                - Name: petSpecies
+                  SlotTypeName: PetSpecies
+                  ValueElicitationSetting:
+                    SlotConstraint: Optional
+                - Name: colour
+                  SlotTypeName: PetColour
+                  ValueElicitationSetting:
+                    SlotConstraint: Optional
+                - Name: breed
+                  SlotTypeName: PetBreed
+                  ValueElicitationSetting:
+                    SlotConstraint: Optional
+            - Name: FindUploads
+              Description: Everything uploaded in a time window, whatever the species
+              FulfillmentCodeHook: { Enabled: true }
+              SampleUtterances:
+                - Utterance: "Show me all animals uploaded {date}"
+                - Utterance: "Show me all animals uploaded on {date}"
+                - Utterance: "Show me all animals from {date}"
+                - Utterance: "Show me all animals spotted {date}"
+                - Utterance: "Show me all animals seen {date}"
+                - Utterance: "Show me all animals uploaded"
+                - Utterance: "Show me all animals"
+                - Utterance: "Show me all uploads"
+                - Utterance: "Show me all uploads from {date}"
+                - Utterance: "Show me all uploads on {date}"
+                - Utterance: "Show me everything uploaded {date}"
+                - Utterance: "Show me everything uploaded on {date}"
+                - Utterance: "Show me everything from {date}"
+                - Utterance: "Show me all photos uploaded {date}"
+                - Utterance: "Show me all photos uploaded on {date}"
+                - Utterance: "Show me all photos from {date}"
+                - Utterance: "Show me all sightings from {date}"
+                - Utterance: "Show me all sightings {date}"
+                - Utterance: "What was uploaded {date}"
+                - Utterance: "What was uploaded on {date}"
+                - Utterance: "What animals were spotted {date}"
+                - Utterance: "What animals were seen {date}"
+                - Utterance: "Which animals were seen {date}"
+                - Utterance: "Any animals {date}"
+                - Utterance: "All animals uploaded {date}"
+                - Utterance: "All uploads {date}"
+                - Utterance: "Show me all animals uploaded in the last 24 hours"
+                - Utterance: "Show me all animals uploaded today and yesterday"
+                - Utterance: "What was uploaded recently"
+                - Utterance: "Show me recent uploads"
+              SlotPriorities:
+                - { Priority: 1, SlotName: date }
+              Slots:
+                # Optional: without a time the last 7 days are listed, and ranges Lex cannot
+                # hold ("today and yesterday", "the last 24 hours") are read from the text.
+                - Name: date
+                  SlotTypeName: AMAZON.Date
+                  ValueElicitationSetting:
+                    SlotConstraint: Optional
+            - Name: FallbackIntent
+              Description: Anything else; the fulfilment function explains what the bot can do
+              ParentIntentSignature: AMAZON.FallbackIntent
+              FulfillmentCodeHook: { Enabled: true }
+
+
+  ChatFulfilmentFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: ../../services/aws/chatbot/
+      Handler: fulfil.handler
+      Timeout: 15
+      Environment:
+        Variables:
+          TABLE_NAME: !Ref FilesTable
+          MEDIA_BUCKET: !Ref MediaBucket
+      Policies:
+        - Statement:
+            - Effect: Allow
+              Action: [dynamodb:GetItem, dynamodb:Query, dynamodb:BatchGetItem]
+              Resource:
+                - !GetAtt FilesTable.Arn
+                - !Sub "${FilesTable.Arn}/index/GSI1"
+
+  ChatFulfilmentPermission:
+    Type: AWS::Lambda::Permission
+    Properties:
+      FunctionName: !GetAtt ChatFulfilmentFunction.Arn
+      Action: lambda:InvokeFunction
+      Principal: lexv2.amazonaws.com
+      SourceArn: !Sub "arn:${AWS::Partition}:lex:${AWS::Region}:${AWS::AccountId}:bot-alias/${ChatBot}/TSTALIASID"
+
+  ChatFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: ../../services/aws/chatbot/
+      Handler: chat.handler
+      Timeout: 20
+      Environment:
+        Variables:
+          BOT_ID: !Ref ChatBot
+          BOT_ALIAS_ID: TSTALIASID
+          BOT_LOCALE: en_AU
+          TABLE_NAME: !Ref FilesTable
+          MEDIA_BUCKET: !Ref MediaBucket
+      Policies:
+        - Statement:
+            - Effect: Allow
+              Action: lex:RecognizeText
+              Resource: !Sub "arn:${AWS::Partition}:lex:${AWS::Region}:${AWS::AccountId}:bot-alias/${ChatBot}/TSTALIASID"
+            - Effect: Allow
+              Action: [dynamodb:GetItem, dynamodb:BatchGetItem]
+              Resource: !GetAtt FilesTable.Arn
+            # Needed only to sign the time-limited links returned to the browser.
+            - Effect: Allow
+              Action: s3:GetObject
+              Resource:
+                - !Sub "${MediaBucket.Arn}/images/*"
+                - !Sub "${MediaBucket.Arn}/videos/*"
+                - !Sub "${MediaBucket.Arn}/thumbnails/*"
+      Events:
+        Chat:
+          Type: Api
+          Properties: { RestApiId: !Ref Api, Path: /chat, Method: post }
+
+Outputs:
+  ApiUrl:
+    Value: !Sub "https://${Api}.execute-api.${AWS::Region}.amazonaws.com/${StageName}"
+  UserPoolId:
+    Value: !Ref UserPool
+  UserPoolClientId:
+    Value: !Ref UserPoolClient
+  CognitoIssuer:
+    Description: Issuer that the Google Cloud services accept in Cognito tokens
+    Value: !Sub "https://cognito-idp.${AWS::Region}.amazonaws.com/${UserPool}"
+  TokenEndpoint:
+    Description: OAuth 2.0 token endpoint for machine-to-machine tokens
+    Value: !Sub "https://${UserPoolDomain}.auth.${AWS::Region}.amazoncognito.com/oauth2/token"
+  MachineClientId:
+    Value: !Ref MachineClient
+  MediaBucketName:
+    Value: !Ref MediaBucket
+  FilesTableName:
+    Value: !Ref FilesTable
+  FilesTableStreamArn:
+    Value: !GetAtt FilesTable.StreamArn
+  AlertsTopicArn:
+    Value: !Ref AlertsTopic
+  ChatBotId:
+    Description: Lex V2 bot (test in the Lex console with alias TestBotAlias, locale en_AU)
+    Value: !Ref ChatBot

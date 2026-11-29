@@ -1,0 +1,142 @@
+{
+  "country": "AUS",
+  "detectionThreshold": 0.2,
+  "labelMap": {
+    "red fox": "fox",
+    "wild boar": "feral pig",
+    "european rabbit": "rabbit",
+    "cane toad": "cane toad",
+    "domestic cat": "cat",
+    "domestic dog": "dog",
+    "rabbit and hare family": "rabbit",
+    "canis species": "dog"
+  },
+  "secondOpinion": {
+    "trusted": [
+      "fox",
+      "feral pig",
+      "rabbit",
+      "cat",
+      "dog"
+    ],
+    "accept": [
+      "cane toad"
+    ],
+    "refine": {
+      "domestic cat": [
+        "cat",
+        "dog"
+      ],
+      "domestic dog": [
+        "cat",
+        "dog"
+      ],
+      "carnivorous mammal": [
+        "cat",
+        "dog",
+        "fox"
+      ],
+      "canine family": [
+        "dog",
+        "fox"
+      ]
+    },
+    "minScore": 0.6,
+    "overrideMinScore": 0.8,
+    "prompts": {
+      "cane toad": "a photo of a cane toad, a large warty brown toad",
+      "frog": "a photo of a frog",
+      "lizard": "a photo of a lizard",
+      "fox": "a photo of a fox",
+      "cat": "a photo of a cat",
+      "dog": "a photo of a dog",
+      "pig": "a photo of a wild pig",
+      "rabbit": "a photo of a rabbit",
+      "bird": "a photo of a bird",
+      "kangaroo": "a photo of a kangaroo or wallaby",
+      "possum": "a photo of a possum",
+      "wombat": "a photo of a wombat",
+      "koala": "a photo of a koala",
+      "echidna": "a photo of an echidna",
+      "emu": "a photo of an emu",
+      "cattle": "a photo of a cow",
+      "sheep": "a photo of a sheep",
+      "deer": "a photo of a deer",
+      "other": "a photo of an animal"
+    }
+  },
+  "pets": {
+    "species": [
+      "cat",
+      "dog"
+    ],
+    "top": 3,
+    "colours": {
+      "cat": {
+        "ginger": "a photo of a ginger cat",
+        "black": "a photo of a black cat",
+        "white": "a photo of a white cat",
+        "grey": "a photo of a grey cat",
+        "tabby": "a photo of a tabby cat",
+        "tortoiseshell": "a photo of a tortoiseshell cat",
+        "calico": "a photo of a calico cat",
+        "black and white": "a photo of a black and white cat",
+        "cream": "a photo of a cream cat"
+      },
+      "dog": {
+        "black": "a photo of a black dog",
+        "white": "a photo of a white dog",
+        "brown": "a photo of a brown dog",
+        "golden": "a photo of a golden dog",
+        "grey": "a photo of a grey dog",
+        "cream": "a photo of a cream dog",
+        "red": "a photo of a red dog",
+        "black and white": "a photo of a black and white dog",
+        "brown and white": "a photo of a brown and white dog",
+        "black and tan": "a photo of a black and tan dog",
+        "brindle": "a photo of a brindle dog"
+      }
+    },
+    "breeds": {
+      "cat": {
+        "domestic shorthair": "a photo of a domestic short-haired cat",
+        "domestic longhair": "a photo of a domestic long-haired cat",
+        "siamese": "a photo of a siamese cat",
+        "persian": "a photo of a persian cat",
+        "ragdoll": "a photo of a ragdoll cat",
+        "british shorthair": "a photo of a british shorthair cat",
+        "maine coon": "a photo of a maine coon cat",
+        "bengal": "a photo of a bengal cat",
+        "burmese": "a photo of a burmese cat",
+        "russian blue": "a photo of a russian blue cat",
+        "sphynx": "a photo of a sphynx cat",
+        "scottish fold": "a photo of a scottish fold cat"
+      },
+      "dog": {
+        "labrador retriever": "a photo of a labrador retriever",
+        "golden retriever": "a photo of a golden retriever",
+        "german shepherd": "a photo of a german shepherd",
+        "border collie": "a photo of a border collie",
+        "kelpie": "a photo of a kelpie",
+        "australian cattle dog": "a photo of a australian cattle dog",
+        "staffordshire bull terrier": "a photo of a staffordshire bull terrier",
+        "jack russell terrier": "a photo of a jack russell terrier",
+        "beagle": "a photo of a beagle",
+        "poodle": "a photo of a poodle",
+        "cavalier king charles spaniel": "a photo of a cavalier king charles spaniel",
+        "chihuahua": "a photo of a chihuahua",
+        "siberian husky": "a photo of a siberian husky",
+        "pug": "a photo of a pug",
+        "dachshund": "a photo of a dachshund",
+        "french bulldog": "a photo of a french bulldog",
+        "greyhound": "a photo of a greyhound",
+        "maltese": "a photo of a maltese",
+        "shih tzu": "a photo of a shih tzu",
+        "cocker spaniel": "a photo of a cocker spaniel",
+        "rottweiler": "a photo of a rottweiler",
+        "boxer": "a photo of a boxer",
+        "mixed breed": "a photo of a mixed breed dog"
+      }
+    }
+  }
+}
