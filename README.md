@@ -22,6 +22,7 @@
   <img alt="Google Cloud Run" src="https://img.shields.io/badge/Google%20Cloud-Run-4285F4?logo=googlecloud&logoColor=white">
   <img alt="PyTorch" src="https://img.shields.io/badge/ML-PyTorch%20%2B%20CLIP-EE4C2C?logo=pytorch&logoColor=white">
   <img alt="Lint: ruff" src="https://img.shields.io/badge/lint-ruff-261230">
+  <a href="LICENSE"><img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-blue"></a>
 </p>
 
 Feral pigs, foxes and cane toads damage Australian ecosystems, and a lost cat or dog is hard to find. Both problems start
@@ -89,6 +90,27 @@ Each value below came from running the deployed services; [DECISIONS.md](docs/DE
 Problems found by running it, such as a clock difference that made fresh tokens look "not yet valid", are in the table at
 the end of [DECISIONS.md](docs/DECISIONS.md).
 
+## Evaluation
+
+Measured on 230 openly licensed photos taken in Australia: six target species (25 photos each) and 80 photos of native
+animals that must not get a target tag. [Method, limits and how to reproduce](docs/EVALUATION.md).
+
+| Species | SpeciesNet alone: recall | + CLIP second opinion: recall | Precision, + CLIP |
+|---|---|---|---|
+| fox | 72% | 72% | 100% |
+| feral pig | 60% | 60% | 100% |
+| **cane toad** | **0%** | **68%** | 100% |
+| rabbit | 80% | 80% | 100% |
+| cat | 76% | 76% | 95% |
+| dog | 56% | 56% | 100% |
+
+- **The second opinion earns its place.** SpeciesNet never named a cane toad (0 of 25); with CLIP the pipeline finds 17 of
+  25, and every toad tag it gave was right. For the other five species the answers were identical, so CLIP adds no wrong tags.
+- **It rarely names the wrong animal; it misses some.** Precision is 95% to 100%, and most misses are photos where the
+  detector found no animal at all. None of the 80 native-animal photos got a target tag.
+- Only 25 photos per species, and they are ordinary photos rather than camera-trap frames, so the intervals are wide
+  (for example dog 37% to 73%).
+
 ## Run the tests
 
 No cloud account is needed: AWS is mocked with moto and Cognito tokens are signed locally.
@@ -127,14 +149,13 @@ All routes except sign-up need a Cognito ID token. Full reference in the [runboo
 | AWS | Cognito, API Gateway (REST), 13 Python Lambda functions, S3, DynamoDB (single table, GSI, Streams, TTL), EventBridge, SNS, Lex V2, SAM |
 | Google Cloud | Cloud Run (detector and search services), Cloud Storage for models, Cloud Build, Artifact Registry |
 | ML | MegaDetector, SpeciesNet, CLIP, PyTorch (CPU), OpenCV |
-| Quality | pytest and moto (about 330 tests), cfn-lint, ruff, GitHub Actions |
+| Quality | pytest and moto (about 330 tests), cfn-lint, ruff, GitHub Actions, an [evaluation harness](docs/EVALUATION.md) for the models |
 
 ## Status and limitations
 
 - **The models are used as published.** MegaDetector, SpeciesNet and CLIP were not trained or fine-tuned here; the work
-  is the system around them. Accuracy was only checked on a small set of my own photos, so no figure is claimed for
-  unseen data. **Next:** an evaluation on public camera-trap data comparing SpeciesNet alone with the CLIP second
-  opinion, with per-species precision and recall.
+  is the system around them. Accuracy is measured on 230 ordinary photos (see [Evaluation](#evaluation)); it has not been
+  measured on camera-trap footage. **Next:** the same comparison on public camera-trap data, and a box-level check of counts.
 - **Inference is CPU-only**, about 7 s per image. GPUs, batching across requests or a quantised model would speed it up.
 - **Video is sampled once every 10 s**, so an animal visible only between samples is missed.
 - **Lost-pet search covers cats and dogs** and ranks by similarity of appearance; it does not identify an animal.
@@ -145,3 +166,5 @@ All routes except sign-up need a Cognito ID token. Full reference in the [runboo
 ## Contact
 
 **Lucas Huang** · [github.com/VLucasChen](https://github.com/VLucasChen)
+
+MIT licence, see [LICENSE](LICENSE).

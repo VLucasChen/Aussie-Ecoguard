@@ -1,0 +1,317 @@
+{
+ "photos": 230,
+ "unreadable": 0,
+ "targets_per_class": {
+  "fox": 25,
+  "feral pig": 25,
+  "cane toad": 25,
+  "rabbit": 25,
+  "cat": 25,
+  "dog": 25
+ },
+ "natives": 80,
+ "variants": {
+  "speciesnet": {
+   "per_species": {
+    "fox": {
+     "n": 25,
+     "hits": 18,
+     "false_positives": 0,
+     "precision": 1.0,
+     "recall": 0.72,
+     "recall_95ci": [
+      0.5242302810344169,
+      0.8571632616261843
+     ],
+     "f1": 0.8372093023255813
+    },
+    "feral pig": {
+     "n": 25,
+     "hits": 15,
+     "false_positives": 0,
+     "precision": 1.0,
+     "recall": 0.6,
+     "recall_95ci": [
+      0.40739127785127344,
+      0.7659694233580909
+     ],
+     "f1": 0.7499999999999999
+    },
+    "cane toad": {
+     "n": 25,
+     "hits": 0,
+     "false_positives": 0,
+     "precision": null,
+     "recall": 0.0,
+     "recall_95ci": [
+      0.0,
+      0.13319649395317873
+     ],
+     "f1": null
+    },
+    "rabbit": {
+     "n": 25,
+     "hits": 20,
+     "false_positives": 0,
+     "precision": 1.0,
+     "recall": 0.8,
+     "recall_95ci": [
+      0.6086866446346177,
+      0.9113954589934752
+     ],
+     "f1": 0.888888888888889
+    },
+    "cat": {
+     "n": 25,
+     "hits": 19,
+     "false_positives": 1,
+     "precision": 0.95,
+     "recall": 0.76,
+     "recall_95ci": [
+      0.5656994004476144,
+      0.8850384226967327
+     ],
+     "f1": 0.8444444444444444
+    },
+    "dog": {
+     "n": 25,
+     "hits": 14,
+     "false_positives": 0,
+     "precision": 1.0,
+     "recall": 0.56,
+     "recall_95ci": [
+      0.37067017019564436,
+      0.7333462505299744
+     ],
+     "f1": 0.717948717948718
+    }
+   },
+   "native_false_alarms": 0,
+   "natives": 80,
+   "macro_recall": 0.5733333333333334,
+   "confusion": {
+    "fox": {
+     "fox": 18,
+     "feral pig": 0,
+     "cane toad": 0,
+     "rabbit": 0,
+     "cat": 0,
+     "dog": 0,
+     "other": 0,
+     "none": 7
+    },
+    "feral pig": {
+     "fox": 0,
+     "feral pig": 15,
+     "cane toad": 0,
+     "rabbit": 0,
+     "cat": 0,
+     "dog": 0,
+     "other": 2,
+     "none": 8
+    },
+    "cane toad": {
+     "fox": 0,
+     "feral pig": 0,
+     "cane toad": 0,
+     "rabbit": 0,
+     "cat": 0,
+     "dog": 0,
+     "other": 2,
+     "none": 23
+    },
+    "rabbit": {
+     "fox": 0,
+     "feral pig": 0,
+     "cane toad": 0,
+     "rabbit": 20,
+     "cat": 1,
+     "dog": 0,
+     "other": 0,
+     "none": 4
+    },
+    "cat": {
+     "fox": 0,
+     "feral pig": 0,
+     "cane toad": 0,
+     "rabbit": 0,
+     "cat": 19,
+     "dog": 0,
+     "other": 0,
+     "none": 6
+    },
+    "dog": {
+     "fox": 0,
+     "feral pig": 0,
+     "cane toad": 0,
+     "rabbit": 0,
+     "cat": 0,
+     "dog": 14,
+     "other": 5,
+     "none": 6
+    },
+    "native": {
+     "fox": 0,
+     "feral pig": 0,
+     "cane toad": 0,
+     "rabbit": 0,
+     "cat": 0,
+     "dog": 0,
+     "other": 23,
+     "none": 57
+    }
+   }
+  },
+  "full": {
+   "per_species": {
+    "fox": {
+     "n": 25,
+     "hits": 18,
+     "false_positives": 0,
+     "precision": 1.0,
+     "recall": 0.72,
+     "recall_95ci": [
+      0.5242302810344169,
+      0.8571632616261843
+     ],
+     "f1": 0.8372093023255813
+    },
+    "feral pig": {
+     "n": 25,
+     "hits": 15,
+     "false_positives": 0,
+     "precision": 1.0,
+     "recall": 0.6,
+     "recall_95ci": [
+      0.40739127785127344,
+      0.7659694233580909
+     ],
+     "f1": 0.7499999999999999
+    },
+    "cane toad": {
+     "n": 25,
+     "hits": 17,
+     "false_positives": 0,
+     "precision": 1.0,
+     "recall": 0.68,
+     "recall_95ci": [
+      0.48409913734576715,
+      0.8279501248310887
+     ],
+     "f1": 0.8095238095238095
+    },
+    "rabbit": {
+     "n": 25,
+     "hits": 20,
+     "false_positives": 0,
+     "precision": 1.0,
+     "recall": 0.8,
+     "recall_95ci": [
+      0.6086866446346177,
+      0.9113954589934752
+     ],
+     "f1": 0.888888888888889
+    },
+    "cat": {
+     "n": 25,
+     "hits": 19,
+     "false_positives": 1,
+     "precision": 0.95,
+     "recall": 0.76,
+     "recall_95ci": [
+      0.5656994004476144,
+      0.8850384226967327
+     ],
+     "f1": 0.8444444444444444
+    },
+    "dog": {
+     "n": 25,
+     "hits": 14,
+     "false_positives": 0,
+     "precision": 1.0,
+     "recall": 0.56,
+     "recall_95ci": [
+      0.37067017019564436,
+      0.7333462505299744
+     ],
+     "f1": 0.717948717948718
+    }
+   },
+   "native_false_alarms": 0,
+   "natives": 80,
+   "macro_recall": 0.6866666666666666,
+   "confusion": {
+    "fox": {
+     "fox": 18,
+     "feral pig": 0,
+     "cane toad": 0,
+     "rabbit": 0,
+     "cat": 0,
+     "dog": 0,
+     "other": 0,
+     "none": 7
+    },
+    "feral pig": {
+     "fox": 0,
+     "feral pig": 15,
+     "cane toad": 0,
+     "rabbit": 0,
+     "cat": 0,
+     "dog": 0,
+     "other": 2,
+     "none": 8
+    },
+    "cane toad": {
+     "fox": 0,
+     "feral pig": 0,
+     "cane toad": 17,
+     "rabbit": 0,
+     "cat": 0,
+     "dog": 0,
+     "other": 1,
+     "none": 7
+    },
+    "rabbit": {
+     "fox": 0,
+     "feral pig": 0,
+     "cane toad": 0,
+     "rabbit": 20,
+     "cat": 1,
+     "dog": 0,
+     "other": 0,
+     "none": 4
+    },
+    "cat": {
+     "fox": 0,
+     "feral pig": 0,
+     "cane toad": 0,
+     "rabbit": 0,
+     "cat": 19,
+     "dog": 0,
+     "other": 0,
+     "none": 6
+    },
+    "dog": {
+     "fox": 0,
+     "feral pig": 0,
+     "cane toad": 0,
+     "rabbit": 0,
+     "cat": 0,
+     "dog": 14,
+     "other": 5,
+     "none": 6
+    },
+    "native": {
+     "fox": 0,
+     "feral pig": 0,
+     "cane toad": 0,
+     "rabbit": 0,
+     "cat": 0,
+     "dog": 0,
+     "other": 23,
+     "none": 57
+    }
+   }
+  }
+ }
+}
