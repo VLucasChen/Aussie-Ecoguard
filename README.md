@@ -128,11 +128,4 @@ More in [docs/design-notes.md](docs/design-notes.md).
 
 ## About
 
-
-This repository is my portfolio copy, maintained by **Yichen (Lucas) Huang**.
-
-**My contributions:** I built the first version of the multi-cloud backend and ML pipeline: the AWS SAM
-template, the Lambda functions, the S3 and DynamoDB design, and the integration between the tagger and the
-Google Cloud detector. I also worked on Cognito authentication and the cross-cloud token checks, and fixed
-front-end session handling and accessibility. After the course I made the service reject corrupted uploads,
-added BMP support, shortened media links, and set up CI and these docs.
+Built and maintained by **Yichen (Lucas) Huang**.
