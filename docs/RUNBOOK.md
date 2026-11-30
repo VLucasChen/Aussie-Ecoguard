@@ -9,13 +9,12 @@ How to deploy Aussie EcoGuard to your own AWS and Google Cloud accounts, how eac
 - [Deploy Google Cloud](#google-cloud-in-one-step-from-google-cloud-shell)
 - [Deploy the web UI](#deploy-the-web-ui-vercel)
 - [Try every feature](#try-every-feature-from-the-command-line)
+- [Cost](#cost) and [Clean up](#clean-up)
 
 ## Deploy the AWS core (from AWS CloudShell)
 
-1. Sign in to the **project account** in `ap-southeast-2` and open CloudShell.
-2. Get the code. The repository is private, so either clone it with a GitHub personal access token
-   (read-only, this repository only) as the password, or download the ZIP from GitHub and upload it
-   through CloudShell **Actions → Upload file**.
+1. Sign in to your AWS account in `ap-southeast-2` (or the region you prefer, and change it everywhere below) and open CloudShell.
+2. Get the code: `git clone https://github.com/VLucasChen/Aussie-Ecoguard`.
 3. Deploy. Only the media functions need a third-party library (OpenCV), which the build script
    downloads into a Lambda layer, so `sam build` and Docker are not needed
    (if CloudShell has no SAM CLI: `pip install aws-sam-cli`):
@@ -424,3 +423,55 @@ Account and project identifiers are left out of this public copy: replace the pl
 | Project number | `<your GCP project number>` |
 | Region | `australia-southeast1` (Sydney) |
 | Used for | Cloud Run (detector, search), Cloud Build, Artifact Registry, Cloud Storage (model files) |
+
+## Cost
+
+Nothing here needs an always-on server, so an idle deployment costs very little, but it is not free. Check the current
+price pages before you deploy, and set a budget alert in both clouds first.
+
+| Part | How it is charged | Idle |
+|---|---|---|
+| Lambda, API Gateway, EventBridge, SNS, Lex, Cognito | Per request or per monthly active user, with free tiers | Near zero |
+| DynamoDB | On demand: per request, plus storage | Storage only |
+| S3 | Storage and requests | The uploaded files and thumbnails |
+| Cloud Run (detector and search) | While an instance is handling requests or kept warm; scales to zero | **Zero at `--min-instances 0`** |
+| Cloud Storage, Artifact Registry | Storage | The 1.1 GB model bucket and the container images (the detector's is several GB) |
+| Cloud Build | Per build minute | Zero |
+
+Things that raise the bill:
+
+- **`--min-instances 1` on the detector** keeps one 4 GB, 2-CPU instance running all the time. Use it only for a demo, and
+  set it back to `0` afterwards.
+- **Inference is CPU-only**, about 7 s per image, so a large batch of uploads keeps the detector busy and billed for
+  that long. A 60-frame video takes about seven minutes.
+- **Lex** is charged per request, so a load test against the chatbot costs more than a load test against the REST API.
+
+## Clean up
+
+Deleting the stacks removes everything the project created. Order matters because S3 will not delete a bucket that still
+holds files.
+
+**AWS** (CloudShell, in the region you deployed to):
+
+```bash
+BUCKET=$(aws cloudformation describe-stacks --stack-name ecoguard-dev \
+  --query "Stacks[0].Outputs[?OutputKey=='MediaBucketName'].OutputValue" --output text)
+aws s3 rm "s3://$BUCKET" --recursive          # empty the media bucket first
+sam delete --stack-name ecoguard-dev          # Cognito, API, functions, table, topic, Lex bot, bucket
+```
+
+**Google Cloud**:
+
+```bash
+gcloud run services delete ecoguard-detector --region australia-southeast1
+gcloud run services delete ecoguard-search --region australia-southeast1
+gcloud storage rm -r "gs://$GCP_PROJECT-models"                         # the model bucket
+gcloud artifacts repositories list --location australia-southeast1     # then delete the one Cloud Build created
+```
+
+Source deploys store their images in a repository Cloud Build creates (normally named `cloud-run-source-deploy`):
+`gcloud artifacts repositories delete cloud-run-source-deploy --location australia-southeast1`.
+
+**Web UI**: delete the Vercel project, and any DNS record you pointed at it.
+
+Afterwards, confirm in each cloud's billing page that nothing is still running, and remove any budget alerts you no longer need.
