@@ -159,3 +159,6 @@ infra/aws/.build/
 # macOS
 .DS_Store
 eval/images/
+
+web/test-results/
+web/playwright-report/

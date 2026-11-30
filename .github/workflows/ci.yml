@@ -41,9 +41,20 @@ jobs:
           cache: npm
           cache-dependency-path: web/package-lock.json
       - run: npm ci
-      - run: npx prettier --check src
+      - run: npx prettier --check src tests
       - run: npx eslint . --max-warnings 0
       - run: npx tsc --noEmit
+      - run: npm test
       - run: npm run build
       - name: Build the demo
         run: VITE_DEMO=1 npm run build -- --base ./
+      - name: End-to-end tests (demo build in a real browser)
+        run: |
+          npx playwright install --with-deps chromium
+          npm run test:e2e
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-traces
+          path: web/test-results
+          retention-days: 7

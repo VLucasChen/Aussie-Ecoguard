@@ -82,6 +82,12 @@ The APIs answer one web origin at a time, so a local dev server needs the stack 
 (`web/scripts/build-demo-data.py`, which writes `web/public/demo/`). The `pages` workflow publishes it at `/demo/`.
 If a route or response shape changes in the backend, change the demo backend too.
 
+**Web tests.** `npm test` runs Vitest unit tests on the pure logic (`web/tests/unit`: tag-query validation, lost-pet
+scoring, float16 embedding decoding, chatbot parsing). `npm run test:e2e` builds the demo and drives it in Chromium with
+Playwright (`web/tests/e2e`): upload, duplicate refusal, search by tag, lost-pet ranking, search by uploaded file,
+chatbot and alerts. Both run in CI. They exercise the UI against the simulated backend, not against real AWS or
+Google Cloud. Set `PW_CHROMIUM` to a Chromium binary if `npx playwright install` is not possible.
+
 ## Change the model evaluation
 
 `eval/fetch_dataset.py` builds the photo list, `eval/run_eval.py` runs the detector's own code, `eval/score.py` and

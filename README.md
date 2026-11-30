@@ -149,7 +149,8 @@ No cloud account is needed: AWS is mocked with moto and Cognito tokens are signe
 ```bash
 make test        # about 330 tests
 make lint        # ruff, and cfn-lint on the template
-make web         # type-check and build the web UI
+make web         # format, lint, type-check, unit tests and build the web UI
+make web-e2e     # Playwright tests: upload, duplicate, search, lost pet, chatbot, alerts (demo build)
 ```
 
 To deploy your own copy (AWS SAM, then two Cloud Run services, then the web UI), follow [docs/RUNBOOK.md](docs/RUNBOOK.md).
