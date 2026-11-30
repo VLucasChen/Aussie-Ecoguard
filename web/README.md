@@ -14,7 +14,7 @@ npm run dev               # http://localhost:5173 (use localhost, not 127.0.0.1)
 `VITE_*` values are public browser configuration; never put secrets in `.env`.
 The APIs accept one web origin at a time (CORS), so for local development deploy AWS with
 `AllowedOrigin=http://localhost:5173` and set the search service's `ALLOWED_ORIGIN` to the same value
-(see "Allowed web origin" in [docs/deployment.md](../docs/deployment.md)).
+(see "Allowed web origin" in [docs/RUNBOOK.md](../docs/RUNBOOK.md)).
 
 ## Pages and the APIs they use
 

@@ -1,6 +1,6 @@
-# Design notes
+# FAQ
 
-The reasoning behind the main design decisions, and the questions people usually ask about them.
+Questions people usually ask about the design, with honest answers. The reasoning behind the main choices is in [DECISIONS.md](DECISIONS.md).
 
 ## The architecture in six points
 
@@ -30,8 +30,7 @@ mounted into the container; the detector reads `MODEL_DIR` and `CLIP_DIR` and th
 tagger Lambda only knows the detector's URL. (A different model family with a different output format
 would need the parser changed.)
 
-**Which models, and is the entry model allowed?** MegaDetector v5a finds the animals (the spec's
-first model); Google's SpeciesNet, with an Australian geofence, names the species of each box; CLIP
+**Which models?** MegaDetector v5a finds the animals; Google's SpeciesNet, with an Australian geofence, names the species of each box; CLIP
 re-checks the cases SpeciesNet is weak at: cane toads (it rarely recognises them), and cats and dogs in
 ordinary photos (it is trained on camera traps), then describes pets for the lost-pet search.
 
@@ -46,7 +45,7 @@ reading straight from the bucket took about 7 minutes. The startup probe holds t
 models are loaded, and one instance can be kept warm before a demo. For production we would keep
 a minimum instance, or accept the first-request delay to save money.
 
-**Why is the web UI on Vercel?** It is a static site: hosting it needs no cloud service, Vercel deploys on every push and gives HTTPS, and the spec leaves hosting open. All data and processing are in AWS and Google Cloud.
+**Why is the web UI on Vercel?** It is a static site: hosting it needs no cloud service, Vercel deploys on every push and gives HTTPS. All data and processing are in AWS and Google Cloud.
 
 **Why a copy at start instead of the model in the image?** It keeps the image small and the model
 swappable without rebuilding; the cost is the 20 s copy at start.
@@ -55,7 +54,7 @@ swappable without rebuilding; the cost is the 20 s copy at start.
 the checksum so S3 rejects content that does not match; the file's key is its hash, so a second upload
 finds the existing record (HTTP 409). A file that never got tagged can be uploaded again by its owner.
 
-**Why only cats and dogs for lost pets?** The spec's lost pets are domestic pets, and a search by breed and
+**Why only cats and dogs for lost pets?** Lost pets are domestic pets, and a search by breed and
 colour needs a description of the animal. The detector computes colour, breed and an appearance vector only
 for cats and dogs (`pets.species` in `model_config.json`). Every other species is still found in Search (by
 tag, by uploaded file), by species and in the chatbot, only without colour or breed ranking. Another pet,
@@ -69,7 +68,7 @@ search, never in e-mail. Signed links are created only after that check; gallery
 (no wildcard resources); the S3 bucket is private; CORS allows one configured origin; the detector only
 downloads from our own bucket; the machine client secret is never stored; short-lived tokens.
 
-**What is the video rule?** One frame per 10 s as the spec says; a species' count is the largest count seen in
+**What is the video rule?** One frame per 10 s; a species' count is the largest count seen in
 any single frame, so one fox walking through three frames is one fox. An animal visible only between
 sampled frames is missed; that is a property of the sampling.
 
