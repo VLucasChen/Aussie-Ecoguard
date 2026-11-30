@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aussie EcoGuard</title>
+  <meta name="description" content="A multi-cloud serverless platform that finds invasive pests and lost pets in wildlife photos and videos: AWS, Google Cloud Run, SpeciesNet and CLIP.">
+  <meta property="og:title" content="Aussie EcoGuard">
+  <meta property="og:description" content="Which animals are on camera, answered from photos and videos. AWS serverless, Google Cloud Run and a measured detector.">
+  <meta property="og:image" content="https://vlucaschen.github.io/Aussie-Ecoguard/images/search.jpg">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23166a4a'/%3E%3Cpath d='M16 6v20M7 11l18 10M7 21l18-10' stroke='white' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      --bg: #ffffff; --soft: #f4f7f5; --text: #1c2b26; --muted: #55645d; --border: #d3ddd8;
+      --accent: #166a4a; --good: #1a7f37; --hero: #0f2f24; --hero-text: #e6f3ec; --bar: #2c7be5;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0d1511; --soft: #131d18; --text: #e4efe9; --muted: #93a39b; --border: #26362f;
+        --accent: #4cc38a; --good: #3fb950; --hero: #0a211a; --hero-text: #e6f3ec; --bar: #5b9cf0;
+      }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text);
+      font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    a { color: var(--accent); }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .9em;
+      background: var(--soft); border: 1px solid var(--border); border-radius: 5px; padding: 0 4px; }
+
+    header.hero { background: var(--hero); color: var(--hero-text); padding: 72px 0 56px; }
+    .eyebrow { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; opacity: .75; margin: 0 0 12px; }
+    .hero h1 { font-size: clamp(34px, 6vw, 56px); line-height: 1.08; margin: 0 0 18px; letter-spacing: -0.02em; max-width: 780px; }
+    .hero p.lead { font-size: 19px; max-width: 700px; margin: 0 0 28px; opacity: .9; }
+    .cta { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn { display: inline-block; padding: 11px 18px; border-radius: 8px; font-weight: 600; text-decoration: none; }
+    .btn.primary { background: #ffffff; color: #0f2f24; }
+    .btn.ghost { border: 1px solid rgba(255,255,255,.45); color: #ffffff; }
+
+    .shot { margin: -28px auto 0; position: relative; }
+    .shot img { width: 100%; display: block; border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 12px 32px rgba(0,0,0,.18); }
+    .caption { color: var(--muted); font-size: 14px; text-align: center; margin: 10px 0 0; }
+
+    section { padding: 56px 0 8px; }
+    h2 { font-size: 28px; margin: 0 0 8px; letter-spacing: -0.01em; }
+    .sub { color: var(--muted); margin: 0 0 24px; max-width: 740px; }
+
+    .grid3 { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+    .card { border: 1px solid var(--border); border-radius: 10px; padding: 18px; background: var(--bg); }
+    .card h3 { margin: 0 0 6px; font-size: 17px; }
+    .card p { margin: 0; color: var(--muted); font-size: 15px; }
+    .num { font-size: 30px; font-weight: 700; color: var(--good); line-height: 1.1; margin-bottom: 4px; }
+
+    .diagram { background: #ffffff; border: 1px solid var(--border); border-radius: 12px; padding: 8px; }
+    .diagram img { width: 100%; display: block; }
+    .pair { display: grid; gap: 16px; grid-template-columns: 1fr 1fr; margin-bottom: 16px; }
+    .pair img { width: 100%; border-radius: 10px; border: 1px solid var(--border); display: block; }
+    @media (max-width: 720px) { .pair { grid-template-columns: 1fr; } }
+
+    table { width: 100%; border-collapse: collapse; font-size: 15px; }
+    th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-weight: 600; font-size: 13px; text-transform: uppercase; letter-spacing: .04em; }
+    td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+    tr.hl td { font-weight: 700; background: var(--soft); }
+    .chart { margin-top: 20px; background: #ffffff; border: 1px solid var(--border); border-radius: 12px; padding: 8px; }
+    .chart img { width: 100%; display: block; }
+
+    ul.clean { padding-left: 20px; margin: 0; }
+    ul.clean li { margin: 0 0 8px; }
+    pre { background: var(--soft); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; overflow-x: auto; font-size: 14px; }
+    footer { padding: 48px 0 56px; color: var(--muted); font-size: 14px; }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Multi-cloud serverless · computer vision</p>
+      <h1>Which animals are on camera, answered from photos and videos.</h1>
+      <p class="lead">Aussie EcoGuard finds invasive pests and lost pets in wildlife footage, tags every upload automatically, and lets people search, ask a chatbot and get alerts. AWS runs the serverless core; Google Cloud Run runs the models.</p>
+      <div class="cta">
+        <a class="btn primary" href="https://github.com/VLucasChen/Aussie-Ecoguard">View the code</a>
+        <a class="btn ghost" href="https://github.com/VLucasChen/Aussie-Ecoguard/blob/main/docs/ARCHITECTURE.md">Architecture</a>
+        <a class="btn ghost" href="https://github.com/VLucasChen/Aussie-Ecoguard/blob/main/docs/EVALUATION.md">Evaluation</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <div class="shot">
+      <img src="images/tour.gif" alt="A tour of the web UI: uploading a photo and seeing the detected species, searching by tag, matching a lost cat by photo, and asking the chatbot about foxes">
+      <p class="caption">The web UI. The backend is mocked for these screenshots and the photos are openly licensed (<a href="https://github.com/VLucasChen/Aussie-Ecoguard/blob/main/docs/images/CREDITS.md">credits</a>).</p>
+    </div>
+
+    <section>
+      <h2>The model is one part. The system around it is the work.</h2>
+      <p class="sub">A 1.1 GB model that must not make anyone wait, uploads that must never be stored twice, and two clouds that must trust each other without sharing a secret.</p>
+      <div class="grid3">
+        <div class="card"><div class="num">7 min → 1 min</div><h3>Cold start</h3><p>Loading models from a storage mount made thousands of small reads. Copying them to memory first and holding traffic behind a startup probe fixed it.</p></div>
+        <div class="card"><div class="num">0% → 68%</div><h3>Cane toad recall</h3><p>SpeciesNet never named a cane toad. A zero-shot CLIP second opinion, used only where the first model fails, finds 17 of 25 with no wrong tags.</p></div>
+        <div class="card"><div class="num">0 secrets</div><h3>Shared between clouds</h3><p>Google Cloud verifies Cognito's JWTs with its public keys. Service calls use a client-credentials token whose secret is read at run time and never stored.</p></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Architecture</h2>
+      <p class="sub">A browser uploads straight to S3; EventBridge fans each file out to thumbnail, video-frame and tagging functions; the tagger calls the detector on Cloud Run; DynamoDB Streams drive e-mail alerts.</p>
+      <div class="diagram"><img src="architecture.png" alt="Architecture diagram: browser, API Gateway, Lambda functions, S3, EventBridge, DynamoDB, SNS and Lex on AWS; detector and search services on Google Cloud Run"></div>
+    </section>
+
+    <section>
+      <h2>The web UI</h2>
+      <p class="sub">Upload with a server-side verdict, search by species and count, find a lost pet by photo, and ask the chatbot in plain English.</p>
+      <div class="pair"><img src="images/upload.jpg" alt="Upload page showing a processed fox photo"><img src="images/search.jpg" alt="Search results with bulk tag management"></div>
+      <div class="pair"><img src="images/lost-pet.jpg" alt="Lost-pet search results ranked by match"><img src="images/chatbot.jpg" alt="Chatbot answering a question about foxes"></div>
+    </section>
+
+    <section>
+      <h2>Evaluation</h2>
+      <p class="sub">Measured on 230 openly licensed photos taken in Australia: six target species (25 photos each) and 80 photos of native animals that must not get a target tag.</p>
+      <table>
+        <thead><tr><th>Species</th><th class="n">SpeciesNet alone</th><th class="n">+ CLIP second opinion</th><th class="n">Precision</th></tr></thead>
+        <tbody>
+          <tr><td>fox</td><td class="n">72%</td><td class="n">72%</td><td class="n">100%</td></tr>
+          <tr><td>feral pig</td><td class="n">60%</td><td class="n">60%</td><td class="n">100%</td></tr>
+          <tr class="hl"><td>cane toad</td><td class="n">0%</td><td class="n">68%</td><td class="n">100%</td></tr>
+          <tr><td>rabbit</td><td class="n">80%</td><td class="n">80%</td><td class="n">100%</td></tr>
+          <tr><td>cat</td><td class="n">76%</td><td class="n">76%</td><td class="n">95%</td></tr>
+          <tr><td>dog</td><td class="n">56%</td><td class="n">56%</td><td class="n">100%</td></tr>
+        </tbody>
+      </table>
+      <div class="chart"><img src="images/recall.png" alt="Recall per species with and without the CLIP second opinion, with 95% intervals"></div>
+    </section>
+
+    <section>
+      <h2>What is verified, and what is not</h2>
+      <ul class="clean">
+        <li><b>Verified:</b> about 330 automated tests (AWS mocked, tokens signed locally), template validation, lint and a web build on every push; the models measured on 230 photos; the deployed system exercised end to end.</li>
+        <li><b>Not measured:</b> camera-trap footage (these are ordinary photos), box-level counts, and lost-pet matching quality. Twenty-five photos per species is a small sample, so the intervals are wide.</li>
+        <li><b>Known limits:</b> CPU inference at about 7 s per image; video sampled every 10 s; a signed media link works for whoever holds it until it expires (ten minutes in galleries, 60 seconds for "open original").</li>
+        <li><b>Models are used as published.</b> MegaDetector, SpeciesNet and CLIP were not trained here; the work is everything around them.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Run it</h2>
+      <p class="sub">No cloud account needed: AWS is mocked and Cognito tokens are signed locally.</p>
+<pre>git clone https://github.com/VLucasChen/Aussie-Ecoguard
+cd Aussie-Ecoguard
+make test      # about 330 tests
+make lint      # ruff and cfn-lint
+make web       # type-check and build the UI</pre>
+      <p>Deploying your own copy (AWS SAM, two Cloud Run services, the web UI) is in the <a href="https://github.com/VLucasChen/Aussie-Ecoguard/blob/main/docs/RUNBOOK.md">runbook</a>.</p>
+    </section>
+  </div>
+
+  <footer>
+    <div class="wrap">Lucas Huang · <a href="https://github.com/VLucasChen">github.com/VLucasChen</a> · MIT licence</div>
+  </footer>
+</body>
+</html>
