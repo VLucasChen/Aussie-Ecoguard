@@ -2,7 +2,9 @@ import { useState, useLayoutEffect, useRef, useEffect } from 'react'
 import type { FormEvent, ReactNode } from 'react'
 import { Link, NavLink, Navigate, Outlet, Route, Routes, useNavigate, useLocation } from 'react-router-dom'
 import { confirmResetPassword, confirmSignIn, confirmUserAttribute, fetchAuthSession, resetPassword, sendUserAttributeVerificationCode, signIn } from 'aws-amplify/auth'
-import { apiUrl, configured } from './config'
+import { apiUrl, configured, DEMO } from './config'
+import { DemoBanner } from './demo/ui'
+import { enterDemo, markSignedOut } from './demo/backend'
 import { authenticatedGet, useAuth } from './auth'
 import { gcpWhoami, errorMessage, NETWORK_MESSAGE } from './api'
 import { UploadPage, SearchPage, ResultsPage, LostPetPage, ChatbotPage, SubscriptionsPage, ManageMyUploadPage } from './Features'
@@ -74,6 +76,8 @@ function Login() {
     finally { setBusy(false) }
   }
   return <AuthShell title={stage === 'login' ? 'Welcome back' : 'Set your password'} subtitle={stage === 'login' ? 'Sign in with your AussieEcoGuard account.' : 'Cognito requires a new password on your first login.'}>
+    {DEMO && <div className="notice demo-enter"><p>This is the demo. There are no real accounts: you sign in as a demo visitor, and the backend is simulated in your browser.</p>
+      <button type="button" onClick={() => { enterDemo(); void finish() }}>Enter the demo</button></div>}
     {stage === 'login' ? <form className="stack" onSubmit={submitLogin}>
       <label>Email address<input type="email" required autoComplete="username" value={email} onChange={e=>setEmail(e.target.value)}/></label>
       <label>Password<input type="password" required autoComplete="current-password" value={password} onChange={e=>setPassword(e.target.value)}/></label>
@@ -180,6 +184,7 @@ function Layout() {
     }
   }
   const logout = async () => {
+    if (DEMO) markSignedOut()
     try { await auth.logout(); navigate('/login', { replace: true }) }
     catch { setError('Could not contact Cognito to complete global sign-out. Check your connection and try again.') }
   }
@@ -189,7 +194,7 @@ function Layout() {
     <div className={`sidebar-submenu ${searchMenuOpen ? 'open' : ''}`} id="search-submenu" aria-hidden={!searchMenuOpen}><div className="sidebar-submenu-inner"><Link to="/search?tab=tags" className={activeSearchTab === 'tags' ? 'active' : ''} aria-current={activeSearchTab === 'tags' ? 'page' : undefined}>Tags</Link><Link to="/search?tab=thumbnail" className={activeSearchTab === 'thumbnail' ? 'active' : ''} aria-current={activeSearchTab === 'thumbnail' ? 'page' : undefined}>Thumbnail URL</Link><Link to="/search?tab=uploaded-file" className={activeSearchTab === 'uploaded-file' ? 'active' : ''}aria-current={activeSearchTab === 'uploaded-file' ? 'page' : undefined}>Uploaded file</Link></div></div>
     <NavLink className="sidebar-nav-item" to="/manage">Manage my uploads</NavLink><NavLink className="sidebar-nav-item" to="/results">Results</NavLink><NavLink className="sidebar-nav-item" to="/lost-pet">Lost pet</NavLink><NavLink className="sidebar-nav-item" to="/chat">Chatbot</NavLink><NavLink className="sidebar-nav-item" to="/subscriptions">Alerts</NavLink><NavLink className="sidebar-nav-item" to="/profile">Profile & security</NavLink></nav>
     <div className="sidebar-bottom"><span className="mini-label">Signed in</span><strong>{auth.email}</strong><button className="button-secondary" onClick={() => void logout()}>Sign out</button><ErrorMessage message={error}/></div>
-  </aside><div className="workspace"><header className="topbar"><span>Wildlife media intelligence</span><span className="pill">Secure session</span></header><main className="content" key={location.pathname}><Outlet/></main></div></div>
+  </aside><div className="workspace"><DemoBanner/><header className="topbar"><span>Wildlife media intelligence</span><span className="pill">Secure session</span></header><main className="content" key={location.pathname}><Outlet/></main></div></div>
 }
 function Dashboard() { return <><div className="eyebrow">AUSSIE ECOGUARD</div><h1>Welcome to your workspace</h1><p className="lead">Your identity is authenticated with AWS Cognito, and these pages require a valid session.</p><div className="tiles"><Link className="tile" to="/upload"><span>01</span><h3>Upload media</h3><p>Secure presigned S3 uploads with duplicate detection</p></Link><Link className="tile" to="/search"><span>02</span><h3>Search wildlife</h3><p>Search species, inspect thumbnails and manage tags</p></Link><Link className="tile" to="/profile"><span>03</span><h3>Security check</h3><p>Test your authenticated AWS /me endpoint</p></Link></div></> }
 function Profile() {

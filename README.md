@@ -7,6 +7,7 @@
 </p>
 
 <p align="center">
+  <a href="https://vlucaschen.github.io/Aussie-Ecoguard/demo/"><b>Live demo</b></a> ·
   <a href="https://vlucaschen.github.io/Aussie-Ecoguard/"><b>Project page</b></a> ·
   <a href="#run-the-tests"><b>Run it</b></a> ·
   <a href="docs/ARCHITECTURE.md"><b>Architecture</b></a> ·
@@ -130,6 +131,15 @@ animals that must not get a target tag. [Method, limits and how to reproduce](do
   detector found no animal at all. None of the 80 native-animal photos got a target tag.
 - Only 25 photos per species, and they are ordinary photos rather than camera-trap frames, so the intervals are wide
   (for example dog 37% to 73%).
+
+## Try the demo
+
+**[vlucaschen.github.io/Aussie-Ecoguard/demo](https://vlucaschen.github.io/Aussie-Ecoguard/demo/)** runs the real web UI
+with the backend simulated in your browser, so it needs no account and costs nothing. Upload a sample photo, search by
+species, match a lost cat by photo, ask the chatbot, and edit or delete your own uploads. The sample photos carry the
+real detector's output (tags, colours, breeds and CLIP embeddings, from `web/scripts/build-demo-data.py`), and the
+query, access and lost-pet ranking rules are ported from the backend. The models themselves do not run in the browser,
+so a photo of your own gets no tags there.
 
 ## Run the tests
 

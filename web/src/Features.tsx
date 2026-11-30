@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { FormEvent, MouseEvent, ReactNode } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
+import { DemoSamples } from './demo/ui'
 import {
   awsGet, awsPost, errorMessage, gcpFileSearch, openOriginal, uploadMedia, waitForProcessing,
   type FileSearch, type MediaFile, type LostPetMatch, type LostPetSearch,
@@ -45,6 +46,8 @@ export function UploadPage() {
         const final = result.sha256 ? await waitForProcessing(result.sha256, isVideo ? 20 : 40) : null
         if (final?.status === 'INVALID') {
           setUploaded(null); setStatus(''); setError(final.message || 'The file was rejected: it is not valid media.')
+        } else if (final?.status === 'READY' && final.message) {
+          setStatus(final.message)
         } else if (final?.status === 'READY') {
           const found = Object.entries(final.tags || {}).map(([tag, count]) => `${tag} × ${count}`).join(', ')
           setStatus(`Upload complete and processed. ${found ? `Detected: ${found}.` : 'No target species were detected.'}`)
@@ -62,6 +65,7 @@ export function UploadPage() {
         <label>Select image or video
           <input type="file" accept=".jpg,.jpeg,.png,.webp,.bmp,.mp4,.mov,.avi,image/jpeg,image/png,image/webp,image/bmp,video/mp4,video/quicktime,video/x-msvideo" required onChange={event => { setFile(event.target.files?.[0] ?? null); setUploaded(null); setStatus(''); setError('') }} />
         </label>
+        <DemoSamples onPick={picked => { setFile(picked); setUploaded(null); setStatus(''); setError('') }}/>
         {file && <div className="notice">{file.name} · {(file.size / 1024 / 1024).toFixed(2)} MB</div>}
         <label>Visibility
           <select value={visibility} onChange={e => setVisibility(e.target.value as 'public' | 'private')}>
@@ -368,6 +372,7 @@ export function SearchPage() {
         <form className="stack" onSubmit={searchByFile}>
           <label>Image or video<input type="file" required accept=".jpg,.jpeg,.png,.webp,.bmp,.mp4,.mov,.avi"
             onChange={e=>{setUploadFile(e.target.files?.[0]??null);setUploadResults(null);setError('')}}/></label>
+          <DemoSamples onPick={picked=>{setUploadFile(picked);setUploadResults(null);setError('')}}/>{uploadFile && <div className="notice">{uploadFile.name}</div>}
           <button disabled={!uploadFile||busy}>{busy?'Analysing (may take a while)…':'Search by uploaded file'}</button>
         </form>
         <Notice text={error} error/>
@@ -416,7 +421,7 @@ export function LostPetPage() {
   }
   return <><Intro eyebrow="LOST PET SEARCH" title="Find matching pet sightings">Search recent public sightings of lost cats and dogs by description, or provide a photo of the missing pet.</Intro>
     <div className="two-panels"><section className="panel"><h2>Search by description (AWS)</h2><form className="stack" onSubmit={submitText}><label>Species<select value={species} onChange={e=>setSpecies(e.target.value)}><option value="cat">Cat</option><option value="dog">Dog</option></select><span className="field-hint">Pets the model describes: cat, dog. For other species use <Link to="/search">Search</Link>.</span></label><label>Colour<input value={colour} onChange={e=>setColour(e.target.value)} placeholder="e.g. ginger"/></label><label>Breed<input value={breed} onChange={e=>setBreed(e.target.value)} placeholder="optional"/></label><label>Look back (days)<input type="number" value={days} min={1} max={365} onChange={e=>setDays(Number(e.target.value))}/></label><button disabled={busy}>Search sightings</button></form></section>
-    <section className="panel"><h2>Search by photo (GCP)</h2><form className="stack" onSubmit={submitPhoto}><label>Photo of missing pet<input type="file" required accept=".jpg,.jpeg,.png,.webp,.bmp" onChange={e=>setFile(e.target.files?.[0]??null)}/></label><label>Look back (days)<input type="number" value={photoDays} min={1} max={365} onChange={e=>setPhotoDays(Number(e.target.value))}/></label><p className="small">The file is analysed in memory and is not stored as an upload.</p><button disabled={!file||busy}>Match photo</button></form></section></div>
+    <section className="panel"><h2>Search by photo (GCP)</h2><form className="stack" onSubmit={submitPhoto}><label>Photo of missing pet<input type="file" required accept=".jpg,.jpeg,.png,.webp,.bmp" onChange={e=>setFile(e.target.files?.[0]??null)}/></label><DemoSamples only={['cat','dog']} onPick={setFile}/>{file && <div className="notice">{file.name}</div>}<label>Look back (days)<input type="number" value={photoDays} min={1} max={365} onChange={e=>setPhotoDays(Number(e.target.value))}/></label><p className="small">The file is analysed in memory and is not stored as an upload.</p><button disabled={!file||busy}>Match photo</button></form></section></div>
     <Notice text={error} error/><Working busy={busy} text="Searching sightings…"/><Notice text={message}/>
     {matches && <MediaResults title="Possible matches" files={matches.map(m=>({...m.file,score:m.score}))}/>}
   </>

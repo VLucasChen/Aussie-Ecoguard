@@ -73,6 +73,12 @@ The APIs answer one web origin at a time, so a local dev server needs the stack 
 `AllowedOrigin=http://localhost:5173` (see the [runbook](RUNBOOK.md#allowed-web-origin-cors)).
 `web/scripts/capture-screens.cjs` runs the UI with a mocked backend and takes the README screenshots.
 
+**Demo mode.** `VITE_DEMO=1 npm run build -- --base ./` builds the UI against a backend simulated in the browser
+(`web/src/demo/backend.ts`): same routes and response shapes, the access, query and lost-pet rules ported from
+`eco_common`, and sample photos whose tags, colours, breeds and embeddings come from the real detector
+(`web/scripts/build-demo-data.py`, which writes `web/public/demo/`). The `pages` workflow publishes it at `/demo/`.
+If a route or response shape changes in the backend, change the demo backend too.
+
 ## Change the model evaluation
 
 `eval/fetch_dataset.py` builds the photo list, `eval/run_eval.py` runs the detector's own code, `eval/score.py` and

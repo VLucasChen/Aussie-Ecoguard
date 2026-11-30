@@ -111,3 +111,11 @@ input::placeholder,textarea::placeholder{color:#66746b;font-weight:400;opacity:1
 .sidebar nav .sidebar-submenu a.active {background: #e8f4ed; color: #1e6b4c;}}
 /* Respect reduced-motion preferences */
 @media (prefers-reduced-motion: reduce) {.sidebar-chevron,.sidebar-submenu { transition: none;}}
+/* Demo build only */
+.demo-banner{background:#fff6d6;color:#5a4400;border-bottom:1px solid #ecd27a;padding:8px 24px;font-size:14px}
+.demo-banner a{color:#5a4400;font-weight:600}
+.demo-samples{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.demo-sample{display:inline-flex;align-items:center;gap:6px;padding:4px 10px 4px 4px;border-radius:999px;background:var(--surface-2,#eef4f0);color:inherit;border:1px solid rgba(0,0,0,.08);font-size:13px;font-weight:600;cursor:pointer;min-height:0}
+.demo-sample img{width:28px;height:28px;object-fit:cover;border-radius:50%}
+.demo-enter{display:flex;flex-direction:column;gap:10px;margin-bottom:16px}
+.demo-enter p{margin:0}
