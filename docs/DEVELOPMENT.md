@@ -69,6 +69,9 @@ cd web && cp .env.example .env     # fill in the stack outputs
 npm ci && npm run dev              # http://localhost:5173
 ```
 
+The UI is formatted with Prettier and linted with ESLint (`npm run format`, `npm run lint`); CI fails on unformatted
+code or any lint warning. `make demo` builds and serves the demo, which needs no cloud account.
+
 The APIs answer one web origin at a time, so a local dev server needs the stack deployed with
 `AllowedOrigin=http://localhost:5173` (see the [runbook](RUNBOOK.md#allowed-web-origin-cors)).
 `web/scripts/capture-screens.cjs` runs the UI with a mocked backend and takes the README screenshots.

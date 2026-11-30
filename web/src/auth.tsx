@@ -19,13 +19,20 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     try {
       await getCurrentUser()
       const attributes = await fetchUserAttributes()
-      setState({ checking: false, signedIn: true, emailVerified: attributes.email_verified === 'true', email: attributes.email || '' })
+      setState({
+        checking: false,
+        signedIn: true,
+        emailVerified: attributes.email_verified === 'true',
+        email: attributes.email || '',
+      })
     } catch {
       setState({ checking: false, signedIn: false, emailVerified: false, email: '' })
     }
   }, [])
 
-  useEffect(() => { void refresh() }, [refresh])
+  useEffect(() => {
+    void refresh()
+  }, [refresh])
 
   // Amplify keeps the tokens in localStorage, so signing out in another tab removes them here too, but this
   // tab's React state would not notice. Check the stored session when another tab changes it, when this tab
@@ -35,10 +42,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const recheck = async () => {
       try {
         const session = await fetchAuthSession()
-        if (!session.tokens) setState(s => s.signedIn ? { checking: false, signedIn: false, emailVerified: false, email: '' } : s)
-      } catch { /* keep the current state */ }
+        if (!session.tokens)
+          setState(s => (s.signedIn ? { checking: false, signedIn: false, emailVerified: false, email: '' } : s))
+      } catch {
+        /* keep the current state */
+      }
     }
-    const onVisible = () => { if (document.visibilityState === 'visible') void recheck() }
+    const onVisible = () => {
+      if (document.visibilityState === 'visible') void recheck()
+    }
     window.addEventListener('storage', recheck)
     window.addEventListener('focus', recheck)
     window.addEventListener(UNAUTHORIZED_EVENT, recheck)
@@ -52,8 +64,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, [])
 
   const logout = useCallback(async () => {
-    try { await signOut({ global: true }) }
-    finally { setState({ checking: false, signedIn: false, emailVerified: false, email: '' }) }
+    try {
+      await signOut({ global: true })
+    } finally {
+      setState({ checking: false, signedIn: false, emailVerified: false, email: '' })
+    }
   }, [])
 
   const value = useMemo(() => ({ ...state, refresh, logout }), [state, refresh, logout])
@@ -72,6 +87,10 @@ export async function authenticatedGet(path: string): Promise<{ status: number; 
   if (!token) throw new Error('Please sign in first.')
   const response = await fetch(`${apiUrl}${path}`, { headers: { Authorization: token } })
   let body: unknown
-  try { body = await response.json() } catch { body = { message: 'Unexpected API response.' } }
+  try {
+    body = await response.json()
+  } catch {
+    body = { message: 'Unexpected API response.' }
+  }
   return { status: response.status, body }
 }
