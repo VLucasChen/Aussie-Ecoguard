@@ -150,7 +150,7 @@ No cloud account is needed: AWS is mocked with moto and Cognito tokens are signe
 make test        # about 330 tests
 make lint        # ruff, and cfn-lint on the template
 make web         # format, lint, type-check, unit tests and build the web UI
-make live-test    # smoke test against a deployed copy (needs a deployment, see docs/INTEGRATION_TESTS.md)
+make live-test    # smoke test against a deployed copy (written, not yet run: needs a deployment, see docs/INTEGRATION_TESTS.md)
 make web-e2e     # Playwright tests: upload, duplicate, search, lost pet, chatbot, alerts (demo build)
 ```
 
@@ -187,7 +187,7 @@ All routes except sign-up need a Cognito ID token. Full reference in the [runboo
 | [Runbook](docs/RUNBOOK.md) | Deploying to your own AWS and Google Cloud accounts, API reference, **cost and clean-up** |
 | [Troubleshooting](docs/TROUBLESHOOTING.md) | Symptoms, causes and fixes |
 | [Development guide](docs/DEVELOPMENT.md) | Code and test layout, adding a function or a species |
-| [Live integration test](docs/INTEGRATION_TESTS.md) | A smoke test of a deployed copy: sign-in, cross-cloud token, upload to tags, delete |
+| [Live integration test](docs/INTEGRATION_TESTS.md) | A smoke test of a deployed copy: sign-in, cross-cloud token, upload to tags, delete (written, not yet run) |
 | [Data model](docs/DATA_MODEL.md) | The DynamoDB table, items and query patterns |
 | [FAQ](docs/FAQ.md) | Questions people usually ask about the design |
 
@@ -206,6 +206,10 @@ All routes except sign-up need a Cognito ID token. Full reference in the [runboo
 - **The models are used as published.** MegaDetector, SpeciesNet and CLIP were not trained or fine-tuned here; the work
   is the system around them. Accuracy is measured on 230 ordinary photos (see [Evaluation](#evaluation)); it has not been
   measured on camera-trap footage. **Next:** the same comparison on public camera-trap data, and a box-level check of counts.
+- **No test has run against a live deployment yet.** The backend is tested with mocked AWS (moto), the UI with Vitest and
+  Playwright against a simulated backend. [A live smoke test](docs/INTEGRATION_TESTS.md) is written, but it has not been run
+  against a real deployment, and the hosted demo has no real backend (it is simulated in the browser). **Next:** deploy a
+  copy, run the smoke test, and add it to the release checklist.
 - **Inference is CPU-only**, about 7 s per image. GPUs, batching across requests or a quantised model would speed it up.
 - **Video is sampled once every 10 s**, so an animal visible only between samples is missed.
 - **Lost-pet search covers cats and dogs** and ranks by similarity of appearance; it does not identify an animal.

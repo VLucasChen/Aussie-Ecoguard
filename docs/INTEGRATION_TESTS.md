@@ -1,5 +1,10 @@
 # Live integration test
 
+> **Status: written, not yet run.** The test has been checked against the source code of the services (routes and response
+> shapes) and is skipped when the `ECOGUARD_*` variables are absent, but it has not yet been run against a real deployment.
+> If it fails on its first run, the likely cause is a detail of a response format, not the services. Update this note after
+> the first passing run.
+
 The unit tests (`make test`) mock AWS with moto, so they cannot see problems in the wiring: a missing IAM permission, a
 wrong EventBridge rule, the Cognito token check on Google Cloud, a presigned link that answers `AccessDenied`.
 `tests/integration/test_live_smoke.py` checks those against a real deployment. It does not run in the normal CI.
