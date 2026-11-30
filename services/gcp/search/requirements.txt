@@ -1,5 +1,5 @@
 flask~=3.1
-gunicorn~=26.2
+gunicorn~=27.0
 PyJWT[crypto]~=2.15
 requests~=2.32
 opencv-python-headless~=4.10
