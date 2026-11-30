@@ -92,5 +92,6 @@ cannot be used to reach anything else (SSRF), and it caps each download at 25 MB
 
 ## What is not measured
 
-Accuracy was only checked on a small set of our own photos, so no figure is claimed for unseen data. Lost-pet matching
-ranks by similarity of appearance and does not identify an animal. See the README for next steps.
+Accuracy was measured on 230 ordinary photos ([EVALUATION.md](EVALUATION.md)), not on camera-trap footage, and counts are
+not checked at box level. Lost-pet matching ranks by similarity of appearance and does not identify an animal, and it is
+not evaluated. See the README for next steps.

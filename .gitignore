@@ -158,3 +158,4 @@ infra/aws/.build/
 
 # macOS
 .DS_Store
+eval/images/

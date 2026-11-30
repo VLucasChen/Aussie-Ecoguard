@@ -34,10 +34,11 @@ would need the parser changed.)
 re-checks the cases SpeciesNet is weak at: cane toads (it rarely recognises them), and cats and dogs in
 ordinary photos (it is trained on camera traps), then describes pets for the lost-pet search.
 
-**How accurate is it?** On our own set of about 80 photos (fox, feral pig, cane toad, dog, cat, rabbit and
-Australian wildlife as negatives) it names foxes, feral pigs and cane toads correctly; a small or distant
-rabbit can be missed; tags are species only (no "mammal" or "animal"). The set is small and the photos are not
-camera-trap images, so we do not claim a percentage for new data.
+**How accurate is it?** On 230 openly licensed photos taken in Australia, the pipeline names the right species for 56%
+to 80% of photos of each target species, and its tags are right 95% to 100% of the time. Most misses are photos where the
+detector found no animal. The CLIP second opinion lifts cane toad recall from 0% to 68% and changes nothing else. None of
+80 native-animal photos got a target tag. These are ordinary photos, not camera-trap frames, and 25 per species is a small
+sample, so the intervals are wide. Details and method: [EVALUATION.md](EVALUATION.md).
 
 **What is the cold start?** Cloud Run can scale the detector to zero. A new instance copies the models
 to local disk and loads them, which took about 52 s on Cloud Run (20 s to copy, 32 s to load);
@@ -77,6 +78,6 @@ parallel batches in the tagger for long videos, and a CI pipeline.
 
 ## Known limits
 
-- No accuracy figure is claimed for unseen data: the models were only checked on a small set of our own photos.
+- Accuracy is measured on ordinary photos, not camera-trap footage, and counts are not checked at box level.
 - Cold starts are shortened, not eliminated; a warm instance (`--min-instances 1`) avoids them at a cost.
 - No training or fine-tuning: the models are used as published.

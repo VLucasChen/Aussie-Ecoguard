@@ -1,0 +1,5434 @@
+[
+ {
+  "photo_id": "264025835",
+  "expected": "fox",
+  "taxon": "Vulpes vulpes",
+  "failed": false,
+  "speciesnet": {
+   "tags": {
+    "fox": 1
+   },
+   "animals": [
+    {
+     "species": "fox",
+     "score": 0.9917,
+     "source": "speciesnet"
+    }
+   ]
+  },
+  "full": {
+   "tags": {
+    "fox": 1
+   },
+   "animals": [
+    {
+     "species": "fox",
+     "score": 0.9917,
+     "source": "speciesnet"
+    }
+   ]
+  }
+ },
+ {
+  "photo_id": "326263979",
+  "expected": "fox",
+  "taxon": "Vulpes vulpes",
+  "failed": false,
+  "speciesnet": {
+   "tags": {
+    "fox": 1
+   },
+   "animals": [
+    {
+     "species": "fox",
+     "score": 0.99,
+     "source": "speciesnet"
+    }
+   ]
+  },
+  "full": {
+   "tags": {
+    "fox": 1
+   },
+   "animals": [
+    {
+     "species": "fox",
+     "score": 0.99,
+     "source": "speciesnet"
+    }
+   ]
+  }
+ },
+ {
+  "photo_id": "508264175",
+  "expected": "fox",
+  "taxon": "Vulpes vulpes",
+  "failed": false,
+  "speciesnet": {
+   "tags": {},
+   "animals": []
+  },
+  "full": {
+   "tags": {},
+   "animals": []
+  }
+ },
+ {
+  "photo_id": "603545767",
+  "expected": "fox",
+  "taxon": "Vulpes vulpes",
+  "failed": false,
+  "speciesnet": {
+   "tags": {
+    "fox": 2
+   },
+   "animals": [
+    {
+     "species": "fox",
+     "score": 0.992,
+     "source": "speciesnet"
+    },
+    {
+     "species": "fox",
+     "score": 0.9899,
+     "source": "speciesnet"
+    }
+   ]
+  },
+  "full": {
+   "tags": {
+    "fox": 2
+   },
+   "animals": [
+    {
+     "species": "fox",
+     "score": 0.992,
+     "source": "speciesnet"
+    },
+    {
+     "species": "fox",
+     "score": 0.9899,
+     "source": "speciesnet"
+    }
+   ]
+  }
+ },
+ {
+  "photo_id": "193681492",
+  "expected": "fox",
+  "taxon": "Vulpes vulpes",
+  "failed": false,
+  "speciesnet": {
+   "tags": {},
+   "animals": []
+  },
+  "full": {
+   "tags": {},
+   "animals": []
+  }
+ },
+ {
+  "photo_id": "332638186",
+  "expected": "fox",
+  "taxon": "Vulpes vulpes",
+  "failed": false,
+  "speciesnet": {
+   "tags": {
+    "fox": 1
+   },
+   "animals": [
+    {
+     "species": "fox",
+     "score": 0.9638,
+     "source": "speciesnet"
+    }
+   ]
+  },
+  "full": {
+   "tags": {
+    "fox": 1
+   },
+   "animals": [
+    {
+     "species": "fox",
+     "score": 0.9638,
+     "source": "speciesnet"
+    }
+   ]
+  }
+ },
+ {
+  "photo_id": "459618602",
+  "expected": "fox",
+  "taxon": "Vulpes vulpes",
+  "failed": false,
+  "speciesnet": {
+   "tags": {
+    "fox": 1
+   },
+   "animals": [
+    {
+     "species": "fox",
+     "score": 0.9756,
+     "source": "speciesnet"
+    }
+   ]
+  },
+  "full": {
+   "tags": {
+    "fox": 1
+   },
+   "animals": [
+    {
+     "species": "fox",
+     "score": 0.9756,
+     "source": "speciesnet"
+    }
+   ]
+  }
+ },
+ {
+  "photo_id": "573158080",
+  "expected": "fox",
+  "taxon": "Vulpes vulpes",
+  "failed": false,
+  "speciesnet": {
+   "tags": {},
+   "animals": []
+  },
+  "full": {
+   "tags": {},
+   "animals": []
+  }
+ },
+ {
+  "photo_id": "326263886",
+  "expected": "fox",
+  "taxon": "Vulpes vulpes",
+  "failed": false,
+  "speciesnet": {
+   "tags": {
+    "fox": 1
+   },
+   "animals": [
+    {
+     "species": "fox",
+     "score": 0.9734,
+     "source": "speciesnet"
+    }
+   ]
+  },
+  "full": {
+   "tags": {
+    "fox": 1
+   },
+   "animals": [
+    {
+     "species": "fox",
+     "score": 0.9734,
+     "source": "speciesnet"
+    }
+   ]
+  }
+ },
+ {
+  "photo_id": "504508132",
+  "expected": "fox",
+  "taxon": "Vulpes vulpes",
+  "failed": false,
+  "speciesnet": {
+   "tags": {
+    "fox": 1
+   },
+   "animals": [
+    {
+     "species": "fox",
+     "score": 0.9767,
+     "source": "speciesnet"
+    }
+   ]
+  },
+  "full": {
+   "tags": {
+    "fox": 1
+   },
+   "animals": [
+    {
+     "species": "fox",
+     "score": 0.9767,
+     "source": "speciesnet"
+    }
+   ]
+  }
+ },
+ {
+  "photo_id": "349059647",
+  "expected": "fox",
+  "taxon": "Vulpes vulpes",
+  "failed": false,
+  "speciesnet": {
+   "tags": {
+    "fox": 1
+   },
+   "animals": [
+    {
+     "species": "fox",
+     "score": 0.9985,
+     "source": "speciesnet"
+    }
+   ]
+  },
+  "full": {
+   "tags": {
+    "fox": 1
+   },
+   "animals": [
+    {
+     "species": "fox",
+     "score": 0.9985,
+     "source": "speciesnet"
+    }
+   ]
+  }
+ },
+ {
+  "photo_id": "408858099",
+  "expected": "fox",
+  "taxon": "Vulpes vulpes",
+  "failed": false,
+  "speciesnet": {
+   "tags": {
+    "fox": 1
+   },
+   "animals": [
+    {
+     "species": "fox",
+     "score": 0.9969,
+     "source": "speciesnet"
+    }
+   ]
+  },
+  "full": {
+   "tags": {
+    "fox": 1
+   },
+   "animals": [
+    {
+     "species": "fox",
+     "score": 0.9969,
+     "source": "speciesnet"
+    }
+   ]
+  }
+ },
+ {
+  "photo_id": "576692357",
+  "expected": "fox",
+  "taxon": "Vulpes vulpes",
+  "failed": false,
+  "speciesnet": {
+   "tags": {},
+   "animals": []
+  },
+  "full": {
+   "tags": {},
+   "animals": []
+  }
+ },
+ {
+  "photo_id": "96546076",
+  "expected": "fox",
+  "taxon": "Vulpes vulpes",
+  "failed": false,
+  "speciesnet": {
+   "tags": {
+    "fox": 1
+   },
+   "animals": [
+    {
+     "species": "fox",
+     "score": 0.9986,
+     "source": "speciesnet"
+    }
+   ]
+  },
+  "full": {
+   "tags": {
+    "fox": 1
+   },
+   "animals": [
+    {
+     "species": "fox",
+     "score": 0.9986,
+     "source": "speciesnet"
+    }
+   ]
+  }
+ },
+ {
+  "photo_id": "250743461",
+  "expected": "fox",
+  "taxon": "Vulpes vulpes",
+  "failed": false,
+  "speciesnet": {
+   "tags": {},
+   "animals": []
+  },
+  "full": {
+   "tags": {},
+   "animals": []
+  }
+ },
+ {
+  "photo_id": "291889431",
+  "expected": "fox",
+  "taxon": "Vulpes vulpes",
+  "failed": false,
+  "speciesnet": {
+   "tags": {
+    "fox": 1
+   },
+   "animals": [
+    {
+     "species": "fox",
+     "score": 0.988,
+     "source": "speciesnet"
+    }
+   ]
+  },
+  "full": {
+   "tags": {
+    "fox": 1
+   },
+   "animals": [
+    {
+     "species": "fox",
+     "score": 0.988,
+     "source": "speciesnet"
+    }
+   ]
+  }
+ },
+ {
+  "photo_id": "321016670",
+  "expected": "fox",
+  "taxon": "Vulpes vulpes",
+  "failed": false,
+  "speciesnet": {
+   "tags": {
+    "fox": 1
+   },
+   "animals": [
+    {
+     "species": "fox",
+     "score": 0.7571,
+     "source": "speciesnet"
+    }
+   ]
+  },
+  "full": {
+   "tags": {
+    "fox": 1
+   },
+   "animals": [
+    {
+     "species": "fox",
+     "score": 0.7571,
+     "source": "speciesnet"
+    }
+   ]
+  }
+ },
+ {
+  "photo_id": "330671737",
+  "expected": "fox",
+  "taxon": "Vulpes vulpes",
+  "failed": false,
+  "speciesnet": {
+   "tags": {
+    "fox": 1
+   },
+   "animals": [
+    {
+     "species": "fox",
+     "score": 0.8291,
+     "source": "speciesnet"
+    }
+   ]
+  },
+  "full": {
+   "tags": {
+    "fox": 1
+   },
+   "animals": [
+    {
+     "species": "fox",
+     "score": 0.8291,
+     "source": "speciesnet"
+    }
+   ]
+  }
+ },
+ {
+  "photo_id": "414181095",
+  "expected": "fox",
+  "taxon": "Vulpes vulpes",
+  "failed": false,
+  "speciesnet": {
+   "tags": {
+    "fox": 1
+   },
+   "animals": [
+    {
+     "species": "fox",
+     "score": 0.9867,
+     "source": "speciesnet"
+    }
+   ]
+  },
+  "full": {
+   "tags": {
+    "fox": 1
+   },
+   "animals": [
+    {
+     "species": "fox",
+     "score": 0.9867,
+     "source": "speciesnet"
+    }
+   ]
+  }
+ },
+ {
+  "photo_id": "60173683",
+  "expected": "fox",
+  "taxon": "Vulpes vulpes",
+  "failed": false,
+  "speciesnet": {
+   "tags": {
+    "fox": 1
+   },
+   "animals": [
+    {
+     "species": "fox",
+     "score": 0.9741,
+     "source": "speciesnet"
+    }
+   ]
+  },
+  "full": {
+   "tags": {
+    "fox": 1
+   },
+   "animals": [
+    {
+     "species": "fox",
+     "score": 0.9741,
+     "source": "speciesnet"
+    }
+   ]
+  }
+ },
+ {
+  "photo_id": "195160916",
+  "expected": "fox",
+  "taxon": "Vulpes vulpes",
+  "failed": false,
+  "speciesnet": {
+   "tags": {},
+   "animals": []
+  },
+  "full": {
+   "tags": {},
+   "animals": []
+  }
+ },
+ {
+  "photo_id": "762182181",
+  "expected": "fox",
+  "taxon": "Vulpes vulpes",
+  "failed": false,
+  "speciesnet": {
+   "tags": {
+    "fox": 1
+   },
+   "animals": [
+    {
+     "species": "fox",
+     "score": 0.9461,
+     "source": "speciesnet"
+    }
+   ]
+  },
+  "full": {
+   "tags": {
+    "fox": 1
+   },
+   "animals": [
+    {
+     "species": "fox",
+     "score": 0.9461,
+     "source": "speciesnet"
+    }
+   ]
+  }
+ },
+ {
+  "photo_id": "615183491",
+  "expected": "fox",
+  "taxon": "Vulpes vulpes",
+  "failed": false,
+  "speciesnet": {
+   "tags": {},
+   "animals": []
+  },
+  "full": {
+   "tags": {},
+   "animals": []
+  }
+ },
+ {
+  "photo_id": "520063361",
+  "expected": "fox",
+  "taxon": "Vulpes vulpes",
+  "failed": false,
+  "speciesnet": {
+   "tags": {
+    "fox": 1
+   },
+   "animals": [
+    {
+     "species": "fox",
+     "score": 0.9784,
+     "source": "speciesnet"
+    }
+   ]
+  },
+  "full": {
+   "tags": {
+    "fox": 1
+   },
+   "animals": [
+    {
+     "species": "fox",
+     "score": 0.9784,
+     "source": "speciesnet"
+    }
+   ]
+  }
+ },
+ {
+  "photo_id": "520486097",
+  "expected": "fox",
+  "taxon": "Vulpes vulpes",
+  "failed": false,
+  "speciesnet": {
+   "tags": {
+    "fox": 1
+   },
+   "animals": [
+    {
+     "species": "fox",
+     "score": 0.9787,
+     "source": "speciesnet"
+    }
+   ]
+  },
+  "full": {
+   "tags": {
+    "fox": 1
+   },
+   "animals": [
+    {
+     "species": "fox",
+     "score": 0.9787,
+     "source": "speciesnet"
+    }
+   ]
+  }
+ },
+ {
+  "photo_id": "244568444",
+  "expected": "feral pig",
+  "taxon": "Sus scrofa",
+  "failed": false,
+  "speciesnet": {
+   "tags": {
+    "feral pig": 1
+   },
+   "animals": [
+    {
+     "species": "feral pig",
+     "score": 0.9522,
+     "source": "speciesnet"
+    }
+   ]
+  },
+  "full": {
+   "tags": {
+    "feral pig": 1
+   },
+   "animals": [
+    {
+     "species": "feral pig",
+     "score": 0.9522,
+     "source": "speciesnet"
+    }
+   ]
+  }
+ },
+ {
+  "photo_id": "727639918",
+  "expected": "feral pig",
+  "taxon": "Sus scrofa",
+  "failed": false,
+  "speciesnet": {
+   "tags": {
+    "feral pig": 3
+   },
+   "animals": [
+    {
+     "species": "feral pig",
+     "score": 0.9787,
+     "source": "speciesnet"
+    },
+    {
+     "species": "feral pig",
+     "score": 0.9932,
+     "source": "speciesnet"
+    },
+    {
+     "species": "feral pig",
+     "score": 0.9116,
+     "source": "speciesnet"
+    }
+   ]
+  },
+  "full": {
+   "tags": {
+    "feral pig": 3
+   },
+   "animals": [
+    {
+     "species": "feral pig",
+     "score": 0.9787,
+     "source": "speciesnet"
+    },
+    {
+     "species": "feral pig",
+     "score": 0.9932,
+     "source": "speciesnet"
+    },
+    {
+     "species": "feral pig",
+     "score": 0.9116,
+     "source": "speciesnet"
+    }
+   ]
+  }
+ },
+ {
+  "photo_id": "487686483",
+  "expected": "feral pig",
+  "taxon": "Sus scrofa",
+  "failed": false,
+  "speciesnet": {
+   "tags": {},
+   "animals": []
+  },
+  "full": {
+   "tags": {},
+   "animals": []
+  }
+ },
+ {
+  "photo_id": "243146041",
+  "expected": "feral pig",
+  "taxon": "Sus scrofa",
+  "failed": false,
+  "speciesnet": {
+   "tags": {
+    "feral pig": 1
+   },
+   "animals": [
+    {
+     "species": "feral pig",
+     "score": 0.9856,
+     "source": "speciesnet"
+    }
+   ]
+  },
+  "full": {
+   "tags": {
+    "feral pig": 1
+   },
+   "animals": [
+    {
+     "species": "feral pig",
+     "score": 0.9856,
+     "source": "speciesnet"
+    }
+   ]
+  }
+ },
+ {
+  "photo_id": "239562903",
+  "expected": "feral pig",
+  "taxon": "Sus scrofa",
+  "failed": false,
+  "speciesnet": {
+   "tags": {},
+   "animals": []
+  },
+  "full": {
+   "tags": {},
+   "animals": []
+  }
+ },
+ {
+  "photo_id": "29403056",
+  "expected": "feral pig",
+  "taxon": "Sus scrofa",
+  "failed": false,
+  "speciesnet": {
+   "tags": {},
+   "animals": []
+  },
+  "full": {
+   "tags": {},
+   "animals": []
+  }
+ },
+ {
+  "photo_id": "525982390",
+  "expected": "feral pig",
+  "taxon": "Sus scrofa",
+  "failed": false,
+  "speciesnet": {
+   "tags": {
+    "feral pig": 1
+   },
+   "animals": [
+    {
+     "species": "feral pig",
+     "score": 0.8948,
+     "source": "speciesnet"
+    }
+   ]
+  },
+  "full": {
+   "tags": {
+    "feral pig": 1
+   },
+   "animals": [
+    {
+     "species": "feral pig",
+     "score": 0.8948,
+     "source": "speciesnet"
+    }
+   ]
+  }
+ },
+ {
+  "photo_id": "13026467",
+  "expected": "feral pig",
+  "taxon": "Sus scrofa",
+  "failed": false,
+  "speciesnet": {
+   "tags": {
+    "feral pig": 1
+   },
+   "animals": [
+    {
+     "species": "feral pig",
+     "score": 0.9851,
+     "source": "speciesnet"
+    }
+   ]
+  },
+  "full": {
+   "tags": {
+    "feral pig": 1
+   },
+   "animals": [
+    {
+     "species": "feral pig",
+     "score": 0.9851,
+     "source": "speciesnet"
+    }
+   ]
+  }
+ },
+ {
+  "photo_id": "426708041",
+  "expected": "feral pig",
+  "taxon": "Sus scrofa",
+  "failed": false,
+  "speciesnet": {
+   "tags": {
+    "feral pig": 1
+   },
+   "animals": [
+    {
+     "species": "feral pig",
+     "score": 0.9737,
+     "source": "speciesnet"
+    }
+   ]
+  },
+  "full": {
+   "tags": {
+    "feral pig": 1
+   },
+   "animals": [
+    {
+     "species": "feral pig",
+     "score": 0.9737,
+     "source": "speciesnet"
+    }
+   ]
+  }
+ },
+ {
+  "photo_id": "536392373",
+  "expected": "feral pig",
+  "taxon": "Sus scrofa",
+  "failed": false,
+  "speciesnet": {
+   "tags": {
+    "domestic cattle": 1
+   },
+   "animals": [
+    {
+     "species": "domestic cattle",
+     "score": 0.8404,
+     "source": "speciesnet"
+    }
+   ]
+  },
+  "full": {
+   "tags": {
+    "domestic cattle": 1
+   },
+   "animals": [
+    {
+     "species": "domestic cattle",
+     "score": 0.8404,
+     "source": "speciesnet"
+    }
+   ]
+  }
+ },
+ {
+  "photo_id": "262108719",
+  "expected": "feral pig",
+  "taxon": "Sus scrofa",
+  "failed": false,
+  "speciesnet": {
+   "tags": {
+    "feral pig": 1
+   },
+   "animals": [
+    {
+     "species": "feral pig",
+     "score": 0.9668,
+     "source": "speciesnet"
+    }
+   ]
+  },
+  "full": {
+   "tags": {
+    "feral pig": 1
+   },
+   "animals": [
+    {
+     "species": "feral pig",
+     "score": 0.9668,
+     "source": "speciesnet"
+    }
+   ]
+  }
+ },
+ {
+  "photo_id": "437829343",
+  "expected": "feral pig",
+  "taxon": "Sus scrofa",
+  "failed": false,
+  "speciesnet": {
+   "tags": {
+    "feral pig": 1
+   },
+   "animals": [
+    {
+     "species": "feral pig",
+     "score": 0.9278,
+     "source": "speciesnet"
+    }
+   ]
+  },
+  "full": {
+   "tags": {
+    "feral pig": 1
+   },
+   "animals": [
+    {
+     "species": "feral pig",
+     "score": 0.9278,
+     "source": "speciesnet"
+    }
+   ]
+  }
+ },
+ {
+  "photo_id": "177162568",
+  "expected": "feral pig",
+  "taxon": "Sus scrofa",
+  "failed": false,
+  "speciesnet": {
+   "tags": {
+    "feral pig": 1
+   },
+   "animals": [
+    {
+     "species": "feral pig",
+     "score": 0.8458,
+     "source": "speciesnet"
+    }
+   ]
+  },
+  "full": {
+   "tags": {
+    "feral pig": 1
+   },
+   "animals": [
+    {
+     "species": "feral pig",
+     "score": 0.8458,
+     "source": "speciesnet"
+    }
+   ]
+  }
+ },
+ {
+  "photo_id": "165102913",
+  "expected": "feral pig",
+  "taxon": "Sus scrofa",
+  "failed": false,
+  "speciesnet": {
+   "tags": {},
+   "animals": []
+  },
+  "full": {
+   "tags": {},
+   "animals": []
+  }
+ },
+ {
+  "photo_id": "336820221",
+  "expected": "feral pig",
+  "taxon": "Sus scrofa",
+  "failed": false,
+  "speciesnet": {
+   "tags": {},
+   "animals": []
+  },
+  "full": {
+   "tags": {},
+   "animals": []
+  }
+ },
+ {
+  "photo_id": "331140071",
+  "expected": "feral pig",
+  "taxon": "Sus scrofa",
+  "failed": false,
+  "speciesnet": {
+   "tags": {
+    "feral pig": 1
+   },
+   "animals": [
+    {
+     "species": "feral pig",
+     "score": 0.9683,
+     "source": "speciesnet"
+    }
+   ]
+  },
+  "full": {
+   "tags": {
+    "feral pig": 1
+   },
+   "animals": [
+    {
+     "species": "feral pig",
+     "score": 0.9683,
+     "source": "speciesnet"
+    }
+   ]
+  }
+ },
+ {
+  "photo_id": "328432704",
+  "expected": "feral pig",
+  "taxon": "Sus scrofa",
+  "failed": false,
+  "speciesnet": {
+   "tags": {
+    "feral pig": 1
+   },
+   "animals": [
+    {
+     "species": "feral pig",
+     "score": 0.8636,
+     "source": "speciesnet"
+    }
+   ]
+  },
+  "full": {
+   "tags": {
+    "feral pig": 1
+   },
+   "animals": [
+    {
+     "species": "feral pig",
+     "score": 0.8636,
+     "source": "speciesnet"
+    }
+   ]
+  }
+ },
+ {
+  "photo_id": "462502284",
+  "expected": "feral pig",
+  "taxon": "Sus scrofa",
+  "failed": false,
+  "speciesnet": {
+   "tags": {
+    "feral pig": 1
+   },
+   "animals": [
+    {
+     "species": "feral pig",
+     "score": 0.9877,
+     "source": "speciesnet"
+    }
+   ]
+  },
+  "full": {
+   "tags": {
+    "feral pig": 1
+   },
+   "animals": [
+    {
+     "species": "feral pig",
+     "score": 0.9877,
+     "source": "speciesnet"
+    }
+   ]
+  }
+ },
+ {
+  "photo_id": "452582203",
+  "expected": "feral pig",
+  "taxon": "Sus scrofa",
+  "failed": false,
+  "speciesnet": {
+   "tags": {
+    "domestic cattle": 1
+   },
+   "animals": [
+    {
+     "species": "domestic cattle",
+     "score": 0.834,
+     "source": "speciesnet"
+    }
+   ]
+  },
+  "full": {
+   "tags": {
+    "domestic cattle": 1
+   },
+   "animals": [
+    {
+     "species": "domestic cattle",
+     "score": 0.834,
+     "source": "speciesnet"
+    }
+   ]
+  }
+ },
+ {
+  "photo_id": "556302967",
+  "expected": "feral pig",
+  "taxon": "Sus scrofa",
+  "failed": false,
+  "speciesnet": {
+   "tags": {
+    "feral pig": 3
+   },
+   "animals": [
+    {
+     "species": "feral pig",
+     "score": 0.8133,
+     "source": "speciesnet"
+    },
+    {
+     "species": "feral pig",
+     "score": 0.9516,
+     "source": "speciesnet"
+    },
+    {
+     "species": "feral pig",
+     "score": 0.864,
+     "source": "speciesnet"
+    }
+   ]
+  },
+  "full": {
+   "tags": {
+    "feral pig": 3
+   },
+   "animals": [
+    {
+     "species": "feral pig",
+     "score": 0.8133,
+     "source": "speciesnet"
+    },
+    {
+     "species": "feral pig",
+     "score": 0.9516,
+     "source": "speciesnet"
+    },
+    {
+     "species": "feral pig",
+     "score": 0.864,
+     "source": "speciesnet"
+    }
+   ]
+  }
+ },
+ {
+  "photo_id": "723530378",
+  "expected": "feral pig",
+  "taxon": "Sus scrofa",
+  "failed": false,
+  "speciesnet": {
+   "tags": {},
+   "animals": []
+  },
+  "full": {
+   "tags": {},
+   "animals": []
+  }
+ },
+ {
+  "photo_id": "745308429",
+  "expected": "feral pig",
+  "taxon": "Sus scrofa",
+  "failed": false,
+  "speciesnet": {
+   "tags": {
+    "feral pig": 1
+   },
+   "animals": [
+    {
+     "species": "feral pig",
+     "score": 0.6816,
+     "source": "speciesnet"
+    }
+   ]
+  },
+  "full": {
+   "tags": {
+    "feral pig": 1
+   },
+   "animals": [
+    {
+     "species": "feral pig",
+     "score": 0.6816,
+     "source": "speciesnet"
+    }
+   ]
+  }
+ },
+ {
+  "photo_id": "579605504",
+  "expected": "feral pig",
+  "taxon": "Sus scrofa",
+  "failed": false,
+  "speciesnet": {
+   "tags": {},
+   "animals": []
+  },
+  "full": {
+   "tags": {},
+   "animals": []
+  }
+ },
+ {
+  "photo_id": "398428114",
+  "expected": "feral pig",
+  "taxon": "Sus scrofa",
+  "failed": false,
+  "speciesnet": {
+   "tags": {
+    "feral pig": 1
+   },
+   "animals": [
+    {
+     "species": "feral pig",
+     "score": 0.8478,
+     "source": "speciesnet"
+    }
+   ]
+  },
+  "full": {
+   "tags": {
+    "feral pig": 1
+   },
+   "animals": [
+    {
+     "species": "feral pig",
+     "score": 0.8478,
+     "source": "speciesnet"
+    }
+   ]
+  }
+ },
+ {
+  "photo_id": "455465129",
+  "expected": "feral pig",
+  "taxon": "Sus scrofa",
+  "failed": false,
+  "speciesnet": {
+   "tags": {},
+   "animals": []
+  },
+  "full": {
+   "tags": {},
+   "animals": []
+  }
+ },
+ {
+  "photo_id": "170855798",
+  "expected": "cane toad",
+  "taxon": "Rhinella marina",
+  "failed": false,
+  "speciesnet": {
+   "tags": {},
+   "animals": []
+  },
+  "full": {
+   "tags": {
+    "cane toad": 1
+   },
+   "animals": [
+    {
+     "species": "cane toad",
+     "score": 0.8401,
+     "source": "clip"
+    }
+   ]
+  }
+ },
+ {
+  "photo_id": "605493562",
+  "expected": "cane toad",
+  "taxon": "Rhinella marina",
+  "failed": false,
+  "speciesnet": {
+   "tags": {},
+   "animals": []
+  },
+  "full": {
+   "tags": {
+    "cane toad": 1
+   },
+   "animals": [
+    {
+     "species": "cane toad",
+     "score": 0.9811,
+     "source": "clip"
+    }
+   ]
+  }
+ },
+ {
+  "photo_id": "245649201",
+  "expected": "cane toad",
+  "taxon": "Rhinella marina",
+  "failed": false,
+  "speciesnet": {
+   "tags": {},
+   "animals": []
+  },
+  "full": {
+   "tags": {
+    "cane toad": 2
+   },
+   "animals": [
+    {
+     "species": "cane toad",
+     "score": 0.9165,
+     "source": "clip"
+    },
+    {
+     "species": "cane toad",
+     "score": 0.971,
+     "source": "clip"
+    }
+   ]
+  }
+ },
+ {
+  "photo_id": "633434421",
+  "expected": "cane toad",
+  "taxon": "Rhinella marina",
+  "failed": false,
+  "speciesnet": {
+   "tags": {},
+   "animals": []
+  },
+  "full": {
+   "tags": {
+    "cane toad": 1
+   },
+   "animals": [
+    {
+     "species": "cane toad",
+     "score": 0.994,
+     "source": "clip"
+    }
+   ]
+  }
+ },
+ {
+  "photo_id": "314305758",
+  "expected": "cane toad",
+  "taxon": "Rhinella marina",
+  "failed": false,
+  "speciesnet": {
+   "tags": {},
+   "animals": []
+  },
+  "full": {
+   "tags": {
+    "cane toad": 1
+   },
+   "animals": [
+    {
+     "species": "cane toad",
+     "score": 0.9905,
+     "source": "clip"
+    }
+   ]
+  }
+ },
+ {
+  "photo_id": "28767824",
+  "expected": "cane toad",
+  "taxon": "Rhinella marina",
+  "failed": false,
+  "speciesnet": {
+   "tags": {},
+   "animals": []
+  },
+  "full": {
+   "tags": {
+    "cane toad": 1
+   },
+   "animals": [
+    {
+     "species": "cane toad",
+     "score": 0.9965,
+     "source": "clip"
+    }
+   ]
+  }
+ },
+ {
+  "photo_id": "720999925",
+  "expected": "cane toad",
+  "taxon": "Rhinella marina",
+  "failed": false,
+  "speciesnet": {
+   "tags": {},
+   "animals": []
+  },
+  "full": {
+   "tags": {
+    "cane toad": 1
+   },
+   "animals": [
+    {
+     "species": "cane toad",
+     "score": 0.994,
+     "source": "clip"
+    }
+   ]
+  }
+ },
+ {
+  "photo_id": "58876836",
+  "expected": "cane toad",
+  "taxon": "Rhinella marina",
+  "failed": false,
+  "speciesnet": {
+   "tags": {},
+   "animals": []
+  },
+  "full": {
+   "tags": {},
+   "animals": []
+  }
+ },
+ {
+  "photo_id": "251294757",
+  "expected": "cane toad",
+  "taxon": "Rhinella marina",
+  "failed": false,
+  "speciesnet": {
+   "tags": {},
+   "animals": []
+  },
+  "full": {
+   "tags": {
+    "cane toad": 2
+   },
+   "animals": [
+    {
+     "species": "cane toad",
+     "score": 0.8388,
+     "source": "clip"
+    },
+    {
+     "species": "cane toad",
+     "score": 0.7945,
+     "source": "clip"
+    }
+   ]
+  }
+ },
+ {
+  "photo_id": "251294799",
+  "expected": "cane toad",
+  "taxon": "Rhinella marina",
+  "failed": false,
+  "speciesnet": {
+   "tags": {},
+   "animals": []
+  },
+  "full": {
+   "tags": {
+    "cane toad": 2
+   },
+   "animals": [
+    {
+     "species": "cane toad",
+     "score": 0.9306,
+     "source": "clip"
+    },
+    {
+     "species": "cane toad",
+     "score": 0.8714,
+     "source": "clip"
+    }
+   ]
+  }
+ },
+ {
+  "photo_id": "326281537",
+  "expected": "cane toad",
+  "taxon": "Rhinella marina",
+  "failed": false,
+  "speciesnet": {
+   "tags": {},
+   "animals": []
+  },
+  "full": {
+   "tags": {
+    "cane toad": 1
+   },
+   "animals": [
+    {
+     "species": "cane toad",
+     "score": 0.9869,
+     "source": "clip"
+    }
+   ]
+  }
+ },
+ {
+  "photo_id": "462944893",
+  "expected": "cane toad",
+  "taxon": "Rhinella marina",
+  "failed": false,
+  "speciesnet": {
+   "tags": {},
+   "animals": []
+  },
+  "full": {
+   "tags": {
+    "cane toad": 1
+   },
+   "animals": [
+    {
+     "species": "cane toad",
+     "score": 0.9318,
+     "source": "clip"
+    }
+   ]
+  }
+ },
+ {
+  "photo_id": "455448077",
+  "expected": "cane toad",
+  "taxon": "Rhinella marina",
+  "failed": false,
+  "speciesnet": {
+   "tags": {},
+   "animals": []
+  },
+  "full": {
+   "tags": {},
+   "animals": []
+  }
+ },
+ {
+  "photo_id": "431901170",
+  "expected": "cane toad",
+  "taxon": "Rhinella marina",
+  "failed": false,
+  "speciesnet": {
+   "tags": {},
+   "animals": []
+  },
+  "full": {
+   "tags": {
+    "cane toad": 1
+   },
+   "animals": [
+    {
+     "species": "cane toad",
+     "score": 0.9598,
+     "source": "clip"
+    }
+   ]
+  }
+ },
+ {
+  "photo_id": "77641641",
+  "expected": "cane toad",
+  "taxon": "Rhinella marina",
+  "failed": false,
+  "speciesnet": {
+   "tags": {},
+   "animals": []
+  },
+  "full": {
+   "tags": {},
+   "animals": []
+  }
+ },
+ {
+  "photo_id": "344066281",
+  "expected": "cane toad",
+  "taxon": "Rhinella marina",
+  "failed": false,
+  "speciesnet": {
+   "tags": {},
+   "animals": []
+  },
+  "full": {
+   "tags": {},
+   "animals": []
+  }
+ },
+ {
+  "photo_id": "739709314",
+  "expected": "cane toad",
+  "taxon": "Rhinella marina",
+  "failed": false,
+  "speciesnet": {
+   "tags": {},
+   "animals": []
+  },
+  "full": {
+   "tags": {},
+   "animals": []
+  }
+ },
+ {
+  "photo_id": "617287630",
+  "expected": "cane toad",
+  "taxon": "Rhinella marina",
+  "failed": false,
+  "speciesnet": {
+   "tags": {
+    "yellow-spotted monitor": 1
+   },
+   "animals": [
+    {
+     "species": "yellow-spotted monitor",
+     "score": 0.7274,
+     "source": "speciesnet"
+    }
+   ]
+  },
+  "full": {
+   "tags": {
+    "cane toad": 1
+   },
+   "animals": [
+    {
+     "species": "cane toad",
+     "score": 0.9856,
+     "source": "clip"
+    }
+   ]
+  }
+ },
+ {
+  "photo_id": "249596358",
+  "expected": "cane toad",
+  "taxon": "Rhinella marina",
+  "failed": false,
+  "speciesnet": {
+   "tags": {},
+   "animals": []
+  },
+  "full": {
+   "tags": {
+    "cane toad": 4
+   },
+   "animals": [
+    {
+     "species": "cane toad",
+     "score": 0.9641,
+     "source": "clip"
+    },
+    {
+     "species": "cane toad",
+     "score": 0.9912,
+     "source": "clip"
+    },
+    {
+     "species": "cane toad",
+     "score": 0.9557,
+     "source": "clip"
+    },
+    {
+     "species": "cane toad",
+     "score": 0.9573,
+     "source": "clip"
+    }
+   ]
+  }
+ },
+ {
+  "photo_id": "309860907",
+  "expected": "cane toad",
+  "taxon": "Rhinella marina",
+  "failed": false,
+  "speciesnet": {
+   "tags": {
+    "yellow-spotted monitor": 1
+   },
+   "animals": [
+    {
+     "species": "yellow-spotted monitor",
+     "score": 0.7555,
+     "source": "speciesnet"
+    }
+   ]
+  },
+  "full": {
+   "tags": {
+    "yellow-spotted monitor": 1
+   },
+   "animals": [
+    {
+     "species": "yellow-spotted monitor",
+     "score": 0.7555,
+     "source": "speciesnet"
+    }
+   ]
+  }
+ },
+ {
+  "photo_id": "303691922",
+  "expected": "cane toad",
+  "taxon": "Rhinella marina",
+  "failed": false,
+  "speciesnet": {
+   "tags": {},
+   "animals": []
+  },
+  "full": {
+   "tags": {},
+   "animals": []
+  }
+ },
+ {
+  "photo_id": "562167380",
+  "expected": "cane toad",
+  "taxon": "Rhinella marina",
+  "failed": false,
+  "speciesnet": {
+   "tags": {},
+   "animals": []
+  },
+  "full": {
+   "tags": {},
+   "animals": []
+  }
+ },
+ {
+  "photo_id": "31019184",
+  "expected": "cane toad",
+  "taxon": "Rhinella marina",
+  "failed": false,
+  "speciesnet": {
+   "tags": {},
+   "animals": []
+  },
+  "full": {
+   "tags": {
+    "cane toad": 1
+   },
+   "animals": [
+    {
+     "species": "cane toad",
+     "score": 0.8445,
+     "source": "clip"
+    }
+   ]
+  }
+ },
+ {
+  "photo_id": "31256112",
+  "expected": "cane toad",
+  "taxon": "Rhinella marina",
+  "failed": false,
+  "speciesnet": {
+   "tags": {},
+   "animals": []
+  },
+  "full": {
+   "tags": {
+    "cane toad": 1
+   },
+   "animals": [
+    {
+     "species": "cane toad",
+     "score": 0.8686,
+     "source": "clip"
+    }
+   ]
+  }
+ },
+ {
+  "photo_id": "57161536",
+  "expected": "cane toad",
+  "taxon": "Rhinella marina",
+  "failed": false,
+  "speciesnet": {
+   "tags": {},
+   "animals": []
+  },
+  "full": {
+   "tags": {
+    "cane toad": 1
+   },
+   "animals": [
+    {
+     "species": "cane toad",
+     "score": 0.9883,
+     "source": "clip"
+    }
+   ]
+  }
+ },
+ {
+  "photo_id": "223884788",
+  "expected": "rabbit",
+  "taxon": "Oryctolagus cuniculus",
+  "failed": false,
+  "speciesnet": {
+   "tags": {
+    "rabbit": 2
+   },
+   "animals": [
+    {
+     "species": "rabbit",
+     "score": 0.8929,
+     "source": "speciesnet"
+    },
+    {
+     "species": "rabbit",
+     "score": 0.8288,
+     "source": "speciesnet"
+    }
+   ]
+  },
+  "full": {
+   "tags": {
+    "rabbit": 2
+   },
+   "animals": [
+    {
+     "species": "rabbit",
+     "score": 0.8929,
+     "source": "speciesnet"
+    },
+    {
+     "species": "rabbit",
+     "score": 0.8288,
+     "source": "speciesnet"
+    }
+   ]
+  }
+ },
+ {
+  "photo_id": "336430239",
+  "expected": "rabbit",
+  "taxon": "Oryctolagus cuniculus",
+  "failed": false,
+  "speciesnet": {
+   "tags": {
+    "cat": 1
+   },
+   "animals": [
+    {
+     "species": "cat",
+     "score": 0.9186,
+     "source": "speciesnet"
+    }
+   ]
+  },
+  "full": {
+   "tags": {
+    "cat": 1
+   },
+   "animals": [
+    {
+     "species": "cat",
+     "score": 0.9186,
+     "source": "speciesnet"
+    }
+   ]
+  }
+ },
+ {
+  "photo_id": "762660832",
+  "expected": "rabbit",
+  "taxon": "Oryctolagus cuniculus",
+  "failed": false,
+  "speciesnet": {
+   "tags": {
+    "rabbit": 1
+   },
+   "animals": [
+    {
+     "species": "rabbit",
+     "score": 0.9737,
+     "source": "speciesnet"
+    }
+   ]
+  },
+  "full": {
+   "tags": {
+    "rabbit": 1
+   },
+   "animals": [
+    {
+     "species": "rabbit",
+     "score": 0.9737,
+     "source": "speciesnet"
+    }
+   ]
+  }
+ },
+ {
+  "photo_id": "227760554",
+  "expected": "rabbit",
+  "taxon": "Oryctolagus cuniculus",
+  "failed": false,
+  "speciesnet": {
+   "tags": {
+    "rabbit": 3
+   },
+   "animals": [
+    {
+     "species": "rabbit",
+     "score": 0.7151,
+     "source": "speciesnet"
+    },
+    {
+     "species": "rabbit",
+     "score": 0.8658,
+     "source": "speciesnet"
+    },
+    {
+     "species": "rabbit",
+     "score": 0.7152,
+     "source": "speciesnet"
+    }
+   ]
+  },
+  "full": {
+   "tags": {
+    "rabbit": 3
+   },
+   "animals": [
+    {
+     "species": "rabbit",
+     "score": 0.7151,
+     "source": "speciesnet"
+    },
+    {
+     "species": "rabbit",
+     "score": 0.8658,
+     "source": "speciesnet"
+    },
+    {
+     "species": "rabbit",
+     "score": 0.7152,
+     "source": "speciesnet"
+    }
+   ]
+  }
+ },
+ {
+  "photo_id": "305725263",
+  "expected": "rabbit",
+  "taxon": "Oryctolagus cuniculus",
+  "failed": false,
+  "speciesnet": {
+   "tags": {
+    "rabbit": 1
+   },
+   "animals": [
+    {
+     "species": "rabbit",
+     "score": 0.8472,
+     "source": "speciesnet"
+    }
+   ]
+  },
+  "full": {
+   "tags": {
+    "rabbit": 1
+   },
+   "animals": [
+    {
+     "species": "rabbit",
+     "score": 0.8472,
+     "source": "speciesnet"
+    }
+   ]
+  }
+ },
+ {
+  "photo_id": "254195841",
+  "expected": "rabbit",
+  "taxon": "Oryctolagus cuniculus",
+  "failed": false,
+  "speciesnet": {
+   "tags": {
+    "rabbit": 1
+   },
+   "animals": [
+    {
+     "species": "rabbit",
+     "score": 0.9683,
+     "source": "speciesnet"
+    }
+   ]
+  },
+  "full": {
+   "tags": {
+    "rabbit": 1
+   },
+   "animals": [
+    {
+     "species": "rabbit",
+     "score": 0.9683,
+     "source": "speciesnet"
+    }
+   ]
+  }
+ },
+ {
+  "photo_id": "421863394",
+  "expected": "rabbit",
+  "taxon": "Oryctolagus cuniculus",
+  "failed": false,
+  "speciesnet": {
+   "tags": {
+    "rabbit": 1
+   },
+   "animals": [
+    {
+     "species": "rabbit",
+     "score": 0.9252,
+     "source": "speciesnet"
+    }
+   ]
+  },
+  "full": {
+   "tags": {
+    "rabbit": 1
+   },
+   "animals": [
+    {
+     "species": "rabbit",
+     "score": 0.9252,
+     "source": "speciesnet"
+    }
+   ]
+  }
+ },
+ {
+  "photo_id": "97054143",
+  "expected": "rabbit",
+  "taxon": "Oryctolagus cuniculus",
+  "failed": false,
+  "speciesnet": {
+   "tags": {
+    "rabbit": 1
+   },
+   "animals": [
+    {
+     "species": "rabbit",
+     "score": 0.957,
+     "source": "speciesnet"
+    }
+   ]
+  },
+  "full": {
+   "tags": {
+    "rabbit": 1
+   },
+   "animals": [
+    {
+     "species": "rabbit",
+     "score": 0.957,
+     "source": "speciesnet"
+    }
+   ]
+  }
+ },
+ {
+  "photo_id": "470207442",
+  "expected": "rabbit",
+  "taxon": "Oryctolagus cuniculus",
+  "failed": false,
+  "speciesnet": {
+   "tags": {
+    "rabbit": 1
+   },
+   "animals": [
+    {
+     "species": "rabbit",
+     "score": 0.8542,
+     "source": "speciesnet"
+    }
+   ]
+  },
+  "full": {
+   "tags": {
+    "rabbit": 1
+   },
+   "animals": [
+    {
+     "species": "rabbit",
+     "score": 0.8542,
+     "source": "speciesnet"
+    }
+   ]
+  }
+ },
+ {
+  "photo_id": "761969328",
+  "expected": "rabbit",
+  "taxon": "Oryctolagus cuniculus",
+  "failed": false,
+  "speciesnet": {
+   "tags": {
+    "rabbit": 1
+   },
+   "animals": [
+    {
+     "species": "rabbit",
+     "score": 0.9242,
+     "source": "speciesnet"
+    }
+   ]
+  },
+  "full": {
+   "tags": {
+    "rabbit": 1
+   },
+   "animals": [
+    {
+     "species": "rabbit",
+     "score": 0.9242,
+     "source": "speciesnet"
+    }
+   ]
+  }
+ },
+ {
+  "photo_id": "751260525",
+  "expected": "rabbit",
+  "taxon": "Oryctolagus cuniculus",
+  "failed": false,
+  "speciesnet": {
+   "tags": {
+    "rabbit": 2
+   },
+   "animals": [
+    {
+     "species": "rabbit",
+     "score": 0.984,
+     "source": "speciesnet"
+    },
+    {
+     "species": "rabbit",
+     "score": 0.7924,
+     "source": "speciesnet"
+    }
+   ]
+  },
+  "full": {
+   "tags": {
+    "rabbit": 2
+   },
+   "animals": [
+    {
+     "species": "rabbit",
+     "score": 0.984,
+     "source": "speciesnet"
+    },
+    {
+     "species": "rabbit",
+     "score": 0.7924,
+     "source": "speciesnet"
+    }
+   ]
+  }
+ },
+ {
+  "photo_id": "254195587",
+  "expected": "rabbit",
+  "taxon": "Oryctolagus cuniculus",
+  "failed": false,
+  "speciesnet": {
+   "tags": {
+    "rabbit": 1
+   },
+   "animals": [
+    {
+     "species": "rabbit",
+     "score": 0.9716,
+     "source": "speciesnet"
+    }
+   ]
+  },
+  "full": {
+   "tags": {
+    "rabbit": 1
+   },
+   "animals": [
+    {
+     "species": "rabbit",
+     "score": 0.9716,
+     "source": "speciesnet"
+    }
+   ]
+  }
+ },
+ {
+  "photo_id": "255360915",
+  "expected": "rabbit",
+  "taxon": "Oryctolagus cuniculus",
+  "failed": false,
+  "speciesnet": {
+   "tags": {
+    "rabbit": 1
+   },
+   "animals": [
+    {
+     "species": "rabbit",
+     "score": 0.8639,
+     "source": "speciesnet"
+    }
+   ]
+  },
+  "full": {
+   "tags": {
+    "rabbit": 1
+   },
+   "animals": [
+    {
+     "species": "rabbit",
+     "score": 0.8639,
+     "source": "speciesnet"
+    }
+   ]
+  }
+ },
+ {
+  "photo_id": "442496149",
+  "expected": "rabbit",
+  "taxon": "Oryctolagus cuniculus",
+  "failed": false,
+  "speciesnet": {
+   "tags": {},
+   "animals": []
+  },
+  "full": {
+   "tags": {},
+   "animals": []
+  }
+ },
+ {
+  "photo_id": "711929775",
+  "expected": "rabbit",
+  "taxon": "Oryctolagus cuniculus",
+  "failed": false,
+  "speciesnet": {
+   "tags": {
+    "rabbit": 1
+   },
+   "animals": [
+    {
+     "species": "rabbit",
+     "score": 0.9945,
+     "source": "speciesnet"
+    }
+   ]
+  },
+  "full": {
+   "tags": {
+    "rabbit": 1
+   },
+   "animals": [
+    {
+     "species": "rabbit",
+     "score": 0.9945,
+     "source": "speciesnet"
+    }
+   ]
+  }
+ },
+ {
+  "photo_id": "446202671",
+  "expected": "rabbit",
+  "taxon": "Oryctolagus cuniculus",
+  "failed": false,
+  "speciesnet": {
+   "tags": {},
+   "animals": []
+  },
+  "full": {
+   "tags": {},
+   "animals": []
+  }
+ },
+ {
+  "photo_id": "762662505",
+  "expected": "rabbit",
+  "taxon": "Oryctolagus cuniculus",
+  "failed": false,
+  "speciesnet": {
+   "tags": {
+    "rabbit": 2
+   },
+   "animals": [
+    {
+     "species": "rabbit",
+     "score": 0.858,
+     "source": "speciesnet"
+    },
+    {
+     "species": "rabbit",
+     "score": 0.6987,
+     "source": "speciesnet"
+    }
+   ]
+  },
+  "full": {
+   "tags": {
+    "rabbit": 2
+   },
+   "animals": [
+    {
+     "species": "rabbit",
+     "score": 0.858,
+     "source": "speciesnet"
+    },
+    {
+     "species": "rabbit",
+     "score": 0.6987,
+     "source": "speciesnet"
+    }
+   ]
+  }
+ },
+ {
+  "photo_id": "453446751",
+  "expected": "rabbit",
+  "taxon": "Oryctolagus cuniculus",
+  "failed": false,
+  "speciesnet": {
+   "tags": {},
+   "animals": []
+  },
+  "full": {
+   "tags": {},
+   "animals": []
+  }
+ },
+ {
+  "photo_id": "334940650",
+  "expected": "rabbit",
+  "taxon": "Oryctolagus cuniculus",
+  "failed": false,
+  "speciesnet": {
+   "tags": {
+    "rabbit": 1
+   },
+   "animals": [
+    {
+     "species": "rabbit",
+     "score": 0.9341,
+     "source": "speciesnet"
+    }
+   ]
+  },
+  "full": {
+   "tags": {
+    "rabbit": 1
+   },
+   "animals": [
+    {
+     "species": "rabbit",
+     "score": 0.9341,
+     "source": "speciesnet"
+    }
+   ]
+  }
+ },
+ {
+  "photo_id": "762664965",
+  "expected": "rabbit",
+  "taxon": "Oryctolagus cuniculus",
+  "failed": false,
+  "speciesnet": {
+   "tags": {},
+   "animals": []
+  },
+  "full": {
+   "tags": {},
+   "animals": []
+  }
+ },
+ {
+  "photo_id": "481065464",
+  "expected": "rabbit",
+  "taxon": "Oryctolagus cuniculus",
+  "failed": false,
+  "speciesnet": {
+   "tags": {
+    "rabbit": 1
+   },
+   "animals": [
+    {
+     "species": "rabbit",
+     "score": 0.7605,
+     "source": "speciesnet"
+    }
+   ]
+  },
+  "full": {
+   "tags": {
+    "rabbit": 1
+   },
+   "animals": [
+    {
+     "species": "rabbit",
+     "score": 0.7605,
+     "source": "speciesnet"
+    }
+   ]
+  }
+ },
+ {
+  "photo_id": "446202999",
+  "expected": "rabbit",
+  "taxon": "Oryctolagus cuniculus",
+  "failed": false,
+  "speciesnet": {
+   "tags": {
+    "rabbit": 2
+   },
+   "animals": [
+    {
+     "species": "rabbit",
+     "score": 0.7191,
+     "source": "speciesnet"
+    },
+    {
+     "species": "rabbit",
+     "score": 0.8455,
+     "source": "speciesnet"
+    }
+   ]
+  },
+  "full": {
+   "tags": {
+    "rabbit": 2
+   },
+   "animals": [
+    {
+     "species": "rabbit",
+     "score": 0.7191,
+     "source": "speciesnet"
+    },
+    {
+     "species": "rabbit",
+     "score": 0.8455,
+     "source": "speciesnet"
+    }
+   ]
+  }
+ },
+ {
+  "photo_id": "472782847",
+  "expected": "rabbit",
+  "taxon": "Oryctolagus cuniculus",
+  "failed": false,
+  "speciesnet": {
+   "tags": {
+    "rabbit": 2
+   },
+   "animals": [
+    {
+     "species": "rabbit",
+     "score": 0.8856,
+     "source": "speciesnet"
+    },
+    {
+     "species": "rabbit",
+     "score": 0.9468,
+     "source": "speciesnet"
+    }
+   ]
+  },
+  "full": {
+   "tags": {
+    "rabbit": 2
+   },
+   "animals": [
+    {
+     "species": "rabbit",
+     "score": 0.8856,
+     "source": "speciesnet"
+    },
+    {
+     "species": "rabbit",
+     "score": 0.9468,
+     "source": "speciesnet"
+    }
+   ]
+  }
+ },
+ {
+  "photo_id": "446202737",
+  "expected": "rabbit",
+  "taxon": "Oryctolagus cuniculus",
+  "failed": false,
+  "speciesnet": {
+   "tags": {
+    "rabbit": 1
+   },
+   "animals": [
+    {
+     "species": "rabbit",
+     "score": 0.7651,
+     "source": "speciesnet"
+    }
+   ]
+  },
+  "full": {
+   "tags": {
+    "rabbit": 1
+   },
+   "animals": [
+    {
+     "species": "rabbit",
+     "score": 0.7651,
+     "source": "speciesnet"
+    }
+   ]
+  }
+ },
+ {
+  "photo_id": "755295635",
+  "expected": "rabbit",
+  "taxon": "Oryctolagus cuniculus",
+  "failed": false,
+  "speciesnet": {
+   "tags": {
+    "rabbit": 1
+   },
+   "animals": [
+    {
+     "species": "rabbit",
+     "score": 0.7659,
+     "source": "speciesnet"
+    }
+   ]
+  },
+  "full": {
+   "tags": {
+    "rabbit": 1
+   },
+   "animals": [
+    {
+     "species": "rabbit",
+     "score": 0.7659,
+     "source": "speciesnet"
+    }
+   ]
+  }
+ },
+ {
+  "photo_id": "152150592",
+  "expected": "cat",
+  "taxon": "Felis catus",
+  "failed": false,
+  "speciesnet": {
+   "tags": {
+    "cat": 1
+   },
+   "animals": [
+    {
+     "species": "cat",
+     "score": 0.9762,
+     "source": "speciesnet"
+    }
+   ]
+  },
+  "full": {
+   "tags": {
+    "cat": 1
+   },
+   "animals": [
+    {
+     "species": "cat",
+     "score": 0.9762,
+     "source": "speciesnet"
+    }
+   ]
+  }
+ },
+ {
+  "photo_id": "577621444",
+  "expected": "cat",
+  "taxon": "Felis catus",
+  "failed": false,
+  "speciesnet": {
+   "tags": {
+    "cat": 1
+   },
+   "animals": [
+    {
+     "species": "cat",
+     "score": 0.953,
+     "source": "speciesnet"
+    }
+   ]
+  },
+  "full": {
+   "tags": {
+    "cat": 1
+   },
+   "animals": [
+    {
+     "species": "cat",
+     "score": 0.953,
+     "source": "speciesnet"
+    }
+   ]
+  }
+ },
+ {
+  "photo_id": "351640611",
+  "expected": "cat",
+  "taxon": "Felis catus",
+  "failed": false,
+  "speciesnet": {
+   "tags": {
+    "cat": 1
+   },
+   "animals": [
+    {
+     "species": "cat",
+     "score": 0.9978,
+     "source": "speciesnet"
+    }
+   ]
+  },
+  "full": {
+   "tags": {
+    "cat": 1
+   },
+   "animals": [
+    {
+     "species": "cat",
+     "score": 0.9978,
+     "source": "speciesnet"
+    }
+   ]
+  }
+ },
+ {
+  "photo_id": "650637573",
+  "expected": "cat",
+  "taxon": "Felis catus",
+  "failed": false,
+  "speciesnet": {
+   "tags": {
+    "cat": 1
+   },
+   "animals": [
+    {
+     "species": "cat",
+     "score": 0.9996,
+     "source": "speciesnet"
+    }
+   ]
+  },
+  "full": {
+   "tags": {
+    "cat": 1
+   },
+   "animals": [
+    {
+     "species": "cat",
+     "score": 0.9996,
+     "source": "speciesnet"
+    }
+   ]
+  }
+ },
+ {
+  "photo_id": "173959492",
+  "expected": "cat",
+  "taxon": "Felis catus",
+  "failed": false,
+  "speciesnet": {
+   "tags": {
+    "cat": 1
+   },
+   "animals": [
+    {
+     "species": "cat",
+     "score": 0.9715,
+     "source": "speciesnet"
+    }
+   ]
+  },
+  "full": {
+   "tags": {
+    "cat": 1
+   },
+   "animals": [
+    {
+     "species": "cat",
+     "score": 0.9715,
+     "source": "speciesnet"
+    }
+   ]
+  }
+ },
+ {
+  "photo_id": "585911863",
+  "expected": "cat",
+  "taxon": "Felis catus",
+  "failed": false,
+  "speciesnet": {
+   "tags": {},
+   "animals": []
+  },
+  "full": {
+   "tags": {},
+   "animals": []
+  }
+ },
+ {
+  "photo_id": "647717042",
+  "expected": "cat",
+  "taxon": "Felis catus",
+  "failed": false,
+  "speciesnet": {
+   "tags": {
+    "cat": 1
+   },
+   "animals": [
+    {
+     "species": "cat",
+     "score": 0.9993,
+     "source": "speciesnet"
+    }
+   ]
+  },
+  "full": {
+   "tags": {
+    "cat": 1
+   },
+   "animals": [
+    {
+     "species": "cat",
+     "score": 0.9993,
+     "source": "speciesnet"
+    }
+   ]
+  }
+ },
+ {
+  "photo_id": "615401607",
+  "expected": "cat",
+  "taxon": "Felis catus",
+  "failed": false,
+  "speciesnet": {
+   "tags": {},
+   "animals": []
+  },
+  "full": {
+   "tags": {},
+   "animals": []
+  }
+ },
+ {
+  "photo_id": "51091095",
+  "expected": "cat",
+  "taxon": "Felis catus",
+  "failed": false,
+  "speciesnet": {
+   "tags": {},
+   "animals": []
+  },
+  "full": {
+   "tags": {},
+   "animals": []
+  }
+ },
+ {
+  "photo_id": "698936572",
+  "expected": "cat",
+  "taxon": "Felis catus",
+  "failed": false,
+  "speciesnet": {
+   "tags": {
+    "cat": 1
+   },
+   "animals": [
+    {
+     "species": "cat",
+     "score": 0.6577,
+     "source": "speciesnet"
+    }
+   ]
+  },
+  "full": {
+   "tags": {
+    "cat": 1
+   },
+   "animals": [
+    {
+     "species": "cat",
+     "score": 0.6577,
+     "source": "speciesnet"
+    }
+   ]
+  }
+ },
+ {
+  "photo_id": "577177373",
+  "expected": "cat",
+  "taxon": "Felis catus",
+  "failed": false,
+  "speciesnet": {
+   "tags": {
+    "cat": 1
+   },
+   "animals": [
+    {
+     "species": "cat",
+     "score": 0.998,
+     "source": "speciesnet"
+    }
+   ]
+  },
+  "full": {
+   "tags": {
+    "cat": 1
+   },
+   "animals": [
+    {
+     "species": "cat",
+     "score": 0.998,
+     "source": "speciesnet"
+    }
+   ]
+  }
+ },
+ {
+  "photo_id": "523793206",
+  "expected": "cat",
+  "taxon": "Felis catus",
+  "failed": false,
+  "speciesnet": {
+   "tags": {
+    "cat": 1
+   },
+   "animals": [
+    {
+     "species": "cat",
+     "score": 0.9893,
+     "source": "speciesnet"
+    }
+   ]
+  },
+  "full": {
+   "tags": {
+    "cat": 1
+   },
+   "animals": [
+    {
+     "species": "cat",
+     "score": 0.9893,
+     "source": "speciesnet"
+    }
+   ]
+  }
+ },
+ {
+  "photo_id": "30844983",
+  "expected": "cat",
+  "taxon": "Felis catus",
+  "failed": false,
+  "speciesnet": {
+   "tags": {},
+   "animals": []
+  },
+  "full": {
+   "tags": {},
+   "animals": []
+  }
+ },
+ {
+  "photo_id": "602388767",
+  "expected": "cat",
+  "taxon": "Felis catus",
+  "failed": false,
+  "speciesnet": {
+   "tags": {
+    "cat": 1
+   },
+   "animals": [
+    {
+     "species": "cat",
+     "score": 0.8393,
+     "source": "speciesnet"
+    }
+   ]
+  },
+  "full": {
+   "tags": {
+    "cat": 1
+   },
+   "animals": [
+    {
+     "species": "cat",
+     "score": 0.8393,
+     "source": "speciesnet"
+    }
+   ]
+  }
+ },
+ {
+  "photo_id": "178942829",
+  "expected": "cat",
+  "taxon": "Felis catus",
+  "failed": false,
+  "speciesnet": {
+   "tags": {
+    "cat": 1
+   },
+   "animals": [
+    {
+     "species": "cat",
+     "score": 0.7323,
+     "source": "speciesnet"
+    }
+   ]
+  },
+  "full": {
+   "tags": {
+    "cat": 1
+   },
+   "animals": [
+    {
+     "species": "cat",
+     "score": 0.7323,
+     "source": "speciesnet"
+    }
+   ]
+  }
+ },
+ {
+  "photo_id": "499071409",
+  "expected": "cat",
+  "taxon": "Felis catus",
+  "failed": false,
+  "speciesnet": {
+   "tags": {},
+   "animals": []
+  },
+  "full": {
+   "tags": {},
+   "animals": []
+  }
+ },
+ {
+  "photo_id": "509064683",
+  "expected": "cat",
+  "taxon": "Felis catus",
+  "failed": false,
+  "speciesnet": {
+   "tags": {
+    "cat": 1
+   },
+   "animals": [
+    {
+     "species": "cat",
+     "score": 0.9942,
+     "source": "speciesnet"
+    }
+   ]
+  },
+  "full": {
+   "tags": {
+    "cat": 1
+   },
+   "animals": [
+    {
+     "species": "cat",
+     "score": 0.9942,
+     "source": "speciesnet"
+    }
+   ]
+  }
+ },
+ {
+  "photo_id": "354281969",
+  "expected": "cat",
+  "taxon": "Felis catus",
+  "failed": false,
+  "speciesnet": {
+   "tags": {
+    "cat": 1
+   },
+   "animals": [
+    {
+     "species": "cat",
+     "score": 0.9203,
+     "source": "speciesnet"
+    }
+   ]
+  },
+  "full": {
+   "tags": {
+    "cat": 1
+   },
+   "animals": [
+    {
+     "species": "cat",
+     "score": 0.9203,
+     "source": "speciesnet"
+    }
+   ]
+  }
+ },
+ {
+  "photo_id": "485050761",
+  "expected": "cat",
+  "taxon": "Felis catus",
+  "failed": false,
+  "speciesnet": {
+   "tags": {
+    "cat": 1
+   },
+   "animals": [
+    {
+     "species": "cat",
+     "score": 0.8878,
+     "source": "speciesnet"
+    }
+   ]
+  },
+  "full": {
+   "tags": {
+    "cat": 1
+   },
+   "animals": [
+    {
+     "species": "cat",
+     "score": 0.8878,
+     "source": "speciesnet"
+    }
+   ]
+  }
+ },
+ {
+  "photo_id": "453316704",
+  "expected": "cat",
+  "taxon": "Felis catus",
+  "failed": false,
+  "speciesnet": {
+   "tags": {
+    "cat": 1
+   },
+   "animals": [
+    {
+     "species": "cat",
+     "score": 0.9624,
+     "source": "speciesnet"
+    }
+   ]
+  },
+  "full": {
+   "tags": {
+    "cat": 1
+   },
+   "animals": [
+    {
+     "species": "cat",
+     "score": 0.9624,
+     "source": "speciesnet"
+    }
+   ]
+  }
+ },
+ {
+  "photo_id": "636902262",
+  "expected": "cat",
+  "taxon": "Felis catus",
+  "failed": false,
+  "speciesnet": {
+   "tags": {},
+   "animals": []
+  },
+  "full": {
+   "tags": {},
+   "animals": []
+  }
+ },
+ {
+  "photo_id": "642686445",
+  "expected": "cat",
+  "taxon": "Felis catus",
+  "failed": false,
+  "speciesnet": {
+   "tags": {
+    "cat": 1
+   },
+   "animals": [
+    {
+     "species": "cat",
+     "score": 0.9282,
+     "source": "speciesnet"
+    }
+   ]
+  },
+  "full": {
+   "tags": {
+    "cat": 1
+   },
+   "animals": [
+    {
+     "species": "cat",
+     "score": 0.9282,
+     "source": "speciesnet"
+    }
+   ]
+  }
+ },
+ {
+  "photo_id": "725623285",
+  "expected": "cat",
+  "taxon": "Felis catus",
+  "failed": false,
+  "speciesnet": {
+   "tags": {
+    "cat": 1
+   },
+   "animals": [
+    {
+     "species": "cat",
+     "score": 0.9158,
+     "source": "speciesnet"
+    }
+   ]
+  },
+  "full": {
+   "tags": {
+    "cat": 1
+   },
+   "animals": [
+    {
+     "species": "cat",
+     "score": 0.9158,
+     "source": "speciesnet"
+    }
+   ]
+  }
+ },
+ {
+  "photo_id": "249770719",
+  "expected": "cat",
+  "taxon": "Felis catus",
+  "failed": false,
+  "speciesnet": {
+   "tags": {
+    "cat": 1
+   },
+   "animals": [
+    {
+     "species": "cat",
+     "score": 0.9536,
+     "source": "speciesnet"
+    }
+   ]
+  },
+  "full": {
+   "tags": {
+    "cat": 1
+   },
+   "animals": [
+    {
+     "species": "cat",
+     "score": 0.9536,
+     "source": "speciesnet"
+    }
+   ]
+  }
+ },
+ {
+  "photo_id": "261138619",
+  "expected": "cat",
+  "taxon": "Felis catus",
+  "failed": false,
+  "speciesnet": {
+   "tags": {
+    "cat": 1
+   },
+   "animals": [
+    {
+     "species": "cat",
+     "score": 0.9925,
+     "source": "speciesnet"
+    }
+   ]
+  },
+  "full": {
+   "tags": {
+    "cat": 1
+   },
+   "animals": [
+    {
+     "species": "cat",
+     "score": 0.9925,
+     "source": "speciesnet"
+    }
+   ]
+  }
+ },
+ {
+  "photo_id": "87498061",
+  "expected": "dog",
+  "taxon": "Canis familiaris",
+  "failed": false,
+  "speciesnet": {
+   "tags": {},
+   "animals": []
+  },
+  "full": {
+   "tags": {},
+   "animals": []
+  }
+ },
+ {
+  "photo_id": "52746014",
+  "expected": "dog",
+  "taxon": "Canis familiaris",
+  "failed": false,
+  "speciesnet": {
+   "tags": {
+    "dog": 1
+   },
+   "animals": [
+    {
+     "species": "dog",
+     "score": 0.8453,
+     "source": "speciesnet"
+    }
+   ]
+  },
+  "full": {
+   "tags": {
+    "dog": 1
+   },
+   "animals": [
+    {
+     "species": "dog",
+     "score": 0.8453,
+     "source": "speciesnet"
+    }
+   ]
+  }
+ },
+ {
+  "photo_id": "4565267",
+  "expected": "dog",
+  "taxon": "Canis familiaris",
+  "failed": false,
+  "speciesnet": {
+   "tags": {
+    "dog": 1
+   },
+   "animals": [
+    {
+     "species": "dog",
+     "score": 0.8564,
+     "source": "speciesnet"
+    }
+   ]
+  },
+  "full": {
+   "tags": {
+    "dog": 1
+   },
+   "animals": [
+    {
+     "species": "dog",
+     "score": 0.8564,
+     "source": "speciesnet"
+    }
+   ]
+  }
+ },
+ {
+  "photo_id": "473293340",
+  "expected": "dog",
+  "taxon": "Canis familiaris",
+  "failed": false,
+  "speciesnet": {
+   "tags": {
+    "dingo": 1
+   },
+   "animals": [
+    {
+     "species": "dingo",
+     "score": 0.9945,
+     "source": "speciesnet"
+    }
+   ]
+  },
+  "full": {
+   "tags": {
+    "dingo": 1
+   },
+   "animals": [
+    {
+     "species": "dingo",
+     "score": 0.9945,
+     "source": "speciesnet"
+    }
+   ]
+  }
+ },
+ {
+  "photo_id": "583561514",
+  "expected": "dog",
+  "taxon": "Canis familiaris",
+  "failed": false,
+  "speciesnet": {
+   "tags": {},
+   "animals": []
+  },
+  "full": {
+   "tags": {},
+   "animals": []
+  }
+ },
+ {
+  "photo_id": "336442269",
+  "expected": "dog",
+  "taxon": "Canis familiaris",
+  "failed": false,
+  "speciesnet": {
+   "tags": {
+    "dingo": 1
+   },
+   "animals": [
+    {
+     "species": "dingo",
+     "score": 0.7196,
+     "source": "speciesnet"
+    }
+   ]
+  },
+  "full": {
+   "tags": {
+    "dingo": 1
+   },
+   "animals": [
+    {
+     "species": "dingo",
+     "score": 0.7196,
+     "source": "speciesnet"
+    }
+   ]
+  }
+ },
+ {
+  "photo_id": "66624358",
+  "expected": "dog",
+  "taxon": "Canis familiaris",
+  "failed": false,
+  "speciesnet": {
+   "tags": {
+    "dingo": 1
+   },
+   "animals": [
+    {
+     "species": "dingo",
+     "score": 0.836,
+     "source": "speciesnet"
+    }
+   ]
+  },
+  "full": {
+   "tags": {
+    "dingo": 1
+   },
+   "animals": [
+    {
+     "species": "dingo",
+     "score": 0.836,
+     "source": "speciesnet"
+    }
+   ]
+  }
+ },
+ {
+  "photo_id": "310086",
+  "expected": "dog",
+  "taxon": "Canis familiaris",
+  "failed": false,
+  "speciesnet": {
+   "tags": {
+    "dog": 1
+   },
+   "animals": [
+    {
+     "species": "dog",
+     "score": 0.8299,
+     "source": "speciesnet"
+    }
+   ]
+  },
+  "full": {
+   "tags": {
+    "dog": 1
+   },
+   "animals": [
+    {
+     "species": "dog",
+     "score": 0.8299,
+     "source": "speciesnet"
+    }
+   ]
+  }
+ },
+ {
+  "photo_id": "24395174",
+  "expected": "dog",
+  "taxon": "Canis familiaris",
+  "failed": false,
+  "speciesnet": {
+   "tags": {
+    "dog": 1
+   },
+   "animals": [
+    {
+     "species": "dog",
+     "score": 0.9692,
+     "source": "speciesnet"
+    }
+   ]
+  },
+  "full": {
+   "tags": {
+    "dog": 1
+   },
+   "animals": [
+    {
+     "species": "dog",
+     "score": 0.9692,
+     "source": "speciesnet"
+    }
+   ]
+  }
+ },
+ {
+  "photo_id": "79277165",
+  "expected": "dog",
+  "taxon": "Canis familiaris",
+  "failed": false,
+  "speciesnet": {
+   "tags": {},
+   "animals": []
+  },
+  "full": {
+   "tags": {},
+   "animals": []
+  }
+ },
+ {
+  "photo_id": "336304984",
+  "expected": "dog",
+  "taxon": "Canis familiaris",
+  "failed": false,
+  "speciesnet": {
+   "tags": {
+    "dog": 1
+   },
+   "animals": [
+    {
+     "species": "dog",
+     "score": 0.7815,
+     "source": "speciesnet"
+    }
+   ]
+  },
+  "full": {
+   "tags": {
+    "dog": 1
+   },
+   "animals": [
+    {
+     "species": "dog",
+     "score": 0.7815,
+     "source": "speciesnet"
+    }
+   ]
+  }
+ },
+ {
+  "photo_id": "457233860",
+  "expected": "dog",
+  "taxon": "Canis familiaris",
+  "failed": false,
+  "speciesnet": {
+   "tags": {
+    "dingo": 1
+   },
+   "animals": [
+    {
+     "species": "dingo",
+     "score": 0.9698,
+     "source": "speciesnet"
+    }
+   ]
+  },
+  "full": {
+   "tags": {
+    "dingo": 1
+   },
+   "animals": [
+    {
+     "species": "dingo",
+     "score": 0.9698,
+     "source": "speciesnet"
+    }
+   ]
+  }
+ },
+ {
+  "photo_id": "285825366",
+  "expected": "dog",
+  "taxon": "Canis familiaris",
+  "failed": false,
+  "speciesnet": {
+   "tags": {
+    "dog": 1
+   },
+   "animals": [
+    {
+     "species": "dog",
+     "score": 0.934,
+     "source": "speciesnet"
+    }
+   ]
+  },
+  "full": {
+   "tags": {
+    "dog": 1
+   },
+   "animals": [
+    {
+     "species": "dog",
+     "score": 0.934,
+     "source": "speciesnet"
+    }
+   ]
+  }
+ },
+ {
+  "photo_id": "147321172",
+  "expected": "dog",
+  "taxon": "Canis familiaris",
+  "failed": false,
+  "speciesnet": {
+   "tags": {
+    "dog": 1
+   },
+   "animals": [
+    {
+     "species": "dog",
+     "score": 0.7474,
+     "source": "speciesnet"
+    }
+   ]
+  },
+  "full": {
+   "tags": {
+    "dog": 1
+   },
+   "animals": [
+    {
+     "species": "dog",
+     "score": 0.7474,
+     "source": "speciesnet"
+    }
+   ]
+  }
+ },
+ {
+  "photo_id": "588250576",
+  "expected": "dog",
+  "taxon": "Canis familiaris",
+  "failed": false,
+  "speciesnet": {
+   "tags": {
+    "dog": 1
+   },
+   "animals": [
+    {
+     "species": "dog",
+     "score": 0.8434,
+     "source": "speciesnet"
+    }
+   ]
+  },
+  "full": {
+   "tags": {
+    "dog": 1
+   },
+   "animals": [
+    {
+     "species": "dog",
+     "score": 0.8434,
+     "source": "speciesnet"
+    }
+   ]
+  }
+ },
+ {
+  "photo_id": "24642813",
+  "expected": "dog",
+  "taxon": "Canis familiaris",
+  "failed": false,
+  "speciesnet": {
+   "tags": {},
+   "animals": []
+  },
+  "full": {
+   "tags": {},
+   "animals": []
+  }
+ },
+ {
+  "photo_id": "614325101",
+  "expected": "dog",
+  "taxon": "Canis familiaris",
+  "failed": false,
+  "speciesnet": {
+   "tags": {},
+   "animals": []
+  },
+  "full": {
+   "tags": {},
+   "animals": []
+  }
+ },
+ {
+  "photo_id": "665506243",
+  "expected": "dog",
+  "taxon": "Canis familiaris",
+  "failed": false,
+  "speciesnet": {
+   "tags": {},
+   "animals": []
+  },
+  "full": {
+   "tags": {},
+   "animals": []
+  }
+ },
+ {
+  "photo_id": "466443915",
+  "expected": "dog",
+  "taxon": "Canis familiaris",
+  "failed": false,
+  "speciesnet": {
+   "tags": {
+    "dog": 1
+   },
+   "animals": [
+    {
+     "species": "dog",
+     "score": 0.7985,
+     "source": "speciesnet"
+    }
+   ]
+  },
+  "full": {
+   "tags": {
+    "dog": 1
+   },
+   "animals": [
+    {
+     "species": "dog",
+     "score": 0.7985,
+     "source": "speciesnet"
+    }
+   ]
+  }
+ },
+ {
+  "photo_id": "680653352",
+  "expected": "dog",
+  "taxon": "Canis familiaris",
+  "failed": false,
+  "speciesnet": {
+   "tags": {
+    "dingo": 1
+   },
+   "animals": [
+    {
+     "species": "dingo",
+     "score": 0.6503,
+     "source": "speciesnet"
+    }
+   ]
+  },
+  "full": {
+   "tags": {
+    "dingo": 1
+   },
+   "animals": [
+    {
+     "species": "dingo",
+     "score": 0.6503,
+     "source": "speciesnet"
+    }
+   ]
+  }
+ },
+ {
+  "photo_id": "338187273",
+  "expected": "dog",
+  "taxon": "Canis familiaris",
+  "failed": false,
+  "speciesnet": {
+   "tags": {
+    "dog": 1
+   },
+   "animals": [
+    {
+     "species": "dog",
+     "score": 0.8678,
+     "source": "speciesnet"
+    }
+   ]
+  },
+  "full": {
+   "tags": {
+    "dog": 1
+   },
+   "animals": [
+    {
+     "species": "dog",
+     "score": 0.8678,
+     "source": "speciesnet"
+    }
+   ]
+  }
+ },
+ {
+  "photo_id": "656997268",
+  "expected": "dog",
+  "taxon": "Canis familiaris",
+  "failed": false,
+  "speciesnet": {
+   "tags": {
+    "dog": 1
+   },
+   "animals": [
+    {
+     "species": "dog",
+     "score": 0.9327,
+     "source": "speciesnet"
+    }
+   ]
+  },
+  "full": {
+   "tags": {
+    "dog": 1
+   },
+   "animals": [
+    {
+     "species": "dog",
+     "score": 0.9327,
+     "source": "speciesnet"
+    }
+   ]
+  }
+ },
+ {
+  "photo_id": "31338838",
+  "expected": "dog",
+  "taxon": "Canis familiaris",
+  "failed": false,
+  "speciesnet": {
+   "tags": {
+    "dog": 1
+   },
+   "animals": [
+    {
+     "species": "dog",
+     "score": 0.9321,
+     "source": "speciesnet"
+    }
+   ]
+  },
+  "full": {
+   "tags": {
+    "dog": 1
+   },
+   "animals": [
+    {
+     "species": "dog",
+     "score": 0.9321,
+     "source": "speciesnet"
+    }
+   ]
+  }
+ },
+ {
+  "photo_id": "67073632",
+  "expected": "dog",
+  "taxon": "Canis familiaris",
+  "failed": false,
+  "speciesnet": {
+   "tags": {
+    "dog": 1
+   },
+   "animals": [
+    {
+     "species": "dog",
+     "score": 0.8987,
+     "source": "speciesnet"
+    }
+   ]
+  },
+  "full": {
+   "tags": {
+    "dog": 1
+   },
+   "animals": [
+    {
+     "species": "dog",
+     "score": 0.8987,
+     "source": "speciesnet"
+    }
+   ]
+  }
+ },
+ {
+  "photo_id": "250064240",
+  "expected": "dog",
+  "taxon": "Canis familiaris",
+  "failed": false,
+  "speciesnet": {
+   "tags": {
+    "dog": 1
+   },
+   "animals": [
+    {
+     "species": "dog",
+     "score": 0.9756,
+     "source": "speciesnet"
+    }
+   ]
+  },
+  "full": {
+   "tags": {
+    "dog": 1
+   },
+   "animals": [
+    {
+     "species": "dog",
+     "score": 0.9756,
+     "source": "speciesnet"
+    }
+   ]
+  }
+ },
+ {
+  "photo_id": "53221252",
+  "expected": "",
+  "taxon": "Macropus giganteus",
+  "failed": false,
+  "speciesnet": {
+   "tags": {},
+   "animals": []
+  },
+  "full": {
+   "tags": {},
+   "animals": []
+  }
+ },
+ {
+  "photo_id": "262735841",
+  "expected": "",
+  "taxon": "Macropus giganteus",
+  "failed": false,
+  "speciesnet": {
+   "tags": {
+    "eastern grey kangaroo": 1
+   },
+   "animals": [
+    {
+     "species": "eastern grey kangaroo",
+     "score": 0.9972,
+     "source": "speciesnet"
+    }
+   ]
+  },
+  "full": {
+   "tags": {
+    "eastern grey kangaroo": 1
+   },
+   "animals": [
+    {
+     "species": "eastern grey kangaroo",
+     "score": 0.9972,
+     "source": "speciesnet"
+    }
+   ]
+  }
+ },
+ {
+  "photo_id": "335081422",
+  "expected": "",
+  "taxon": "Macropus giganteus",
+  "failed": false,
+  "speciesnet": {
+   "tags": {},
+   "animals": []
+  },
+  "full": {
+   "tags": {},
+   "animals": []
+  }
+ },
+ {
+  "photo_id": "621551989",
+  "expected": "",
+  "taxon": "Macropus giganteus",
+  "failed": false,
+  "speciesnet": {
+   "tags": {
+    "eastern grey kangaroo": 1
+   },
+   "animals": [
+    {
+     "species": "eastern grey kangaroo",
+     "score": 0.9601,
+     "source": "speciesnet"
+    }
+   ]
+  },
+  "full": {
+   "tags": {
+    "eastern grey kangaroo": 1
+   },
+   "animals": [
+    {
+     "species": "eastern grey kangaroo",
+     "score": 0.9601,
+     "source": "speciesnet"
+    }
+   ]
+  }
+ },
+ {
+  "photo_id": "342348522",
+  "expected": "",
+  "taxon": "Macropus giganteus",
+  "failed": false,
+  "speciesnet": {
+   "tags": {
+    "eastern grey kangaroo": 1
+   },
+   "animals": [
+    {
+     "species": "eastern grey kangaroo",
+     "score": 0.9606,
+     "source": "speciesnet"
+    }
+   ]
+  },
+  "full": {
+   "tags": {
+    "eastern grey kangaroo": 1
+   },
+   "animals": [
+    {
+     "species": "eastern grey kangaroo",
+     "score": 0.9606,
+     "source": "speciesnet"
+    }
+   ]
+  }
+ },
+ {
+  "photo_id": "291138230",
+  "expected": "",
+  "taxon": "Macropus giganteus",
+  "failed": false,
+  "speciesnet": {
+   "tags": {},
+   "animals": []
+  },
+  "full": {
+   "tags": {},
+   "animals": []
+  }
+ },
+ {
+  "photo_id": "369950541",
+  "expected": "",
+  "taxon": "Macropus giganteus",
+  "failed": false,
+  "speciesnet": {
+   "tags": {},
+   "animals": []
+  },
+  "full": {
+   "tags": {},
+   "animals": []
+  }
+ },
+ {
+  "photo_id": "472820056",
+  "expected": "",
+  "taxon": "Macropus giganteus",
+  "failed": false,
+  "speciesnet": {
+   "tags": {},
+   "animals": []
+  },
+  "full": {
+   "tags": {},
+   "animals": []
+  }
+ },
+ {
+  "photo_id": "391244251",
+  "expected": "",
+  "taxon": "Macropus giganteus",
+  "failed": false,
+  "speciesnet": {
+   "tags": {
+    "eastern grey kangaroo": 4
+   },
+   "animals": [
+    {
+     "species": "eastern grey kangaroo",
+     "score": 0.9972,
+     "source": "speciesnet"
+    },
+    {
+     "species": "eastern grey kangaroo",
+     "score": 0.993,
+     "source": "speciesnet"
+    },
+    {
+     "species": "eastern grey kangaroo",
+     "score": 0.9858,
+     "source": "speciesnet"
+    },
+    {
+     "species": "eastern grey kangaroo",
+     "score": 0.9815,
+     "source": "speciesnet"
+    }
+   ]
+  },
+  "full": {
+   "tags": {
+    "eastern grey kangaroo": 4
+   },
+   "animals": [
+    {
+     "species": "eastern grey kangaroo",
+     "score": 0.9972,
+     "source": "speciesnet"
+    },
+    {
+     "species": "eastern grey kangaroo",
+     "score": 0.993,
+     "source": "speciesnet"
+    },
+    {
+     "species": "eastern grey kangaroo",
+     "score": 0.9858,
+     "source": "speciesnet"
+    },
+    {
+     "species": "eastern grey kangaroo",
+     "score": 0.9815,
+     "source": "speciesnet"
+    }
+   ]
+  }
+ },
+ {
+  "photo_id": "499751419",
+  "expected": "",
+  "taxon": "Macropus giganteus",
+  "failed": false,
+  "speciesnet": {
+   "tags": {},
+   "animals": []
+  },
+  "full": {
+   "tags": {},
+   "animals": []
+  }
+ },
+ {
+  "photo_id": "69157927",
+  "expected": "",
+  "taxon": "Trichosurus vulpecula",
+  "failed": false,
+  "speciesnet": {
+   "tags": {},
+   "animals": []
+  },
+  "full": {
+   "tags": {},
+   "animals": []
+  }
+ },
+ {
+  "photo_id": "5872463",
+  "expected": "",
+  "taxon": "Trichosurus vulpecula",
+  "failed": false,
+  "speciesnet": {
+   "tags": {},
+   "animals": []
+  },
+  "full": {
+   "tags": {},
+   "animals": []
+  }
+ },
+ {
+  "photo_id": "479783279",
+  "expected": "",
+  "taxon": "Trichosurus vulpecula",
+  "failed": false,
+  "speciesnet": {
+   "tags": {},
+   "animals": []
+  },
+  "full": {
+   "tags": {},
+   "animals": []
+  }
+ },
+ {
+  "photo_id": "251421047",
+  "expected": "",
+  "taxon": "Trichosurus vulpecula",
+  "failed": false,
+  "speciesnet": {
+   "tags": {},
+   "animals": []
+  },
+  "full": {
+   "tags": {},
+   "animals": []
+  }
+ },
+ {
+  "photo_id": "207320178",
+  "expected": "",
+  "taxon": "Trichosurus vulpecula",
+  "failed": false,
+  "speciesnet": {
+   "tags": {},
+   "animals": []
+  },
+  "full": {
+   "tags": {},
+   "animals": []
+  }
+ },
+ {
+  "photo_id": "456086032",
+  "expected": "",
+  "taxon": "Trichosurus vulpecula",
+  "failed": false,
+  "speciesnet": {
+   "tags": {},
+   "animals": []
+  },
+  "full": {
+   "tags": {},
+   "animals": []
+  }
+ },
+ {
+  "photo_id": "601721287",
+  "expected": "",
+  "taxon": "Trichosurus vulpecula",
+  "failed": false,
+  "speciesnet": {
+   "tags": {},
+   "animals": []
+  },
+  "full": {
+   "tags": {},
+   "animals": []
+  }
+ },
+ {
+  "photo_id": "221897248",
+  "expected": "",
+  "taxon": "Trichosurus vulpecula",
+  "failed": false,
+  "speciesnet": {
+   "tags": {},
+   "animals": []
+  },
+  "full": {
+   "tags": {},
+   "animals": []
+  }
+ },
+ {
+  "photo_id": "460415599",
+  "expected": "",
+  "taxon": "Trichosurus vulpecula",
+  "failed": false,
+  "speciesnet": {
+   "tags": {},
+   "animals": []
+  },
+  "full": {
+   "tags": {},
+   "animals": []
+  }
+ },
+ {
+  "photo_id": "333650105",
+  "expected": "",
+  "taxon": "Trichosurus vulpecula",
+  "failed": false,
+  "speciesnet": {
+   "tags": {},
+   "animals": []
+  },
+  "full": {
+   "tags": {},
+   "animals": []
+  }
+ },
+ {
+  "photo_id": "586427647",
+  "expected": "",
+  "taxon": "Vombatus ursinus",
+  "failed": false,
+  "speciesnet": {
+   "tags": {
+    "common wombat": 1
+   },
+   "animals": [
+    {
+     "species": "common wombat",
+     "score": 0.9824,
+     "source": "speciesnet"
+    }
+   ]
+  },
+  "full": {
+   "tags": {
+    "common wombat": 1
+   },
+   "animals": [
+    {
+     "species": "common wombat",
+     "score": 0.9824,
+     "source": "speciesnet"
+    }
+   ]
+  }
+ },
+ {
+  "photo_id": "602132755",
+  "expected": "",
+  "taxon": "Vombatus ursinus",
+  "failed": false,
+  "speciesnet": {
+   "tags": {
+    "common wombat": 1
+   },
+   "animals": [
+    {
+     "species": "common wombat",
+     "score": 0.9975,
+     "source": "speciesnet"
+    }
+   ]
+  },
+  "full": {
+   "tags": {
+    "common wombat": 1
+   },
+   "animals": [
+    {
+     "species": "common wombat",
+     "score": 0.9975,
+     "source": "speciesnet"
+    }
+   ]
+  }
+ },
+ {
+  "photo_id": "210979146",
+  "expected": "",
+  "taxon": "Vombatus ursinus",
+  "failed": false,
+  "speciesnet": {
+   "tags": {},
+   "animals": []
+  },
+  "full": {
+   "tags": {},
+   "animals": []
+  }
+ },
+ {
+  "photo_id": "348925020",
+  "expected": "",
+  "taxon": "Vombatus ursinus",
+  "failed": false,
+  "speciesnet": {
+   "tags": {},
+   "animals": []
+  },
+  "full": {
+   "tags": {},
+   "animals": []
+  }
+ },
+ {
+  "photo_id": "698547159",
+  "expected": "",
+  "taxon": "Vombatus ursinus",
+  "failed": false,
+  "speciesnet": {
+   "tags": {
+    "common wombat": 1
+   },
+   "animals": [
+    {
+     "species": "common wombat",
+     "score": 0.9915,
+     "source": "speciesnet"
+    }
+   ]
+  },
+  "full": {
+   "tags": {
+    "common wombat": 1
+   },
+   "animals": [
+    {
+     "species": "common wombat",
+     "score": 0.9915,
+     "source": "speciesnet"
+    }
+   ]
+  }
+ },
+ {
+  "photo_id": "451747889",
+  "expected": "",
+  "taxon": "Vombatus ursinus",
+  "failed": false,
+  "speciesnet": {
+   "tags": {},
+   "animals": []
+  },
+  "full": {
+   "tags": {},
+   "animals": []
+  }
+ },
+ {
+  "photo_id": "350103728",
+  "expected": "",
+  "taxon": "Vombatus ursinus",
+  "failed": false,
+  "speciesnet": {
+   "tags": {
+    "common wombat": 1
+   },
+   "animals": [
+    {
+     "species": "common wombat",
+     "score": 0.907,
+     "source": "speciesnet"
+    }
+   ]
+  },
+  "full": {
+   "tags": {
+    "common wombat": 1
+   },
+   "animals": [
+    {
+     "species": "common wombat",
+     "score": 0.907,
+     "source": "speciesnet"
+    }
+   ]
+  }
+ },
+ {
+  "photo_id": "294333350",
+  "expected": "",
+  "taxon": "Vombatus ursinus",
+  "failed": false,
+  "speciesnet": {
+   "tags": {
+    "common wombat": 1
+   },
+   "animals": [
+    {
+     "species": "common wombat",
+     "score": 0.9654,
+     "source": "speciesnet"
+    }
+   ]
+  },
+  "full": {
+   "tags": {
+    "common wombat": 1
+   },
+   "animals": [
+    {
+     "species": "common wombat",
+     "score": 0.9654,
+     "source": "speciesnet"
+    }
+   ]
+  }
+ },
+ {
+  "photo_id": "473255123",
+  "expected": "",
+  "taxon": "Vombatus ursinus",
+  "failed": false,
+  "speciesnet": {
+   "tags": {},
+   "animals": []
+  },
+  "full": {
+   "tags": {},
+   "animals": []
+  }
+ },
+ {
+  "photo_id": "57045502",
+  "expected": "",
+  "taxon": "Vombatus ursinus",
+  "failed": false,
+  "speciesnet": {
+   "tags": {},
+   "animals": []
+  },
+  "full": {
+   "tags": {},
+   "animals": []
+  }
+ },
+ {
+  "photo_id": "14939394",
+  "expected": "",
+  "taxon": "Tachyglossus aculeatus",
+  "failed": false,
+  "speciesnet": {
+   "tags": {
+    "short-beaked echidna": 1
+   },
+   "animals": [
+    {
+     "species": "short-beaked echidna",
+     "score": 0.9975,
+     "source": "speciesnet"
+    }
+   ]
+  },
+  "full": {
+   "tags": {
+    "short-beaked echidna": 1
+   },
+   "animals": [
+    {
+     "species": "short-beaked echidna",
+     "score": 0.9975,
+     "source": "speciesnet"
+    }
+   ]
+  }
+ },
+ {
+  "photo_id": "457626616",
+  "expected": "",
+  "taxon": "Tachyglossus aculeatus",
+  "failed": false,
+  "speciesnet": {
+   "tags": {
+    "short-beaked echidna": 1
+   },
+   "animals": [
+    {
+     "species": "short-beaked echidna",
+     "score": 0.9657,
+     "source": "speciesnet"
+    }
+   ]
+  },
+  "full": {
+   "tags": {
+    "short-beaked echidna": 1
+   },
+   "animals": [
+    {
+     "species": "short-beaked echidna",
+     "score": 0.9657,
+     "source": "speciesnet"
+    }
+   ]
+  }
+ },
+ {
+  "photo_id": "624559106",
+  "expected": "",
+  "taxon": "Tachyglossus aculeatus",
+  "failed": false,
+  "speciesnet": {
+   "tags": {
+    "short-beaked echidna": 1
+   },
+   "animals": [
+    {
+     "species": "short-beaked echidna",
+     "score": 0.9851,
+     "source": "speciesnet"
+    }
+   ]
+  },
+  "full": {
+   "tags": {
+    "short-beaked echidna": 1
+   },
+   "animals": [
+    {
+     "species": "short-beaked echidna",
+     "score": 0.9851,
+     "source": "speciesnet"
+    }
+   ]
+  }
+ },
+ {
+  "photo_id": "245959428",
+  "expected": "",
+  "taxon": "Tachyglossus aculeatus",
+  "failed": false,
+  "speciesnet": {
+   "tags": {
+    "short-beaked echidna": 1
+   },
+   "animals": [
+    {
+     "species": "short-beaked echidna",
+     "score": 0.9744,
+     "source": "speciesnet"
+    }
+   ]
+  },
+  "full": {
+   "tags": {
+    "short-beaked echidna": 1
+   },
+   "animals": [
+    {
+     "species": "short-beaked echidna",
+     "score": 0.9744,
+     "source": "speciesnet"
+    }
+   ]
+  }
+ },
+ {
+  "photo_id": "91189475",
+  "expected": "",
+  "taxon": "Tachyglossus aculeatus",
+  "failed": false,
+  "speciesnet": {
+   "tags": {
+    "short-beaked echidna": 1
+   },
+   "animals": [
+    {
+     "species": "short-beaked echidna",
+     "score": 0.9851,
+     "source": "speciesnet"
+    }
+   ]
+  },
+  "full": {
+   "tags": {
+    "short-beaked echidna": 1
+   },
+   "animals": [
+    {
+     "species": "short-beaked echidna",
+     "score": 0.9851,
+     "source": "speciesnet"
+    }
+   ]
+  }
+ },
+ {
+  "photo_id": "56806189",
+  "expected": "",
+  "taxon": "Tachyglossus aculeatus",
+  "failed": false,
+  "speciesnet": {
+   "tags": {
+    "short-beaked echidna": 1
+   },
+   "animals": [
+    {
+     "species": "short-beaked echidna",
+     "score": 0.961,
+     "source": "speciesnet"
+    }
+   ]
+  },
+  "full": {
+   "tags": {
+    "short-beaked echidna": 1
+   },
+   "animals": [
+    {
+     "species": "short-beaked echidna",
+     "score": 0.961,
+     "source": "speciesnet"
+    }
+   ]
+  }
+ },
+ {
+  "photo_id": "337295516",
+  "expected": "",
+  "taxon": "Tachyglossus aculeatus",
+  "failed": false,
+  "speciesnet": {
+   "tags": {
+    "short-beaked echidna": 1
+   },
+   "animals": [
+    {
+     "species": "short-beaked echidna",
+     "score": 0.9948,
+     "source": "speciesnet"
+    }
+   ]
+  },
+  "full": {
+   "tags": {
+    "short-beaked echidna": 1
+   },
+   "animals": [
+    {
+     "species": "short-beaked echidna",
+     "score": 0.9948,
+     "source": "speciesnet"
+    }
+   ]
+  }
+ },
+ {
+  "photo_id": "181522617",
+  "expected": "",
+  "taxon": "Tachyglossus aculeatus",
+  "failed": false,
+  "speciesnet": {
+   "tags": {
+    "short-beaked echidna": 1
+   },
+   "animals": [
+    {
+     "species": "short-beaked echidna",
+     "score": 0.994,
+     "source": "speciesnet"
+    }
+   ]
+  },
+  "full": {
+   "tags": {
+    "short-beaked echidna": 1
+   },
+   "animals": [
+    {
+     "species": "short-beaked echidna",
+     "score": 0.994,
+     "source": "speciesnet"
+    }
+   ]
+  }
+ },
+ {
+  "photo_id": "463047181",
+  "expected": "",
+  "taxon": "Tachyglossus aculeatus",
+  "failed": false,
+  "speciesnet": {
+   "tags": {
+    "short-beaked echidna": 1
+   },
+   "animals": [
+    {
+     "species": "short-beaked echidna",
+     "score": 0.9814,
+     "source": "speciesnet"
+    }
+   ]
+  },
+  "full": {
+   "tags": {
+    "short-beaked echidna": 1
+   },
+   "animals": [
+    {
+     "species": "short-beaked echidna",
+     "score": 0.9814,
+     "source": "speciesnet"
+    }
+   ]
+  }
+ },
+ {
+  "photo_id": "147686378",
+  "expected": "",
+  "taxon": "Tachyglossus aculeatus",
+  "failed": false,
+  "speciesnet": {
+   "tags": {
+    "short-beaked echidna": 1
+   },
+   "animals": [
+    {
+     "species": "short-beaked echidna",
+     "score": 0.9184,
+     "source": "speciesnet"
+    }
+   ]
+  },
+  "full": {
+   "tags": {
+    "short-beaked echidna": 1
+   },
+   "animals": [
+    {
+     "species": "short-beaked echidna",
+     "score": 0.9184,
+     "source": "speciesnet"
+    }
+   ]
+  }
+ },
+ {
+  "photo_id": "350136412",
+  "expected": "",
+  "taxon": "Dromaius novaehollandiae",
+  "failed": false,
+  "speciesnet": {
+   "tags": {},
+   "animals": []
+  },
+  "full": {
+   "tags": {},
+   "animals": []
+  }
+ },
+ {
+  "photo_id": "418452385",
+  "expected": "",
+  "taxon": "Dromaius novaehollandiae",
+  "failed": false,
+  "speciesnet": {
+   "tags": {},
+   "animals": []
+  },
+  "full": {
+   "tags": {},
+   "animals": []
+  }
+ },
+ {
+  "photo_id": "162329067",
+  "expected": "",
+  "taxon": "Dromaius novaehollandiae",
+  "failed": false,
+  "speciesnet": {
+   "tags": {},
+   "animals": []
+  },
+  "full": {
+   "tags": {},
+   "animals": []
+  }
+ },
+ {
+  "photo_id": "566614231",
+  "expected": "",
+  "taxon": "Dromaius novaehollandiae",
+  "failed": false,
+  "speciesnet": {
+   "tags": {},
+   "animals": []
+  },
+  "full": {
+   "tags": {},
+   "animals": []
+  }
+ },
+ {
+  "photo_id": "594056522",
+  "expected": "",
+  "taxon": "Dromaius novaehollandiae",
+  "failed": false,
+  "speciesnet": {
+   "tags": {
+    "emu": 1
+   },
+   "animals": [
+    {
+     "species": "emu",
+     "score": 0.9756,
+     "source": "speciesnet"
+    }
+   ]
+  },
+  "full": {
+   "tags": {
+    "emu": 1
+   },
+   "animals": [
+    {
+     "species": "emu",
+     "score": 0.9756,
+     "source": "speciesnet"
+    }
+   ]
+  }
+ },
+ {
+  "photo_id": "329391939",
+  "expected": "",
+  "taxon": "Dromaius novaehollandiae",
+  "failed": false,
+  "speciesnet": {
+   "tags": {},
+   "animals": []
+  },
+  "full": {
+   "tags": {},
+   "animals": []
+  }
+ },
+ {
+  "photo_id": "366819403",
+  "expected": "",
+  "taxon": "Dromaius novaehollandiae",
+  "failed": false,
+  "speciesnet": {
+   "tags": {
+    "wild turkey": 1
+   },
+   "animals": [
+    {
+     "species": "wild turkey",
+     "score": 0.8705,
+     "source": "speciesnet"
+    }
+   ]
+  },
+  "full": {
+   "tags": {
+    "wild turkey": 1
+   },
+   "animals": [
+    {
+     "species": "wild turkey",
+     "score": 0.8705,
+     "source": "speciesnet"
+    }
+   ]
+  }
+ },
+ {
+  "photo_id": "253269475",
+  "expected": "",
+  "taxon": "Dromaius novaehollandiae",
+  "failed": false,
+  "speciesnet": {
+   "tags": {},
+   "animals": []
+  },
+  "full": {
+   "tags": {},
+   "animals": []
+  }
+ },
+ {
+  "photo_id": "623040320",
+  "expected": "",
+  "taxon": "Dromaius novaehollandiae",
+  "failed": false,
+  "speciesnet": {
+   "tags": {},
+   "animals": []
+  },
+  "full": {
+   "tags": {},
+   "animals": []
+  }
+ },
+ {
+  "photo_id": "347623325",
+  "expected": "",
+  "taxon": "Dromaius novaehollandiae",
+  "failed": false,
+  "speciesnet": {
+   "tags": {},
+   "animals": []
+  },
+  "full": {
+   "tags": {},
+   "animals": []
+  }
+ },
+ {
+  "photo_id": "334142508",
+  "expected": "",
+  "taxon": "Phascolarctos cinereus",
+  "failed": false,
+  "speciesnet": {
+   "tags": {},
+   "animals": []
+  },
+  "full": {
+   "tags": {},
+   "animals": []
+  }
+ },
+ {
+  "photo_id": "363964034",
+  "expected": "",
+  "taxon": "Phascolarctos cinereus",
+  "failed": false,
+  "speciesnet": {
+   "tags": {},
+   "animals": []
+  },
+  "full": {
+   "tags": {},
+   "animals": []
+  }
+ },
+ {
+  "photo_id": "350089814",
+  "expected": "",
+  "taxon": "Phascolarctos cinereus",
+  "failed": false,
+  "speciesnet": {
+   "tags": {},
+   "animals": []
+  },
+  "full": {
+   "tags": {},
+   "animals": []
+  }
+ },
+ {
+  "photo_id": "430649853",
+  "expected": "",
+  "taxon": "Phascolarctos cinereus",
+  "failed": false,
+  "speciesnet": {
+   "tags": {},
+   "animals": []
+  },
+  "full": {
+   "tags": {},
+   "animals": []
+  }
+ },
+ {
+  "photo_id": "316023205",
+  "expected": "",
+  "taxon": "Phascolarctos cinereus",
+  "failed": false,
+  "speciesnet": {
+   "tags": {},
+   "animals": []
+  },
+  "full": {
+   "tags": {},
+   "animals": []
+  }
+ },
+ {
+  "photo_id": "245233036",
+  "expected": "",
+  "taxon": "Phascolarctos cinereus",
+  "failed": false,
+  "speciesnet": {
+   "tags": {},
+   "animals": []
+  },
+  "full": {
+   "tags": {},
+   "animals": []
+  }
+ },
+ {
+  "photo_id": "690011364",
+  "expected": "",
+  "taxon": "Phascolarctos cinereus",
+  "failed": false,
+  "speciesnet": {
+   "tags": {},
+   "animals": []
+  },
+  "full": {
+   "tags": {},
+   "animals": []
+  }
+ },
+ {
+  "photo_id": "112019287",
+  "expected": "",
+  "taxon": "Phascolarctos cinereus",
+  "failed": false,
+  "speciesnet": {
+   "tags": {},
+   "animals": []
+  },
+  "full": {
+   "tags": {},
+   "animals": []
+  }
+ },
+ {
+  "photo_id": "98194220",
+  "expected": "",
+  "taxon": "Phascolarctos cinereus",
+  "failed": false,
+  "speciesnet": {
+   "tags": {},
+   "animals": []
+  },
+  "full": {
+   "tags": {},
+   "animals": []
+  }
+ },
+ {
+  "photo_id": "227777524",
+  "expected": "",
+  "taxon": "Phascolarctos cinereus",
+  "failed": false,
+  "speciesnet": {
+   "tags": {},
+   "animals": []
+  },
+  "full": {
+   "tags": {},
+   "animals": []
+  }
+ },
+ {
+  "photo_id": "343261212",
+  "expected": "",
+  "taxon": "Litoria caerulea",
+  "failed": false,
+  "speciesnet": {
+   "tags": {},
+   "animals": []
+  },
+  "full": {
+   "tags": {},
+   "animals": []
+  }
+ },
+ {
+  "photo_id": "355336974",
+  "expected": "",
+  "taxon": "Litoria caerulea",
+  "failed": false,
+  "speciesnet": {
+   "tags": {},
+   "animals": []
+  },
+  "full": {
+   "tags": {},
+   "animals": []
+  }
+ },
+ {
+  "photo_id": "68778451",
+  "expected": "",
+  "taxon": "Litoria caerulea",
+  "failed": false,
+  "speciesnet": {
+   "tags": {},
+   "animals": []
+  },
+  "full": {
+   "tags": {},
+   "animals": []
+  }
+ },
+ {
+  "photo_id": "120160521",
+  "expected": "",
+  "taxon": "Litoria caerulea",
+  "failed": false,
+  "speciesnet": {
+   "tags": {},
+   "animals": []
+  },
+  "full": {
+   "tags": {},
+   "animals": []
+  }
+ },
+ {
+  "photo_id": "610602262",
+  "expected": "",
+  "taxon": "Litoria caerulea",
+  "failed": false,
+  "speciesnet": {
+   "tags": {},
+   "animals": []
+  },
+  "full": {
+   "tags": {},
+   "animals": []
+  }
+ },
+ {
+  "photo_id": "491079420",
+  "expected": "",
+  "taxon": "Litoria caerulea",
+  "failed": false,
+  "speciesnet": {
+   "tags": {},
+   "animals": []
+  },
+  "full": {
+   "tags": {},
+   "animals": []
+  }
+ },
+ {
+  "photo_id": "170074840",
+  "expected": "",
+  "taxon": "Litoria caerulea",
+  "failed": false,
+  "speciesnet": {
+   "tags": {},
+   "animals": []
+  },
+  "full": {
+   "tags": {},
+   "animals": []
+  }
+ },
+ {
+  "photo_id": "504553341",
+  "expected": "",
+  "taxon": "Litoria caerulea",
+  "failed": false,
+  "speciesnet": {
+   "tags": {},
+   "animals": []
+  },
+  "full": {
+   "tags": {},
+   "animals": []
+  }
+ },
+ {
+  "photo_id": "172743359",
+  "expected": "",
+  "taxon": "Litoria caerulea",
+  "failed": false,
+  "speciesnet": {
+   "tags": {},
+   "animals": []
+  },
+  "full": {
+   "tags": {},
+   "animals": []
+  }
+ },
+ {
+  "photo_id": "592218345",
+  "expected": "",
+  "taxon": "Litoria caerulea",
+  "failed": false,
+  "speciesnet": {
+   "tags": {},
+   "animals": []
+  },
+  "full": {
+   "tags": {},
+   "animals": []
+  }
+ },
+ {
+  "photo_id": "167349723",
+  "expected": "",
+  "taxon": "Varanus varius",
+  "failed": false,
+  "speciesnet": {
+   "tags": {},
+   "animals": []
+  },
+  "full": {
+   "tags": {},
+   "animals": []
+  }
+ },
+ {
+  "photo_id": "342810956",
+  "expected": "",
+  "taxon": "Varanus varius",
+  "failed": false,
+  "speciesnet": {
+   "tags": {},
+   "animals": []
+  },
+  "full": {
+   "tags": {},
+   "animals": []
+  }
+ },
+ {
+  "photo_id": "250729309",
+  "expected": "",
+  "taxon": "Varanus varius",
+  "failed": false,
+  "speciesnet": {
+   "tags": {},
+   "animals": []
+  },
+  "full": {
+   "tags": {},
+   "animals": []
+  }
+ },
+ {
+  "photo_id": "624648858",
+  "expected": "",
+  "taxon": "Varanus varius",
+  "failed": false,
+  "speciesnet": {
+   "tags": {},
+   "animals": []
+  },
+  "full": {
+   "tags": {},
+   "animals": []
+  }
+ },
+ {
+  "photo_id": "97700812",
+  "expected": "",
+  "taxon": "Varanus varius",
+  "failed": false,
+  "speciesnet": {
+   "tags": {},
+   "animals": []
+  },
+  "full": {
+   "tags": {},
+   "animals": []
+  }
+ },
+ {
+  "photo_id": "386259048",
+  "expected": "",
+  "taxon": "Varanus varius",
+  "failed": false,
+  "speciesnet": {
+   "tags": {},
+   "animals": []
+  },
+  "full": {
+   "tags": {},
+   "animals": []
+  }
+ },
+ {
+  "photo_id": "518215497",
+  "expected": "",
+  "taxon": "Varanus varius",
+  "failed": false,
+  "speciesnet": {
+   "tags": {},
+   "animals": []
+  },
+  "full": {
+   "tags": {},
+   "animals": []
+  }
+ },
+ {
+  "photo_id": "340550682",
+  "expected": "",
+  "taxon": "Varanus varius",
+  "failed": false,
+  "speciesnet": {
+   "tags": {
+    "lace monitor": 1
+   },
+   "animals": [
+    {
+     "species": "lace monitor",
+     "score": 0.6565,
+     "source": "speciesnet"
+    }
+   ]
+  },
+  "full": {
+   "tags": {
+    "lace monitor": 1
+   },
+   "animals": [
+    {
+     "species": "lace monitor",
+     "score": 0.6565,
+     "source": "speciesnet"
+    }
+   ]
+  }
+ },
+ {
+  "photo_id": "335650831",
+  "expected": "",
+  "taxon": "Varanus varius",
+  "failed": false,
+  "speciesnet": {
+   "tags": {},
+   "animals": []
+  },
+  "full": {
+   "tags": {},
+   "animals": []
+  }
+ },
+ {
+  "photo_id": "463873753",
+  "expected": "",
+  "taxon": "Varanus varius",
+  "failed": false,
+  "speciesnet": {
+   "tags": {
+    "lace monitor": 1
+   },
+   "animals": [
+    {
+     "species": "lace monitor",
+     "score": 0.8489,
+     "source": "speciesnet"
+    }
+   ]
+  },
+  "full": {
+   "tags": {
+    "lace monitor": 1
+   },
+   "animals": [
+    {
+     "species": "lace monitor",
+     "score": 0.8489,
+     "source": "speciesnet"
+    }
+   ]
+  }
+ }
+]
