@@ -9,6 +9,7 @@
 <p align="center">
   <a href="https://vlucaschen.github.io/Aussie-Ecoguard/demo/"><b>Live demo</b></a> ·
   <a href="https://vlucaschen.github.io/Aussie-Ecoguard/"><b>Project page</b></a> ·
+  <a href="docs/video/ecoguard-demo.mp4"><b>Demo video</b></a> ·
   <a href="#run-the-tests"><b>Run it</b></a> ·
   <a href="docs/ARCHITECTURE.md"><b>Architecture</b></a> ·
   <a href="docs/DECISIONS.md"><b>Decisions</b></a> ·
@@ -35,7 +36,7 @@ that must not make anyone wait, uploads that must never be stored twice, and two
 without sharing a secret.
 
 <p align="center">
-  <img src="docs/images/tour.gif" width="85%" alt="A tour of the web UI: uploading a photo and seeing the detected species, searching by tag, matching a lost cat by photo, and asking the chatbot about foxes">
+  <a href="docs/video/ecoguard-demo.mp4"><img src="docs/images/tour.gif" width="85%" alt="A tour of the web UI: uploading a photo and seeing the detected species, searching by tag, matching a lost cat by photo, and asking the chatbot about foxes"></a>
   <br><sub>Upload, search, lost-pet matching and the chatbot in the web UI (backend mocked, see <a href="#screens">Screens</a>).</sub>
 </p>
 
