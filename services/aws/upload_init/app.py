@@ -8,12 +8,11 @@ import base64
 import os
 import re
 import time
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 
 import boto3
 from botocore.config import Config
 from botocore.exceptions import ClientError
-
 from eco_common.http import email_verified, json_response, parse_json_body, user_claims
 
 s3 = boto3.client("s3", config=Config(signature_version="s3v4"))
@@ -109,7 +108,7 @@ def handler(event, context):
         "fileUrl": object_url(key),
         "ownerSub": claims.get("sub", ""),
         "visibility": visibility,
-        "createdAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "createdAt": datetime.now(UTC).isoformat(timespec="seconds"),
         # A pending record that is never uploaded expires through DynamoDB TTL.
         "expiresAt": now + int(os.environ.get("PENDING_TTL_SECONDS", "3600")),
     }
@@ -119,7 +118,7 @@ def handler(event, context):
         # as the object lands in S3, so without the last case a file whose tagging failed (say
         # the detector was down) could never be retried: uploading it again re-runs the
         # thumbnail and tagger functions on the same content.
-        stale = (datetime.now(timezone.utc) - timedelta(seconds=int(os.environ.get("STALE_PENDING_SECONDS", "600")))
+        stale = (datetime.now(UTC) - timedelta(seconds=int(os.environ.get("STALE_PENDING_SECONDS", "600")))
                  ).isoformat(timespec="seconds")
         table.put_item(
             Item=item,

@@ -2,7 +2,6 @@ import time
 
 import jwt
 import pytest
-
 from cognito_auth import AuthError, CognitoVerifier, bearer_token
 from gcp_helpers import ISSUER, MACHINE_CLIENT_ID, POOL_ID, REGION, WEB_CLIENT_ID
 

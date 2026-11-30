@@ -2,10 +2,9 @@ import json
 
 import boto3
 import pytest
+from aws_helpers import api_event, load_function
 from boto3.dynamodb.types import TypeSerializer
 from moto import mock_aws
-
-from aws_helpers import api_event, load_function
 
 SHA = "a" * 64
 USER = {"sub": "user-1", "email": "Ranger@Example.com", "email_verified": "true"}

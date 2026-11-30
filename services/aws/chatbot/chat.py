@@ -13,7 +13,6 @@ import os
 
 import boto3
 from botocore.config import Config
-
 from eco_common.files import can_view_file, describe_file, get_files
 from eco_common.http import json_response, parse_json_body, user_claims
 

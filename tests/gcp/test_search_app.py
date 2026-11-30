@@ -1,7 +1,6 @@
 import importlib.util
 
 import pytest
-
 from cognito_auth import CognitoVerifier
 from gcp_helpers import POOL_ID, REGION, ROOT, WEB_CLIENT_ID
 
@@ -91,7 +90,7 @@ class FakeServices:
         if self.aws_status != 200:
             return FakeResponse(self.aws_status, {"message": "Describe the pet."})
         if url.endswith("/query/tags"):
-            return FakeResponse(200, {"query": {t: 1 for t in json}, "count": 1, "files": [{"sha256": "abc"}]})
+            return FakeResponse(200, {"query": dict.fromkeys(json, 1), "count": 1, "files": [{"sha256": "abc"}]})
         return FakeResponse(200, {"query": {}, "count": 1, "matches": [{"score": 0.9, "file": {"sha256": "abc"}}]})
 
 

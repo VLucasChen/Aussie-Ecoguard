@@ -1,4 +1,4 @@
-"""Cloud Run search service: query by uploaded file and lost-pet search by photo (spec 4.3).
+"""Cloud Run search service: query by uploaded file and lost-pet search by photo.
 
 GET  /whoami           the verified Cognito user (cross-cloud token check)
 POST /search/by-file   multipart "file" (image or video): detect the species in it, then
@@ -18,9 +18,8 @@ import tempfile
 from functools import wraps
 
 import requests
-from flask import Flask, g, jsonify, request
-
 from cognito_auth import AuthError, CognitoVerifier, bearer_token
+from flask import Flask, g, jsonify, request
 
 app = Flask(__name__)
 app.config["MAX_CONTENT_LENGTH"] = 30 * 1024 * 1024    # Cloud Run accepts up to 32 MiB

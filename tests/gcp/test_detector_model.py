@@ -5,9 +5,8 @@ import sys
 from pathlib import Path
 
 import pytest
-from PIL import Image
-
 from gcp_helpers import ROOT
+from PIL import Image
 
 sys.path.insert(0, str(ROOT / "services" / "gcp" / "detector"))
 import model  # noqa: E402
@@ -186,6 +185,7 @@ def test_pet_prompts_come_from_configuration():
 def test_embedding_is_float16_base64():
     import base64
     import struct
+
     from clip_check import encode_embedding
     raw = base64.b64decode(encode_embedding([0.5, -0.25, 1.0]))
     assert struct.unpack("<3e", raw) == (0.5, -0.25, 1.0)

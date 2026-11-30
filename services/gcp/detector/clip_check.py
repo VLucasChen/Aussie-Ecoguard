@@ -18,7 +18,7 @@ def get_clip(path=None):
     global _clip
     with _lock:
         if _clip is None:
-            from transformers import CLIPModel, CLIPProcessor   # heavy import, kept out of tests
+            from transformers import CLIPModel, CLIPProcessor  # heavy import, kept out of tests
             path = path or os.environ["CLIP_DIR"]
             _clip = (CLIPModel.from_pretrained(path).eval(), CLIPProcessor.from_pretrained(path))
     return _clip
@@ -39,7 +39,7 @@ def score(image, prompts):
     with torch.no_grad():
         inputs = processor(text=list(prompts.values()), images=image, return_tensors="pt", padding=True)
         probabilities = model(**inputs).logits_per_image.softmax(dim=-1)[0]
-    return {label: float(p) for label, p in zip(prompts, probabilities)}
+    return {label: float(p) for label, p in zip(prompts, probabilities, strict=True)}
 
 
 def describe(image, groups):
@@ -59,7 +59,7 @@ def describe(image, groups):
     for group in groups:
         index = [n for n, (g, _) in enumerate(labels) if g == group]
         probabilities = logits[index].softmax(dim=-1)
-        scores[group] = {labels[i][1]: float(p) for i, p in zip(index, probabilities)}
+        scores[group] = {labels[i][1]: float(p) for i, p in zip(index, probabilities, strict=True)}
     return scores, encode_embedding(output.image_embeds[0].tolist())
 
 

@@ -1,4 +1,4 @@
-"""File records, the tag index and media URLs (see docs/data-model.md).
+"""File records, the tag index and media URLs (see docs/DATA_MODEL.md).
 
 Tags are stored twice: as a map on the file item ({"fox": 2}) and as one index item per
 tag (PK "TAG#fox", SK "0002#<sha256>") so that "at least n foxes" is a key range query.
@@ -45,10 +45,10 @@ def normalise_tag(name):
 def parse_tag_counts(query):
     """Validate {"fox": 2, "cane toad": 1} -> {"fox": 2, "cane toad": 1}; raise ValueError.
 
-    A list of species (["cat"], the spec's {"cat"}) means at least one of each.
+    A list of species (["cat"], the {"cat"} style) means at least one of each.
     """
     if isinstance(query, list) and query and all(isinstance(name, str) for name in query):
-        query = {name: 1 for name in query}
+        query = dict.fromkeys(query, 1)
     if not isinstance(query, dict) or not query:
         raise ValueError('The query must be a JSON object such as {"fox": 2} or a list such as ["cat"].')
     result = {}
@@ -250,6 +250,6 @@ def describe_file(s3, item):
         "fileSignedUrl": signed_url(s3, item["s3Key"]) if item.get("s3Key") else None,
         "thumbnailSignedUrl": signed_url(s3, item["thumbnailKey"]) if item.get("thumbnailKey") else None,
     }
-    # Spec 4.3: tag queries return thumbnails for images and the video itself for videos.
+    # Tag queries return thumbnails for images and the video itself for videos.
     result["previewUrl"] = result["fileSignedUrl"] if result["fileType"] == "video" else result["thumbnailSignedUrl"]
     return result

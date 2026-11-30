@@ -8,7 +8,6 @@ import re
 
 import boto3
 from botocore.exceptions import ClientError
-
 from eco_common.http import json_response, parse_json_body
 
 cognito = boto3.client("cognito-idp")

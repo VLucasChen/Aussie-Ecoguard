@@ -1,7 +1,6 @@
 import json
 
 import pytest
-
 from eco_common.http import json_response
 
 

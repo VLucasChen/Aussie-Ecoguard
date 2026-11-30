@@ -5,9 +5,8 @@ import urllib.parse
 
 import boto3
 import pytest
-from moto import mock_aws
-
 from eco_common import m2m
+from moto import mock_aws
 
 
 @pytest.fixture

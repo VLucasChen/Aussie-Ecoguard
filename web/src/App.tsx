@@ -25,7 +25,7 @@ function errorText(error: unknown) {
   return 'Something went wrong. Please check your details and try again.'
 }
 function AuthShell({ title, subtitle, children }: { title: string; subtitle: string; children: ReactNode }) {
-  return <div className="auth-layout"><aside className="brand-panel"><div className="brand-mark">✳</div><h1>Aussie<span>EcoGuard</span></h1><p>Protecting wildlife through secure cloud technology.</p><div className="brand-foot">AWS Cognito authentication · FIT3184</div></aside><main className="auth-panel"><div className="auth-card"><div className="eyebrow">ACCOUNT ACCESS</div><h2>{title}</h2><p className="sub">{subtitle}</p>{children}</div></main></div>
+  return <div className="auth-layout"><aside className="brand-panel"><div className="brand-mark">✳</div><h1>Aussie<span>EcoGuard</span></h1><p>Protecting wildlife through secure cloud technology.</p><div className="brand-foot">AWS Cognito authentication</div></aside><main className="auth-panel"><div className="auth-card"><div className="eyebrow">ACCOUNT ACCESS</div><h2>{title}</h2><p className="sub">{subtitle}</p>{children}</div></main></div>
 }
 function Signup() {
   const [firstName, setFirstName] = useState(''), [lastName, setLastName] = useState(''), [email, setEmail] = useState('')

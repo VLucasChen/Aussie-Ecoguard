@@ -2,9 +2,8 @@ import json
 
 import boto3
 import pytest
-from moto import mock_aws
-
 from aws_helpers import api_event, load_function
+from moto import mock_aws
 
 BUCKET = "media"
 OWNER = {"sub": "owner-1", "email_verified": "true"}
@@ -95,7 +94,7 @@ def test_invalid_tag_queries(env, query):
 
 
 def test_a_species_list_means_at_least_one_of_each(env):
-    # The spec's {"cat"} style: species without counts.
+    # The {"cat"} style: species without counts.
     status, body = call(env["query"], "POST", "/query/tags", ["Cane Toad", "fox"])
     assert status == 200 and found(body) == {env["ids"]["c"]}
     assert body["query"] == {"cane toad": 1, "fox": 1}

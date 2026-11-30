@@ -2,9 +2,8 @@ import json
 
 import boto3
 import pytest
-from moto import mock_aws
-
 from aws_helpers import api_event, load_function
+from moto import mock_aws
 
 
 @pytest.fixture

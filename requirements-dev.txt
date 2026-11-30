@@ -9,4 +9,4 @@ pycognito
 opencv-python-headless>=4.10,<5
 requests~=2.32
 pillow
-pyflakes
+ruff

@@ -1,4 +1,4 @@
-"""Species alert subscriptions for the signed-in user (spec 4.4).
+"""Species alert subscriptions for the signed-in user.
 
 GET  /subscriptions                                    current species and status
 POST /subscriptions  {"species": ["fox", "cane toad"]}  subscribe or change species
@@ -11,11 +11,10 @@ to the chosen species.
 import json
 import logging
 import os
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 import boto3
 from botocore.exceptions import ClientError
-
 from eco_common.files import normalise_tag, table
 from eco_common.http import email_verified, json_response, parse_json_body, user_claims
 
@@ -97,7 +96,7 @@ def set_subscription(claims, event):
         status = "pendingConfirmation"
 
     table().put_item(Item={**record_key(claims["sub"]), "email": email, "species": names,
-                           "updatedAt": datetime.now(timezone.utc).isoformat(timespec="seconds")})
+                           "updatedAt": datetime.now(UTC).isoformat(timespec="seconds")})
     message = "Check your inbox and confirm the subscription." if status == "pendingConfirmation" else "Subscription updated."
     return json_response(200, {"email": email, "species": names, "status": status, "message": message})
 

@@ -3,7 +3,6 @@ import io
 import sys
 
 import pytest
-
 from cognito_auth import CognitoVerifier
 from gcp_helpers import MACHINE_CLIENT_ID, POOL_ID, REGION, ROOT, WEB_CLIENT_ID
 

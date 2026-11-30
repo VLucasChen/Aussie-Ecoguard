@@ -1,17 +1,16 @@
 import base64
 import json
 import struct
-from datetime import date, datetime, timezone
+from datetime import UTC, date, datetime
 from decimal import Decimal
 
 import boto3
 import pytest
+from aws_helpers import api_event, load_function
 from moto import mock_aws
 
-from aws_helpers import api_event, load_function
-
 BUCKET = "media"
-NOW = datetime(2026, 10, 27, 3, 0, tzinfo=timezone.utc)
+NOW = datetime(2026, 10, 27, 3, 0, tzinfo=UTC)
 
 
 def embedding(*values):

@@ -191,7 +191,7 @@ def aws(method, path, body=None):
 
 def search_service(path, file_path, form=None):
     """Multipart upload to the Google Cloud search service; the file is not stored there."""
-    import requests   # installed with pycognito
+    import requests  # installed with pycognito
     config, session = load_config(), load_session()
     if not config.get("searchUrl"):
         sys.exit("No search URL configured. Re-run configure with --search-url.")

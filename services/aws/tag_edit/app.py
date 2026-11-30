@@ -1,4 +1,4 @@
-"""POST /tags: add or remove tags on many files at once (spec 4.3).
+"""POST /tags: add or remove tags on many files at once.
 
 {"url": ["<file URL>", ...], "tags": ["fox,2", "rabbit"], "operation": 1}
 
@@ -9,8 +9,7 @@
 Only the uploader of a file may change its tags. Each file is updated in one
 transaction (tags map + tag index), retried if another edit got there first.
 """
-from eco_common.files import (ConcurrentUpdate, file_key, parse_tag_items, sha_from_media_url, table,
-                              write_tags)
+from eco_common.files import ConcurrentUpdate, file_key, parse_tag_items, sha_from_media_url, table, write_tags
 from eco_common.http import json_response, parse_json_body, user_claims
 
 MAX_URLS = 100

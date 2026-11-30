@@ -1,15 +1,14 @@
 import json
-from datetime import date, datetime, timezone
+from datetime import UTC, date, datetime
 from decimal import Decimal
 
 import boto3
 import pytest
+from aws_helpers import api_event, load_function
 from moto import mock_aws
 
-from aws_helpers import api_event, load_function
-
 BUCKET = "media"
-NOW = datetime(2026, 10, 27, 3, 0, tzinfo=timezone.utc)          # 27 Oct, 2 pm in Melbourne
+NOW = datetime(2026, 10, 27, 3, 0, tzinfo=UTC)          # 27 Oct, 2 pm in Melbourne
 
 
 @pytest.fixture
@@ -343,6 +342,7 @@ def test_lex_sighting_text_omits_private_other_users_urls(env):
 def bot_intents():
     """The Lex bot's intents as written in the SAM template (CloudFormation tags ignored)."""
     import pathlib
+
     import yaml
 
     class Loader(yaml.SafeLoader):
@@ -368,7 +368,7 @@ def date_heard(utterances, sentence):
 
 @pytest.mark.parametrize("sentence, date_text", [
     ("Show photos of foxes from yesterday", "yesterday"),             # the web UI's example
-    ("Show me all photos of foxes spotted yesterday", "yesterday"),   # the spec's example
+    ("Show me all photos of foxes spotted yesterday", "yesterday"),   # the canonical example
     ("Show me photos of foxes from last week", "last week"),
     ("Show me all photos of feral pigs yesterday", "yesterday"),
     ("Find cane toads from yesterday", "yesterday"),
