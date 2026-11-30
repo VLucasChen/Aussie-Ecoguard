@@ -1,4 +1,4 @@
-# Deployment and operations guide
+# Runbook
 
 How to deploy Aussie EcoGuard to your own AWS and Google Cloud accounts, how each part works, and the API reference. For the overview see the [README](../README.md).
 
@@ -307,7 +307,7 @@ python3 tools/auth_cli.py subscribe fox "cane toad"  #
 ## Deploy the web UI (Vercel)
 
 The web UI (`web/`, React + Vite) is a static site, so it is hosted on Vercel, outside both clouds:
-it uses no cloud service of its own, and the spec leaves hosting open. All data and processing stay in
+it uses no cloud service of its own. All data and processing stay in
 AWS and Google Cloud.
 
 1. In Vercel: **Add New → Project**, import this repository (the owner's GitHub account must grant

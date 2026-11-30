@@ -1,131 +1,147 @@
-# Aussie EcoGuard
+<h1 align="center">Aussie EcoGuard</h1>
 
-**A multi-cloud, serverless platform that spots invasive pests and lost pets in wildlife photos and videos.**
+<p align="center">
+  <b>Which animals are on camera, answered from photos and videos.</b><br>
+  A multi-cloud, serverless platform that finds invasive pests and lost pets in wildlife footage, tags every upload
+  automatically, and lets people search, ask a chatbot and get alerts.
+</p>
 
-Users upload photos and videos; the system finds the animals in them with computer-vision models, tags each
-file with species and counts, and lets people search by tag, by thumbnail or by uploading a photo, find lost
-cats and dogs by appearance, ask a chatbot in plain English, and get e-mail alerts when a species they watch
-is seen.
+<p align="center">
+  <a href="#run-the-tests"><b>Run it</b></a> ·
+  <a href="docs/ARCHITECTURE.md"><b>Architecture</b></a> ·
+  <a href="docs/DECISIONS.md"><b>Decisions</b></a> ·
+  <a href="docs/RUNBOOK.md"><b>Runbook</b></a> ·
+  <a href="docs/FAQ.md"><b>FAQ</b></a>
+</p>
 
-[![CI](https://github.com/VLucasChen/aussie-ecoguard/actions/workflows/ci.yml/badge.svg)](https://github.com/VLucasChen/aussie-ecoguard/actions/workflows/ci.yml)
-![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
-![TypeScript](https://img.shields.io/badge/TypeScript-React-3178C6?logo=typescript&logoColor=white)
-![AWS](https://img.shields.io/badge/AWS-Serverless-FF9900?logo=amazonaws&logoColor=white)
-![Google Cloud Run](https://img.shields.io/badge/Google%20Cloud-Run-4285F4?logo=googlecloud&logoColor=white)
+<p align="center">
+  <a href="https://github.com/VLucasChen/Aussie-Ecoguard/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/VLucasChen/Aussie-Ecoguard/actions/workflows/ci.yml/badge.svg"></a>
+  <img alt="Python 3.12" src="https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white">
+  <img alt="TypeScript and React" src="https://img.shields.io/badge/TypeScript-React-3178C6?logo=typescript&logoColor=white">
+  <img alt="AWS serverless" src="https://img.shields.io/badge/AWS-Serverless-FF9900?logo=amazonaws&logoColor=white">
+  <img alt="Google Cloud Run" src="https://img.shields.io/badge/Google%20Cloud-Run-4285F4?logo=googlecloud&logoColor=white">
+  <img alt="PyTorch" src="https://img.shields.io/badge/ML-PyTorch%20%2B%20CLIP-EE4C2C?logo=pytorch&logoColor=white">
+  <img alt="Lint: ruff" src="https://img.shields.io/badge/lint-ruff-261230">
+</p>
 
-![Architecture](docs/architecture.png)
+Feral pigs, foxes and cane toads damage Australian ecosystems, and a lost cat or dog is hard to find. Both problems start
+with the same thing: a pile of camera photos nobody has time to look through. Aussie EcoGuard takes the uploads, finds and
+names the animals in them, and turns the pile into something you can query: "at least two foxes", "a ginger cat seen this
+week", or "e-mail me when a cane toad appears". The hard part is not one model but the system around it: a 1.1 GB model
+that must not make anyone wait, uploads that must never be stored twice, and two clouds that must trust each other
+without sharing a secret.
 
-## Highlights
+<p align="center">
+  <img src="docs/architecture.png" width="100%" alt="Architecture: the browser talks to API Gateway and S3 on AWS; EventBridge fans each upload out to thumbnail, video-frame and tagging functions; the tagger calls a detector on Google Cloud Run with a Cognito machine token; results go to DynamoDB, and DynamoDB Streams drive e-mail alerts through SNS. A search service on Cloud Run handles search by uploaded file and lost-pet search by photo.">
+</p>
 
-- **Two clouds, no shared secret.** AWS runs the serverless core; Google Cloud Run runs the ML, which needs
-  more memory than Lambda allows (PyTorch plus 1.1 GB of models). Google Cloud verifies the same Cognito JWTs
-  with Cognito's public keys (JWKS); service-to-service calls use an OAuth client-credentials token whose
-  secret is read at runtime and never stored.
-- **Event-driven pipeline.** Files go straight from the browser to S3 through a presigned URL; EventBridge
-  then fans out to thumbnail, video-frame (1 frame / 10 s) and tagging functions. Nothing polls and nothing
-  runs when there is nothing to do.
-- **Three-model vision pipeline.** MegaDetector finds the animals, SpeciesNet names each one with an
-  Australian geofence, and a zero-shot CLIP second opinion recovers what SpeciesNet is weak at (cane toads,
-  pets in everyday photos) under strict, configurable rules.
-- **Lost-pet search by appearance.** For cats and dogs CLIP also predicts colour and breed and stores an
-  image embedding; a photo of a missing pet is ranked against recent public sightings by embedding
-  similarity plus breed and colour agreement.
-- **Cold start cut from about 7 minutes to about 1.** Loading the models straight from the Cloud Storage mount
-  made thousands of small network reads; copying them to in-memory disk first and loading from there,
-  behind a startup probe, means no request ever waits on a half-loaded instance.
-- **Correct under concurrency.** Content-addressed storage (the SHA-256 is the key and is signed into the
-  upload URL), atomic conditional writes for deduplication, and DynamoDB transactions with optimistic locking
-  for tags and their index.
-- **Private by default.** Private S3 bucket, short-lived signed links minted only after an access check, one
-  least-privilege IAM role per function, uploaded query images never stored, private files never e-mailed.
+## How it works
+
+1. The browser hashes the file (SHA-256), asks for a presigned URL, and uploads straight to S3. The hash is signed into
+   the URL, so S3 refuses content that does not match it, and a duplicate is recognised before any bytes move.
+2. S3 emits an event. EventBridge starts a thumbnail function and, for video, a frame extractor (one frame every 10 s),
+   then the tagger.
+3. The tagger hands the detector short-lived download links and a Cognito machine token. The detector runs
+   **MegaDetector** (where are the animals), **SpeciesNet** with an Australian geofence (which species), and a zero-shot
+   **CLIP** second opinion on the cases SpeciesNet is weak at. Cats and dogs also get a colour, a breed and an image
+   embedding.
+4. One DynamoDB transaction saves the tags and a per-tag index. Queries such as "at least two foxes" become key-range
+   lookups, not scans.
+5. DynamoDB Streams feed SNS, and only subscribers of the species that was seen get an e-mail.
+
+[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) has the full flow, the trust model between the clouds and the access rules.
 
 ## What it does
 
 | Feature | How |
 |---|---|
 | Sign-up and sign-in | Cognito: temporary password by e-mail, own password at first sign-in, e-mail verification |
-| Upload with deduplication | Browser hashes the file; presigned S3 upload checked against the hash; duplicates get `409` |
-| Automatic tagging | Images and video frames are tagged with species and counts on Google Cloud |
-| Rejecting bad files | Unsupported types get `415`; corrupted images or videos are marked invalid, removed, and reported to the uploader |
-| Search | By species and minimum counts (AND), by thumbnail URL, or by uploading a photo or video (not stored) |
-| Lost pets | Recent public sightings of cats and dogs, by description (colour, breed) or by photo |
+| Upload with deduplication | Content-addressed keys, atomic conditional writes, presigned upload checked against the hash |
+| Automatic tagging | Species and counts for images, and for videos one frame every 10 s |
+| Rejecting bad files | Unsupported types get `415`; a corrupted image or video is marked invalid, removed and reported |
+| Search | By species and minimum counts (AND), by thumbnail URL, or by uploading a photo or video that is never stored |
+| Lost pets | Recent public sightings of cats and dogs, by description or by a photo of the missing pet |
 | Chatbot | Amazon Lex: "show me all photos of foxes spotted yesterday", "help me find a lost ginger cat" |
 | Tag management | Bulk add or remove tags on your own files; delete files with their thumbnails, frames and records |
-| Alerts | Subscribe to species; SNS e-mails only the subscribers of the species that was seen |
+| Alerts | Subscribe to species; private files are never e-mailed |
 
-## Tech stack
+## Engineering decisions
 
-| Layer | Technologies |
-|---|---|
-| Web UI | React, TypeScript, Vite, AWS Amplify (Cognito), hosted on Vercel |
-| AWS | Cognito, API Gateway (REST), Lambda (13 Python functions), S3, DynamoDB (single table, GSI, Streams, TTL), EventBridge, SNS, Lex V2, SAM / CloudFormation |
-| Google Cloud | Cloud Run (detector, search), Cloud Storage (models), Cloud Build, Artifact Registry |
-| ML | MegaDetector, SpeciesNet, OpenAI CLIP (zero-shot), PyTorch, OpenCV |
-| Quality | pytest with moto (AWS mocked), locally signed tokens for auth tests, cfn-lint, GitHub Actions CI |
+Each value below came from running the deployed services; [DECISIONS.md](docs/DECISIONS.md) has the reasoning and the costs.
 
-## Repository layout
+- **Cold start from about 7 minutes to about 1.** Loading the models from the Cloud Storage mount made thousands of small
+  network reads. Copying them to in-memory disk first (about 20 s) and loading from there (about 30 s), behind a startup
+  probe, means no request ever waits on a half-loaded instance.
+- **A second model only where the first fails.** SpeciesNet rarely recognises cane toads and confused a pet dog with a
+  cat in ordinary video. CLIP re-checks only those boxes, may only answer from a short list, and needs 0.6 confidence
+  (0.8 to overturn a cat or dog). Letting it choose freely called emu chicks "cat".
+- **One inference at a time, in batches of four.** About 7 s per image on the two CPU cores, so a lock queues requests
+  instead of letting threads fight over the cores, and four images per request keeps each call far inside the timeout.
+- **Content-addressed storage.** The SHA-256 is the key and is signed into the upload URL, so deduplication is free and
+  a client cannot claim one hash and upload other bytes.
+- **Tags stored twice, changed in one transaction.** A map answers "what is in this file", an index answers "which files
+  have at least two foxes", and an optimistic version check keeps them in step under concurrent edits.
+- **No shared secret between clouds.** Google Cloud verifies Cognito's JWTs with its public keys; service calls use an
+  OAuth client-credentials token whose secret is read at run time and never stored.
+- **Short-lived media links, minted after the access check.** Gallery links last ten minutes; "open original" asks for a
+  fresh 60-second link at click time.
 
-| Path | Contents |
-|---|---|
-| `infra/aws/template.yaml` | The whole AWS side as code (SAM): auth, API, storage, events, alerts, chatbot, functions |
-| `services/aws/` | Lambda functions; `common/` is a shared layer (file records, tag index, search) |
-| `services/gcp/detector/` | Cloud Run ML service: model loading, the three-model pipeline, `model_config.json` |
-| `services/gcp/search/` | Cloud Run service for search by file and lost-pet photo search |
-| `services/gcp/common/` | Cognito JWT verification shared by both Cloud Run services |
-| `web/` | The web UI ([web/README.md](web/README.md)) |
-| `tools/auth_cli.py` | Command-line client for every API, including the sign-up and sign-in flow |
-| `tests/` | Unit tests for every function and service |
-| `docs/` | [Deployment and API guide](docs/deployment.md), [data model](docs/data-model.md), [design notes](docs/design-notes.md), architecture diagram |
+Problems found by running it, such as a clock difference that made fresh tokens look "not yet valid", are in the table at
+the end of [DECISIONS.md](docs/DECISIONS.md).
 
 ## Run the tests
 
 No cloud account is needed: AWS is mocked with moto and Cognito tokens are signed locally.
 
 ```bash
-python3 -m venv .venv && . .venv/bin/activate
-pip install -r requirements-dev.txt
-pytest tests                          # about 330 tests
-cfn-lint infra/aws/template.yaml
-cd web && npm ci && npm run build     # web UI
+make test        # about 330 tests
+make lint        # ruff, and cfn-lint on the template
+make web         # type-check and build the web UI
 ```
 
-To deploy your own copy, follow [docs/deployment.md](docs/deployment.md) (AWS SAM, then the two Cloud Run
-services, then the web UI).
+To deploy your own copy (AWS SAM, then two Cloud Run services, then the web UI), follow [docs/RUNBOOK.md](docs/RUNBOOK.md).
 
-## Design decisions
+## API
 
-- **Why two clouds?** Lambda packages are capped at 250 MB and the models are about 1.1 GB plus PyTorch.
-  Cloud Run gives the detector 4 GB and 2 CPUs and scales to zero; everything else stays serverless on AWS.
-- **Why copy the models at start-up instead of baking them into the image?** The image stays small and a new
-  model version is a configuration change (`MODEL_DIR`, `model_config.json`), not a rebuild. The cost is
-  about 20 seconds of copying per cold start.
-- **Why a second opinion instead of one model?** SpeciesNet is trained on camera-trap images. It rarely
-  recognises cane toads and mixes up pet cats and dogs in ordinary photos. CLIP only re-checks those known
-  weak spots, may only answer within an allowed set, and needs more confidence to overturn a named cat or dog.
-- **Why store tags twice?** A map on the file answers "what is in this file"; one index item per tag
-  (`TAG#fox`, `0002#<sha256>`) turns "at least two foxes" into a key-range query instead of a table scan.
-  A transaction with a version check keeps both in step.
+All routes except sign-up need a Cognito ID token. Full reference in the [runbook](docs/RUNBOOK.md#api-reference).
 
-More in [docs/design-notes.md](docs/design-notes.md).
+| Endpoint | What it does |
+|---|---|
+| `POST /signup` | Create an account; Cognito e-mails a temporary password |
+| `POST /uploads` | Check a file's hash for duplicates and return a presigned upload URL |
+| `GET /uploads/{sha256}` | Processing status of your upload: `PENDING`, `READY` (with tags) or `INVALID` |
+| `POST /query/tags` | Files with at least the given counts of each species (AND) |
+| `GET /query/thumbnail` | The full-size file for a thumbnail URL |
+| `GET /query/link` | A fresh 60-second link for a file you may see |
+| `POST /query/lost-pet` | Recent public sightings of a cat or dog, by description or by photo description |
+| `POST /tags`, `POST /files/delete` | Bulk tag edits and deletes on your own files |
+| `GET /subscriptions`, `POST /subscriptions` | Read and change the species you get alerts for |
+| `POST /chat` | Talk to the Lex chatbot |
+| `POST /search/by-file`, `POST /search/lost-pet` (Cloud Run) | Search by an uploaded file or photo; the file is never stored |
 
-## Security notes
+## Tech stack
 
-- Every route except sign-up needs a Cognito ID token (default deny); each service verifies tokens itself.
-- The media bucket is private. Gallery links last ten minutes; "open original" requests a fresh
-  60-second link at click time, after the access check. A signed link still works for whoever holds it until
-  it expires; binding media to the session (for example CloudFront signed cookies) would close that gap.
-- The detector only downloads from the project's own bucket (no SSRF) and caps each download at 25 MB.
+| Layer | Choice |
+|---|---|
+| Web UI | React, TypeScript, Vite, AWS Amplify, hosted on Vercel |
+| AWS | Cognito, API Gateway (REST), 13 Python Lambda functions, S3, DynamoDB (single table, GSI, Streams, TTL), EventBridge, SNS, Lex V2, SAM |
+| Google Cloud | Cloud Run (detector and search services), Cloud Storage for models, Cloud Build, Artifact Registry |
+| ML | MegaDetector, SpeciesNet, CLIP, PyTorch (CPU), OpenCV |
+| Quality | pytest and moto (about 330 tests), cfn-lint, ruff, GitHub Actions |
 
-## Known limits and next steps
+## Status and limitations
 
-- Accuracy was only checked on a small set of our own photos, so no figure is claimed for unseen data.
-  **Next:** an evaluation harness on public camera-trap data, comparing SpeciesNet alone with the CLIP
-  second opinion (per-species precision, recall and a confusion matrix).
-- CPU inference takes about 7 seconds per image; GPUs, batching or a quantised model would speed it up.
-- Video is sampled once every 10 seconds, so an animal seen only between samples is missed.
-- Lost-pet search covers cats and dogs, and ranks by similarity of appearance; it does not identify an animal.
-- Query results are not paginated.
+- **The models are used as published.** MegaDetector, SpeciesNet and CLIP were not trained or fine-tuned here; the work
+  is the system around them. Accuracy was only checked on a small set of my own photos, so no figure is claimed for
+  unseen data. **Next:** an evaluation on public camera-trap data comparing SpeciesNet alone with the CLIP second
+  opinion, with per-species precision and recall.
+- **Inference is CPU-only**, about 7 s per image. GPUs, batching across requests or a quantised model would speed it up.
+- **Video is sampled once every 10 s**, so an animal visible only between samples is missed.
+- **Lost-pet search covers cats and dogs** and ranks by similarity of appearance; it does not identify an animal.
+- **A signed media link works for whoever holds it** until it expires. The window is short, but closing it needs media
+  bound to the session, for example CloudFront signed cookies.
+- Query results are not paginated, and sign-up has throttling but no CAPTCHA or WAF.
 
-## About
+## Contact
 
-Built and maintained by **Yichen (Lucas) Huang**.
+**Lucas Huang** · [github.com/VLucasChen](https://github.com/VLucasChen)
