@@ -143,6 +143,9 @@ make web         # type-check and build the web UI
 
 To deploy your own copy (AWS SAM, then two Cloud Run services, then the web UI), follow [docs/RUNBOOK.md](docs/RUNBOOK.md).
 
+> **Cost.** An idle deployment costs very little, but it is not free: storage for the uploads and the 1.1 GB of models, and
+> Cloud Run if you keep an instance warm. Set a budget alert first and see [Cost and Clean up](docs/RUNBOOK.md#cost) in the runbook.
+
 ## API
 
 All routes except sign-up need a Cognito ID token. Full reference in the [runbook](docs/RUNBOOK.md#api-reference).
@@ -160,6 +163,19 @@ All routes except sign-up need a Cognito ID token. Full reference in the [runboo
 | `GET /subscriptions`, `POST /subscriptions` | Read and change the species you get alerts for |
 | `POST /chat` | Talk to the Lex chatbot |
 | `POST /search/by-file`, `POST /search/lost-pet` (Cloud Run) | Search by an uploaded file or photo; the file is never stored |
+
+## Documentation
+
+| | |
+|---|---|
+| [Architecture](docs/ARCHITECTURE.md) | Components, one upload end to end, how the clouds trust each other |
+| [Decisions](docs/DECISIONS.md) | What was chosen, why, what it costs, and the problems found by running it |
+| [Evaluation](docs/EVALUATION.md) | How the detector was measured on 230 photos, with limits and how to reproduce |
+| [Runbook](docs/RUNBOOK.md) | Deploying to your own AWS and Google Cloud accounts, API reference, **cost and clean-up** |
+| [Troubleshooting](docs/TROUBLESHOOTING.md) | Symptoms, causes and fixes |
+| [Development guide](docs/DEVELOPMENT.md) | Code and test layout, adding a function or a species |
+| [Data model](docs/DATA_MODEL.md) | The DynamoDB table, items and query patterns |
+| [FAQ](docs/FAQ.md) | Questions people usually ask about the design |
 
 ## Tech stack
 
