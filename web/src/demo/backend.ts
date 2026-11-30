@@ -167,7 +167,7 @@ function withTags(query: Record<string, number>, from?: string, to?: string) {
   )
 }
 
-function normaliseQuery(body: unknown): Record<string, number> | string {
+export function normaliseQuery(body: unknown): Record<string, number> | string {
   const query = Array.isArray(body) ? Object.fromEntries(body.map(name => [name, 1])) : body
   if (!query || typeof query !== 'object' || !Object.keys(query).length)
     return 'The query must be a JSON object such as {"fox": 2} or a list such as ["cat"].'
@@ -188,7 +188,7 @@ async function sha256Of(blob: Blob) {
 }
 
 // ------------------------------------------------------------------ lost pets (ported from eco_common/search.py)
-function wantedWords(text: unknown, synonyms: Record<string, string>) {
+export function wantedWords(text: unknown, synonyms: Record<string, string>) {
   const words = String(text ?? '')
     .toLowerCase()
     .replace(/-/g, ' ')
@@ -197,21 +197,21 @@ function wantedWords(text: unknown, synonyms: Record<string, string>) {
     .join(' ')
   return words ? [...new Set([words, synonyms[words] ?? words])] : []
 }
-function attributeScore(wanted: string[], choices: Probabilities | undefined, exact: boolean) {
+export function attributeScore(wanted: string[], choices: Probabilities | undefined, exact: boolean) {
   let best = 0
   for (const [label, p] of Object.entries(choices ?? {})) {
     if (p >= 0.1 && wanted.some(w => (exact ? w === label : label.includes(w)))) best = Math.max(best, p)
   }
   return best
 }
-function decodeEmbedding(text: string) {
+export function decodeEmbedding(text: string) {
   const bytes = Uint8Array.from(atob(text), c => c.charCodeAt(0))
   const view = new DataView(bytes.buffer)
   const out: number[] = []
   for (let i = 0; i + 1 < bytes.length; i += 2) out.push(halfToFloat(view.getUint16(i, true)))
   return out
 }
-function halfToFloat(h: number) {
+export function halfToFloat(h: number) {
   const s = h & 0x8000 ? -1 : 1,
     e = (h >> 10) & 0x1f,
     f = h & 0x3ff
@@ -219,10 +219,10 @@ function halfToFloat(h: number) {
   if (e === 31) return f ? NaN : s * Infinity
   return s * 2 ** (e - 15) * (1 + f / 1024)
 }
-function overlap(a: Probabilities | undefined, b: Probabilities | undefined) {
+export function overlap(a: Probabilities | undefined, b: Probabilities | undefined) {
   return Object.entries(a ?? {}).reduce((sum, [label, p]) => sum + (b && label in b ? Math.min(p, b[label]) : 0), 0)
 }
-function imageScore(query: Animal, pet: Animal) {
+export function imageScore(query: Animal, pet: Animal) {
   if (!query.embedding || !pet.embedding) return 0
   const q = decodeEmbedding(query.embedding),
     c = decodeEmbedding(pet.embedding)
@@ -265,11 +265,11 @@ function findLostPets(species: string | null, colour: unknown, breed: unknown, q
 }
 
 // ------------------------------------------------------------------ chatbot (a small stand-in for Lex)
-function speciesIn(text: string) {
+export function speciesIn(text: string) {
   for (const [word, tag] of Object.entries(PLURALS)) if (new RegExp(`\\b${word}\\b`).test(text)) return tag
   return TARGETS.find(t => new RegExp(`\\b${t}\\b`).test(text)) ?? null
 }
-function windowIn(text: string): [string | undefined, string, string] {
+export function windowIn(text: string): [string | undefined, string, string] {
   const day = 864e5,
     now = Date.now(),
     start = new Date()
