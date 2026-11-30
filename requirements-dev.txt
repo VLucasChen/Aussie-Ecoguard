@@ -6,7 +6,7 @@ aws-sam-translator
 flask~=3.1
 PyJWT[crypto]~=2.15
 pycognito
-opencv-python-headless>=4.10,<5
-requests~=2.32
+opencv-python-headless>=5.1.0.95,<6
+requests~=2.34
 pillow
 ruff
