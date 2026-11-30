@@ -211,6 +211,6 @@ All routes except sign-up need a Cognito ID token. Full reference in the [runboo
 
 ## Contact
 
-**Lucas Huang** · [github.com/VLucasChen](https://github.com/VLucasChen)
+**Lucas Huang** · [github.com/VLucasChen](https://github.com/VLucasChen) · [linkedin.com/in/lucasvchen](https://www.linkedin.com/in/lucasvchen)
 
 MIT licence, see [LICENSE](LICENSE).
