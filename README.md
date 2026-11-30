@@ -150,6 +150,7 @@ No cloud account is needed: AWS is mocked with moto and Cognito tokens are signe
 make test        # about 330 tests
 make lint        # ruff, and cfn-lint on the template
 make web         # format, lint, type-check, unit tests and build the web UI
+make live-test    # smoke test against a deployed copy (needs a deployment, see docs/INTEGRATION_TESTS.md)
 make web-e2e     # Playwright tests: upload, duplicate, search, lost pet, chatbot, alerts (demo build)
 ```
 
@@ -186,6 +187,7 @@ All routes except sign-up need a Cognito ID token. Full reference in the [runboo
 | [Runbook](docs/RUNBOOK.md) | Deploying to your own AWS and Google Cloud accounts, API reference, **cost and clean-up** |
 | [Troubleshooting](docs/TROUBLESHOOTING.md) | Symptoms, causes and fixes |
 | [Development guide](docs/DEVELOPMENT.md) | Code and test layout, adding a function or a species |
+| [Live integration test](docs/INTEGRATION_TESTS.md) | A smoke test of a deployed copy: sign-in, cross-cloud token, upload to tags, delete |
 | [Data model](docs/DATA_MODEL.md) | The DynamoDB table, items and query patterns |
 | [FAQ](docs/FAQ.md) | Questions people usually ask about the design |
 
