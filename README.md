@@ -33,6 +33,11 @@ that must not make anyone wait, uploads that must never be stored twice, and two
 without sharing a secret.
 
 <p align="center">
+  <img src="docs/images/tour.gif" width="85%" alt="A tour of the web UI: uploading a photo and seeing the detected species, searching by tag, matching a lost cat by photo, and asking the chatbot about foxes">
+  <br><sub>Upload, search, lost-pet matching and the chatbot in the web UI (backend mocked, see <a href="#screens">Screens</a>).</sub>
+</p>
+
+<p align="center">
   <img src="docs/architecture.png" width="100%" alt="Architecture: the browser talks to API Gateway and S3 on AWS; EventBridge fans each upload out to thumbnail, video-frame and tagging functions; the tagger calls a detector on Google Cloud Run with a Cognito machine token; results go to DynamoDB, and DynamoDB Streams drive e-mail alerts through SNS. A search service on Cloud Run handles search by uploaded file and lost-pet search by photo.">
 </p>
 
@@ -65,6 +70,20 @@ without sharing a secret.
 | Chatbot | Amazon Lex: "show me all photos of foxes spotted yesterday", "help me find a lost ginger cat" |
 | Tag management | Bulk add or remove tags on your own files; delete files with their thumbnails, frames and records |
 | Alerts | Subscribe to species; private files are never e-mailed |
+
+## Screens
+
+<p align="center">
+  <img src="docs/images/upload.jpg" width="49%" alt="Upload page: a fox photo uploaded, and the server's verdict, 'Upload complete and processed. Detected: fox x 1'">
+  <img src="docs/images/search.jpg" width="49%" alt="Search results: four fox photos with their tags, and the bulk tag management panel">
+</p>
+<p align="center">
+  <img src="docs/images/lost-pet.jpg" width="49%" alt="Lost-pet search by photo: three sightings ranked by match, 97%, 71% and 52%">
+  <img src="docs/images/chatbot.jpg" width="49%" alt="Chatbot: 'show me all photos of foxes spotted in the last 7 days' answered with four links and the matching photos">
+</p>
+<p align="center"><sub>These are screenshots of the real web UI. The backend is mocked in the browser by
+<a href="web/scripts/capture-screens.cjs"><code>capture-screens.cjs</code></a>, so the sightings and match scores are
+illustrative. The photos are openly licensed from iNaturalist; <a href="docs/images/CREDITS.md">credits</a>.</sub></p>
 
 ## Engineering decisions
 
