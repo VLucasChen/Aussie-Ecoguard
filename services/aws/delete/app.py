@@ -10,7 +10,6 @@ import os
 
 import boto3
 from botocore.exceptions import ClientError
-
 from eco_common.files import file_key, sha_from_media_url, table
 from eco_common.http import json_response, parse_json_body, user_claims
 

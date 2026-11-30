@@ -1,4 +1,4 @@
-"""Verify AWS Cognito tokens inside the Google Cloud services (spec section 3: cross-cloud token passing).
+"""Verify AWS Cognito tokens inside the Google Cloud services (cross-cloud token passing).
 
 Cognito signs its tokens with RS256 and publishes the public keys (JWKS) at
 <issuer>/.well-known/jwks.json, so Google Cloud needs no shared secret to verify them.

@@ -1,13 +1,13 @@
 """Searches shared by the query API and the chatbot: sightings by date, and lost pets.
 
-Lost-pet search (spec 4.3) looks at recent public sightings only (GSI1, newest first) and
+Lost-pet search looks at recent public sightings only (GSI1, newest first) and
 compares the pets the detector described there (colour, breed, CLIP embedding; see
 services/gcp/detector) with either the owner's words or a photo of the missing pet.
 """
 import base64
 import os
 import struct
-from datetime import datetime, time, timedelta, timezone
+from datetime import UTC, datetime, time, timedelta, timezone
 
 from boto3.dynamodb.conditions import Attr, Key
 
@@ -46,7 +46,7 @@ def local_zone():
 
 
 def iso(moment):
-    return moment.astimezone(timezone.utc).isoformat(timespec="seconds")
+    return moment.astimezone(UTC).isoformat(timespec="seconds")
 
 
 def day_range(first_day, last_day):
@@ -68,7 +68,7 @@ def sightings(tag_counts, start=None, end=None, viewer_sub=None):
 
 def recent_public_files(days, now=None):
     """Public, tagged files from the last `days` days (GSI1 is the recent-files index)."""
-    since = iso((now or datetime.now(timezone.utc)) - timedelta(days=days))
+    since = iso((now or datetime.now(UTC)) - timedelta(days=days))
     items, kwargs = [], {
         "IndexName": "GSI1",
         "KeyConditionExpression": Key("GSI1PK").eq("FILE") & Key("GSI1SK").gte(since),
@@ -143,7 +143,7 @@ def image_score(query, pet):
     """
     if not pet.get("embedding"):
         return 0.0
-    cosine = sum(x * y for x, y in zip(decode_embedding(query["embedding"]), decode_embedding(pet["embedding"])))
+    cosine = sum(x * y for x, y in zip(decode_embedding(query["embedding"]), decode_embedding(pet["embedding"]), strict=False))
     similarity = min(max((cosine - 0.6) / 0.4, 0.0), 1.0)
     return 0.5 * similarity + 0.25 * overlap(query.get("breeds"), pet.get("breeds")) \
         + 0.25 * overlap(query.get("colours"), pet.get("colours"))

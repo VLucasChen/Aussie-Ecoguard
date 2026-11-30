@@ -12,7 +12,6 @@ import os
 import boto3
 import cv2
 from botocore.exceptions import ClientError
-
 from imaging import encode_jpeg, make_thumbnail, object_url, parse_media_key, reject_upload, s3_object, thumbnail_key
 
 logger = logging.getLogger()

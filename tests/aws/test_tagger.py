@@ -4,9 +4,8 @@ import urllib.parse
 
 import boto3
 import pytest
-from moto import mock_aws
-
 from aws_helpers import load_function
+from moto import mock_aws
 
 BUCKET = "media"
 SHA = "b" * 64

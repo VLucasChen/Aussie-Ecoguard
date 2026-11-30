@@ -1,4 +1,4 @@
-"""DynamoDB Streams (file items) -> SNS e-mail alerts per species (spec 4.4).
+"""DynamoDB Streams (file items) -> SNS e-mail alerts per species.
 
 A file triggers an alert when a species appears on it or its count changes, whether
 the tags came from the tagger (new upload) or from a manual edit (update). The message

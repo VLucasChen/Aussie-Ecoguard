@@ -1,4 +1,4 @@
-"""Read-only queries (spec 4.3):
+"""Read-only queries:
 
 POST /query/tags        {"fox": 2, "cane toad": 1}  files with >= 2 foxes AND >= 1 cane toad
                         ["cat"]                     files with at least one cat
@@ -13,10 +13,20 @@ import re
 
 import boto3
 from botocore.config import Config
-
-from eco_common.files import (OPEN_URL_SECONDS, THUMBNAIL_PATH_RE, can_view_file, describe_file, file_key,
-                              files_with_tags, get_files, normalise_tag, object_key_from_url,
-                              parse_tag_counts, signed_url, table)
+from eco_common.files import (
+    OPEN_URL_SECONDS,
+    THUMBNAIL_PATH_RE,
+    can_view_file,
+    describe_file,
+    file_key,
+    files_with_tags,
+    get_files,
+    normalise_tag,
+    object_key_from_url,
+    parse_tag_counts,
+    signed_url,
+    table,
+)
 from eco_common.http import json_response, parse_json_body, user_claims
 from eco_common.search import DEFAULT_DAYS, MAX_DAYS, find_lost_pets, public_pet
 
@@ -47,7 +57,7 @@ def query_species(event):
     species = [normalise_tag(name) for name in names]
     if not species or None in species:
         return json_response(400, {"message": "Give one or more valid species, e.g. ?name=cat."})
-    files = matching_files({name: 1 for name in species}, user_claims(event).get("sub"))
+    files = matching_files(dict.fromkeys(species, 1), user_claims(event).get("sub"))
     return json_response(200, {"species": sorted(set(species)), "count": len(files), "files": files})
 
 

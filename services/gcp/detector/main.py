@@ -18,10 +18,9 @@ import urllib.parse
 import urllib.request
 from functools import wraps
 
-from flask import Flask, g, jsonify, request
-
 import model
 from cognito_auth import AuthError, CognitoVerifier, bearer_token
+from flask import Flask, g, jsonify, request
 
 app = Flask(__name__)
 app.config["MAX_CONTENT_LENGTH"] = 25 * 1024 * 1024
@@ -130,7 +129,7 @@ def detect():
             except Exception:   # noqa: BLE001 - report per image, keep the batch going
                 failed[image["id"]] = "Could not download the image."
         detected = model.detect([p for _, p in paths], config) if paths else []
-    results = [{"id": image_id, **result} for (image_id, _), result in zip(paths, detected)]
+    results = [{"id": image_id, **result} for (image_id, _), result in zip(paths, detected, strict=True)]
     results += [{"id": image_id, "tags": {}, "animals": [], "error": error} for image_id, error in failed.items()]
     return jsonify({"results": results})
 
@@ -148,4 +147,4 @@ def detect_upload():
             paths.append(os.path.join(folder, f"{n}.img"))
             upload.save(paths[-1])
         detected = model.detect(paths, config)
-    return jsonify({"results": [{"id": u.filename, **r} for u, r in zip(uploads, detected)]})
+    return jsonify({"results": [{"id": u.filename, **r} for u, r in zip(uploads, detected, strict=True)]})

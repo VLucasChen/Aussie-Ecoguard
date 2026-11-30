@@ -18,7 +18,7 @@ Parameters:
 
   DetectorUrl:
     Type: String
-    # Set this to your deployed detector (see docs/deployment.md). Left empty, the tagger skips
+    # Set this to your deployed detector (see docs/RUNBOOK.md). Left empty, the tagger skips
     # every file and leaves it PENDING. Keep it in samconfig.toml or pass it on every deploy.
     Default: ""
     Description: HTTPS URL of the Cloud Run detector service (empty skips tagging).
@@ -50,7 +50,7 @@ Resources:
         - { Name: family_name, AttributeDataType: String, Required: true, Mutable: true }
       AdminCreateUserConfig:
         # Accounts are created only by the sign-up function, so every new user
-        # receives a temporary password by email (spec section 3).
+        # receives a temporary password by email.
         AllowAdminCreateUserOnly: true
         InviteMessageTemplate:
           EmailSubject: Your Aussie EcoGuard account

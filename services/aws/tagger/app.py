@@ -1,4 +1,4 @@
-"""Tag uploads with species by calling the Google Cloud detector (spec 4.2 "Tagging Files").
+"""Tag uploads with species by calling the Google Cloud detector.
 
 Triggers:
 * EventBridge "Object Created" for images/<sha256>.<ext>  -> detect on the image;
@@ -18,9 +18,8 @@ from decimal import Decimal
 
 import boto3
 from botocore.config import Config
-
 from eco_common import m2m
-from eco_common.files import ConcurrentUpdate, MEDIA_PATH_RE, file_key, mark_invalid, table, write_tags
+from eco_common.files import MEDIA_PATH_RE, ConcurrentUpdate, file_key, mark_invalid, table, write_tags
 
 logger = logging.getLogger()
 logger.setLevel(logging.INFO)

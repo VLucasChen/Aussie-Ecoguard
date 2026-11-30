@@ -10,7 +10,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 # In the container the shared modules sit next to main.py (see services/gcp/deploy.sh).
 sys.path.insert(0, str(ROOT / "services" / "gcp" / "common"))
 
-from gcp_helpers import FakeJwksClient, ISSUER, MACHINE_CLIENT_ID, WEB_CLIENT_ID
+from gcp_helpers import ISSUER, MACHINE_CLIENT_ID, WEB_CLIENT_ID, FakeJwksClient
 
 
 @pytest.fixture(scope="session")

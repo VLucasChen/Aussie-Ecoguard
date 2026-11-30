@@ -9,9 +9,16 @@ import os
 
 import boto3
 from botocore.exceptions import ClientError
-
-from imaging import (decode_image, encode_jpeg, make_thumbnail, object_url, parse_media_key, reject_upload, s3_object,
-                     thumbnail_key)
+from imaging import (
+    decode_image,
+    encode_jpeg,
+    make_thumbnail,
+    object_url,
+    parse_media_key,
+    reject_upload,
+    s3_object,
+    thumbnail_key,
+)
 
 logger = logging.getLogger()
 logger.setLevel(logging.INFO)

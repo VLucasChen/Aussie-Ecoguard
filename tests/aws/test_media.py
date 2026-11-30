@@ -7,9 +7,8 @@ import boto3
 import cv2
 import numpy as np
 import pytest
-from moto import mock_aws
-
 from aws_helpers import ROOT
+from moto import mock_aws
 
 MEDIA_DIR = ROOT / "services" / "aws" / "media"
 BUCKET = "media"

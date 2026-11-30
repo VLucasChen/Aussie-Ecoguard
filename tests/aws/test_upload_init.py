@@ -5,9 +5,8 @@ import urllib.parse
 
 import boto3
 import pytest
-from moto import mock_aws
-
 from aws_helpers import api_event, load_function
+from moto import mock_aws
 
 VERIFIED = {"sub": "user-1", "email_verified": "true"}
 SHA = hashlib.sha256(b"a fox photo").hexdigest()

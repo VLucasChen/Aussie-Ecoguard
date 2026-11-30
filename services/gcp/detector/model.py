@@ -1,6 +1,6 @@
 """Species detection: MegaDetector boxes -> SpeciesNet species (geofenced) -> CLIP second opinion.
 
-MegaDetector, an entry model allowed by the spec, finds animals; the SpeciesNet classifier
+MegaDetector, a general-purpose animal detector, finds animals; the SpeciesNet classifier
 names each box, and its ensemble applies the Australian geofence and rolls uncertain
 answers up the taxonomy. Boxes SpeciesNet does not place in a trusted target species get a
 zero-shot CLIP second opinion, which recovers cane toads; cats and dogs are then described
@@ -32,7 +32,7 @@ def get_model(model_dir=None):
     global _model
     with _lock:
         if _model is None:
-            from speciesnet import SpeciesNet   # heavy import, kept out of tests
+            from speciesnet import SpeciesNet  # heavy import, kept out of tests
             _model = SpeciesNet(model_dir or os.environ["MODEL_DIR"])
     return _model
 
@@ -48,6 +48,7 @@ def warm_up(stage_root=None):
     """
     import shutil
     import time
+
     import clip_check
     timings, start = {}, time.monotonic()
     model_dir, clip_dir = os.environ["MODEL_DIR"], os.environ["CLIP_DIR"]
