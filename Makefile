@@ -3,13 +3,14 @@ PYTHON ?= python3
 VENV   := .venv
 BIN    := $(VENV)/bin
 
-.PHONY: help install test lint web web-e2e demo clean
+.PHONY: help install test lint web web-e2e live-test demo clean
 help:
 	@echo "make install  create .venv with the development dependencies"
 	@echo "make test     run the unit tests (about 330)"
 	@echo "make lint     ruff on the Python code, cfn-lint on the CloudFormation template"
 	@echo "make web      format check, lint, type-check, unit tests and build the web UI"
 	@echo "make web-e2e  browser tests of the demo build (Playwright)"
+	@echo "make live-test  smoke test against a deployed copy (needs ECOGUARD_* variables, see docs/INTEGRATION_TESTS.md)"
 	@echo "make demo     build the demo (simulated backend) and serve it on :4173"
 
 $(VENV)/.installed: requirements-dev.txt
@@ -25,6 +26,9 @@ test: install
 lint: install
 	$(BIN)/ruff check .
 	$(BIN)/cfn-lint infra/aws/template.yaml
+
+live-test:
+	$(BIN)/python -m pytest tests/integration -v
 
 web-e2e:
 	cd web && npm ci && npx playwright install chromium && npm run test:e2e

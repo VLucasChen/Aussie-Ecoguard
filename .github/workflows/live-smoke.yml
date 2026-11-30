@@ -1,0 +1,30 @@
+name: Live smoke test
+
+# Runs the end-to-end test against a deployed copy (real AWS and Google Cloud). Manual only: it needs a running
+# deployment and costs a little (one upload, one detector call), so it is not part of every push.
+# Setup: docs/INTEGRATION_TESTS.md (repository secrets ECOGUARD_*).
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      ECOGUARD_API_URL: ${{ secrets.ECOGUARD_API_URL }}
+      ECOGUARD_SEARCH_URL: ${{ secrets.ECOGUARD_SEARCH_URL }}
+      ECOGUARD_USER_POOL_ID: ${{ secrets.ECOGUARD_USER_POOL_ID }}
+      ECOGUARD_CLIENT_ID: ${{ secrets.ECOGUARD_CLIENT_ID }}
+      ECOGUARD_REGION: ${{ secrets.ECOGUARD_REGION }}
+      ECOGUARD_TEST_USER: ${{ secrets.ECOGUARD_TEST_USER }}
+      ECOGUARD_TEST_PASSWORD: ${{ secrets.ECOGUARD_TEST_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install pytest pycognito
+      - run: python -m pytest tests/integration -v
