@@ -4,5 +4,5 @@ torchvision
 speciesnet~=5.0
 transformers~=5.20
 flask~=3.1
-gunicorn~=26.2
+gunicorn~=27.0
 PyJWT[crypto]~=2.15
