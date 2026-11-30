@@ -7,6 +7,7 @@
 </p>
 
 <p align="center">
+  <a href="https://vlucaschen.github.io/Aussie-Ecoguard/"><b>Project page</b></a> ·
   <a href="#run-the-tests"><b>Run it</b></a> ·
   <a href="docs/ARCHITECTURE.md"><b>Architecture</b></a> ·
   <a href="docs/DECISIONS.md"><b>Decisions</b></a> ·
