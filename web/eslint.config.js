@@ -18,7 +18,8 @@ export default tseslint.config(
   },
   {
     // A context module exports its provider together with the hook and helpers that read it.
-    files: ['src/auth.tsx'],
+    // main.tsx is the entry point and exports nothing.
+    files: ['src/auth.tsx', 'src/main.tsx'],
     rules: { 'react-refresh/only-export-components': 'off' },
   },
 )
