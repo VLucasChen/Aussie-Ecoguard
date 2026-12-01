@@ -114,24 +114,24 @@ the end of [DECISIONS.md](docs/DECISIONS.md).
 
 ## Evaluation
 
-Measured on 230 openly licensed photos taken in Australia: six target species (25 photos each) and 80 photos of native
+Measured on 420 openly licensed photos taken in Australia: six target species (50 photos each) and 120 photos of native
 animals that must not get a target tag. [Method, limits and how to reproduce](docs/EVALUATION.md).
 
 | Species | SpeciesNet alone: recall | + CLIP second opinion: recall | Precision, + CLIP |
 |---|---|---|---|
-| fox | 72% | 72% | 100% |
-| feral pig | 60% | 60% | 100% |
-| **cane toad** | **0%** | **68%** | 100% |
-| rabbit | 80% | 80% | 100% |
-| cat | 76% | 76% | 95% |
-| dog | 56% | 56% | 100% |
+| fox | 74% | 74% | 95% |
+| feral pig | 62% | 62% | 100% |
+| **cane toad** | **0%** | **74%** | 97% |
+| rabbit | 78% | 78% | 100% |
+| cat | 76% | 76% | 97% |
+| dog | 60% | 60% | 100% |
 
-- **The second opinion earns its place.** SpeciesNet never named a cane toad (0 of 25); with CLIP the pipeline finds 17 of
-  25, and every toad tag it gave was right. For the other five species the answers were identical, so CLIP adds no wrong tags.
+- **The second opinion earns its place.** SpeciesNet never named a cane toad (0 of 50); with CLIP the pipeline finds 37 of
+  50. The cost is small: across all 420 photos CLIP added 3 wrong tags (two dogs named fox, one cat named cane toad).
 - **It rarely names the wrong animal; it misses some.** Precision is 95% to 100%, and most misses are photos where the
-  detector found no animal at all. None of the 80 native-animal photos got a target tag.
-- Only 25 photos per species, and they are ordinary photos rather than camera-trap frames, so the intervals are wide
-  (for example dog 37% to 73%).
+  detector found no animal at all. None of the 120 native-animal photos got a target tag.
+- Only 50 photos per species, and they are ordinary photos rather than camera-trap frames, so the intervals are wide
+  (for example dog 46% to 72%).
 
 ## Try the demo
 
@@ -183,7 +183,7 @@ All routes except sign-up need a Cognito ID token. Full reference in the [runboo
 |---|---|
 | [Architecture](docs/ARCHITECTURE.md) | Components, one upload end to end, how the clouds trust each other |
 | [Decisions](docs/DECISIONS.md) | What was chosen, why, what it costs, and the problems found by running it |
-| [Evaluation](docs/EVALUATION.md) | How the detector was measured on 230 photos, with limits and how to reproduce |
+| [Evaluation](docs/EVALUATION.md) | How the detector was measured on 420 photos, with limits and how to reproduce |
 | [Runbook](docs/RUNBOOK.md) | Deploying to your own AWS and Google Cloud accounts, API reference, **cost and clean-up** |
 | [Troubleshooting](docs/TROUBLESHOOTING.md) | Symptoms, causes and fixes |
 | [Development guide](docs/DEVELOPMENT.md) | Code and test layout, adding a function or a species |
@@ -204,7 +204,7 @@ All routes except sign-up need a Cognito ID token. Full reference in the [runboo
 ## Status and limitations
 
 - **The models are used as published.** MegaDetector, SpeciesNet and CLIP were not trained or fine-tuned here; the work
-  is the system around them. Accuracy is measured on 230 ordinary photos (see [Evaluation](#evaluation)); it has not been
+  is the system around them. Accuracy is measured on 420 ordinary photos (see [Evaluation](#evaluation)); it has not been
   measured on camera-trap footage. **Next:** the same comparison on public camera-trap data, and a box-level check of counts.
 - **No test has run against a live deployment yet.** The backend is tested with mocked AWS (moto), the UI with Vitest and
   Playwright against a simulated backend. [A live smoke test](docs/INTEGRATION_TESTS.md) is written, but it has not been run

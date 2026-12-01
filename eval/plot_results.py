@@ -34,7 +34,7 @@ def main():
     ax.set_xticks(list(xs), TARGETS)
     ax.set_ylim(0, 112)
     ax.set_ylabel("Recall (% of photos tagged correctly)")
-    ax.set_title("Recall per species, 25 photos each (bars: 95% interval)")
+    ax.set_title("Recall per species, 50 photos each (bars: 95% interval)")
     ax.legend(loc="upper center", ncol=2, frameon=False, bbox_to_anchor=(0.5, -0.1))
     ax.spines[["top", "right"]].set_visible(False)
     fig.tight_layout()

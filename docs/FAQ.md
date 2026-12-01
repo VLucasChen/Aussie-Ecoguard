@@ -34,10 +34,10 @@ would need the parser changed.)
 re-checks the cases SpeciesNet is weak at: cane toads (it rarely recognises them), and cats and dogs in
 ordinary photos (it is trained on camera traps), then describes pets for the lost-pet search.
 
-**How accurate is it?** On 230 openly licensed photos taken in Australia, the pipeline names the right species for 56%
-to 80% of photos of each target species, and its tags are right 95% to 100% of the time. Most misses are photos where the
-detector found no animal. The CLIP second opinion lifts cane toad recall from 0% to 68% and changes nothing else. None of
-80 native-animal photos got a target tag. These are ordinary photos, not camera-trap frames, and 25 per species is a small
+**How accurate is it?** On 420 openly licensed photos taken in Australia, the pipeline names the right species for 60%
+to 78% of photos of each target species, and its tags are right 95% to 100% of the time. Most misses are photos where the
+detector found no animal. The CLIP second opinion lifts cane toad recall from 0% to 74% and added 3 wrong tags in 300 target photos. None of
+120 native-animal photos got a target tag. These are ordinary photos, not camera-trap frames, and 50 per species is a small
 sample, so the intervals are wide. Details and method: [EVALUATION.md](EVALUATION.md).
 
 **What is the cold start?** Cloud Run can scale the detector to zero. A new instance copies the models

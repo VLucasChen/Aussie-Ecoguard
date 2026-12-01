@@ -98,7 +98,7 @@
       <p class="sub">A 1.1 GB model that must not make anyone wait, uploads that must never be stored twice, and two clouds that must trust each other without sharing a secret.</p>
       <div class="grid3">
         <div class="card"><div class="num">7 min → 1 min</div><h3>Cold start</h3><p>Loading models from a storage mount made thousands of small reads. Copying them to memory first and holding traffic behind a startup probe fixed it.</p></div>
-        <div class="card"><div class="num">0% → 68%</div><h3>Cane toad recall</h3><p>SpeciesNet never named a cane toad. A zero-shot CLIP second opinion, used only where the first model fails, finds 17 of 25 with no wrong tags.</p></div>
+        <div class="card"><div class="num">0% → 74%</div><h3>Cane toad recall</h3><p>SpeciesNet never named a cane toad. A zero-shot CLIP second opinion, used only where the first model fails, finds 37 of 50, at a cost of 3 wrong tags in 300 photos.</p></div>
         <div class="card"><div class="num">0 secrets</div><h3>Shared between clouds</h3><p>Google Cloud verifies Cognito's JWTs with its public keys. Service calls use a client-credentials token whose secret is read at run time and never stored.</p></div>
       </div>
     </section>
@@ -118,16 +118,16 @@
 
     <section>
       <h2>Evaluation</h2>
-      <p class="sub">Measured on 230 openly licensed photos taken in Australia: six target species (25 photos each) and 80 photos of native animals that must not get a target tag.</p>
+      <p class="sub">Measured on 420 openly licensed photos taken in Australia: six target species (50 photos each) and 120 photos of native animals that must not get a target tag.</p>
       <table>
         <thead><tr><th>Species</th><th class="n">SpeciesNet alone</th><th class="n">+ CLIP second opinion</th><th class="n">Precision</th></tr></thead>
         <tbody>
-          <tr><td>fox</td><td class="n">72%</td><td class="n">72%</td><td class="n">100%</td></tr>
-          <tr><td>feral pig</td><td class="n">60%</td><td class="n">60%</td><td class="n">100%</td></tr>
-          <tr class="hl"><td>cane toad</td><td class="n">0%</td><td class="n">68%</td><td class="n">100%</td></tr>
-          <tr><td>rabbit</td><td class="n">80%</td><td class="n">80%</td><td class="n">100%</td></tr>
-          <tr><td>cat</td><td class="n">76%</td><td class="n">76%</td><td class="n">95%</td></tr>
-          <tr><td>dog</td><td class="n">56%</td><td class="n">56%</td><td class="n">100%</td></tr>
+          <tr><td>fox</td><td class="n">74%</td><td class="n">74%</td><td class="n">95%</td></tr>
+          <tr><td>feral pig</td><td class="n">62%</td><td class="n">62%</td><td class="n">100%</td></tr>
+          <tr class="hl"><td>cane toad</td><td class="n">0%</td><td class="n">74%</td><td class="n">97%</td></tr>
+          <tr><td>rabbit</td><td class="n">78%</td><td class="n">78%</td><td class="n">100%</td></tr>
+          <tr><td>cat</td><td class="n">76%</td><td class="n">76%</td><td class="n">97%</td></tr>
+          <tr><td>dog</td><td class="n">60%</td><td class="n">60%</td><td class="n">100%</td></tr>
         </tbody>
       </table>
       <div class="chart"><img src="images/recall.png" alt="Recall per species with and without the CLIP second opinion, with 95% intervals"></div>
@@ -136,7 +136,7 @@
     <section>
       <h2>What is verified, and what is not</h2>
       <ul class="clean">
-        <li><b>Verified:</b> about 330 automated tests (AWS mocked, tokens signed locally), template validation, lint and a web build on every push; the models measured on 230 photos; the deployed system exercised end to end.</li>
+        <li><b>Verified:</b> about 330 automated tests (AWS mocked, tokens signed locally), template validation, lint and a web build on every push; the models measured on 420 photos; the deployed system exercised end to end.</li>
         <li><b>Not measured:</b> camera-trap footage (these are ordinary photos), box-level counts, and lost-pet matching quality. Twenty-five photos per species is a small sample, so the intervals are wide.</li>
         <li><b>Known limits:</b> CPU inference at about 7 s per image; video sampled every 10 s; a signed media link works for whoever holds it until it expires (ten minutes in galleries, 60 seconds for "open original").</li>
         <li><b>Models are used as published.</b> MegaDetector, SpeciesNet and CLIP were not trained here; the work is everything around them.</li>

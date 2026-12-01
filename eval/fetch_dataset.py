@@ -29,7 +29,7 @@ TARGETS = {"fox": "Vulpes vulpes", "feral pig": "Sus scrofa", "cane toad": "Rhin
            "rabbit": "Oryctolagus cuniculus", "cat": "Felis catus", "dog": "Canis familiaris"}
 NATIVES = ["Macropus giganteus", "Trichosurus vulpecula", "Vombatus ursinus", "Tachyglossus aculeatus",
            "Dromaius novaehollandiae", "Phascolarctos cinereus", "Litoria caerulea", "Varanus varius"]
-PER_TARGET, PER_NATIVE = 25, 10
+PER_TARGET, PER_NATIVE = 50, 15
 FIELDS = ["expected", "taxon", "observation_id", "photo_id", "photo_url", "licence", "attribution", "source"]
 
 

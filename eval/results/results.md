@@ -1,11 +1,11 @@
 | Species | Photos | SpeciesNet: recall | + CLIP: recall | 95% interval (+ CLIP) | SpeciesNet: precision | + CLIP: precision |
 |---|---|---|---|---|---|---|
-| fox | 25 | 72% | 72% | 52% to 86% | 100% | 100% |
-| feral pig | 25 | 60% | 60% | 41% to 77% | 100% | 100% |
-| cane toad | 25 | 0% | 68% | 48% to 83% | n/a | 100% |
-| rabbit | 25 | 80% | 80% | 61% to 91% | 100% | 100% |
-| cat | 25 | 76% | 76% | 57% to 89% | 95% | 95% |
-| dog | 25 | 56% | 56% | 37% to 73% | 100% | 100% |
-| **Macro average** | 150 | 57% | 69% | | | |
+| fox | 50 | 74% | 74% | 60% to 84% | 100% | 95% |
+| feral pig | 50 | 62% | 62% | 48% to 74% | 100% | 100% |
+| cane toad | 50 | 0% | 74% | 60% to 84% | n/a | 97% |
+| rabbit | 50 | 78% | 78% | 65% to 87% | 100% | 100% |
+| cat | 50 | 76% | 76% | 63% to 86% | 97% | 97% |
+| dog | 50 | 60% | 60% | 46% to 72% | 100% | 100% |
+| **Macro average** | 300 | 58% | 71% | | | |
 
-Native animals (kangaroo, possum, wombat, echidna, emu, koala, tree frog, lace monitor): 80 photos. Photos wrongly given a target tag: SpeciesNet alone 0, with CLIP 0.
+Native animals (kangaroo, possum, wombat, echidna, emu, koala, tree frog, lace monitor): 120 photos. Photos wrongly given a target tag: SpeciesNet alone 0, with CLIP 0.

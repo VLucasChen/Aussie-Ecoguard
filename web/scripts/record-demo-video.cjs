@@ -116,7 +116,7 @@ async function main() {
   await click(page.locator('button:has-text("Search by uploaded file")'))
   await page.waitForSelector('.detection-result', { timeout: 10000 })
   await show('.detection-result')
-  await cap('Cane toad found', 'SpeciesNet alone never names one. The CLIP second opinion lifts recall from 0% to 68%.')
+  await cap('Cane toad found', 'SpeciesNet alone never names one. The CLIP second opinion lifts recall from 0% to 74%.')
   await wait(5200)
 
   // 5. Chatbot
@@ -140,7 +140,7 @@ async function main() {
 
   // End card
   await page.setContent(CARD('Measured, not just built', [
-    'Cane toad recall <b style="color:#7ee2a8">0% → 68%</b> with the CLIP second opinion',
+    'Cane toad recall <b style="color:#7ee2a8">0% → 74%</b> with the CLIP second opinion',
     'Cold start <b style="color:#7ee2a8">7 → 1 min</b> · 330+ tests · CI on every push',
     '<span style="opacity:.75">github.com/VLucasChen/Aussie-Ecoguard</span>',
   ]))
