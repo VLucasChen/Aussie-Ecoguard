@@ -162,3 +162,6 @@ eval/images/
 
 web/test-results/
 web/playwright-report/
+
+.coverage
+htmlcov/
