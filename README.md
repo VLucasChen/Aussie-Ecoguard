@@ -35,7 +35,7 @@ week", or "e-mail me when a cane toad appears". The hard part is not one model b
 that must not make anyone wait, uploads that must never be stored twice, and two clouds that must trust each other
 without sharing a secret.
 
-*A four-person university group project (2026), continued by me afterwards. See [My role](#my-role) for who built what.*
+*Built with a four-person team: I built the backend and the machine-learning pipeline, then continued the project on my own after the unit. See [My role](#my-role).*
 
 <p align="center">
   <a href="docs/video/ecoguard-demo.mp4"><img src="docs/images/tour.gif" width="85%" alt="A tour of the web UI: uploading a photo and seeing the detected species, searching by tag, matching a lost cat by photo, and asking the chatbot about foxes"></a>
