@@ -9,8 +9,8 @@ Parameters:
   AllowedOrigin:
     Type: String
     # The only web origin that browsers may call the API from. There is no wildcard.
-    # The default is the Vercel-hosted web UI, so a deploy that omits this parameter keeps it;
-    # pass AllowedOrigin=http://localhost:5173 to work against a local dev server instead.
+    # The default is the local dev server, so a deploy that omits this parameter works only
+    # against http://localhost:5173. For a hosted web UI pass AllowedOrigin=https://<your site>.
     Default: http://localhost:5173
     AllowedPattern: "^https?://[A-Za-z0-9.-]+(:[0-9]+)?$"
     ConstraintDescription: an exact origin such as https://ecoguard.vercel.app (no "*", path or trailing slash)

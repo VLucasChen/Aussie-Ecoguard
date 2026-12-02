@@ -249,11 +249,12 @@ services/gcp/deploy.sh detector --allow-unauthenticated --execution-environment 
   --set-env-vars COGNITO_REGION=ap-southeast-2,COGNITO_USER_POOL_ID=<UserPoolId>,COGNITO_WEB_CLIENT_ID=<UserPoolClientId>,COGNITO_MACHINE_CLIENT_ID=<MachineClientId>,MEDIA_BUCKET_HOST=<MediaBucketName>.s3.ap-southeast-2.amazonaws.com,MODEL_DIR=/models/speciesnet/4.0.3a,CLIP_DIR=/models/clip/clip-vit-base-patch32
 ```
 
-The template's `DetectorUrl` default is the deployed detector (`https://<detector-service>.a.run.app`).
-If the detector moves to a new URL, tell AWS where it is (from AWS CloudShell, in `infra/aws`):
+The template's `DetectorUrl` default is empty, so until AWS is told where the detector is, the tagger skips every
+file and leaves it `PENDING`. Once the detector is deployed, and whenever it moves to a new URL, pass its URL together
+with the web origin (a parameter left out falls back to its default; from AWS CloudShell, in `infra/aws`):
 
 ```bash
-sam deploy --parameter-overrides DetectorUrl=https://<detector service URL>
+sam deploy --parameter-overrides AllowedOrigin=https://<your site> DetectorUrl=https://<detector service URL>
 ```
 
 `upload_model.sh` only downloads and copies files (no PyTorch needed on your machine) and writes a
@@ -334,8 +335,10 @@ An origin is scheme + host (+ port), with no path or trailing slash, e.g. `https
 Only one origin is allowed at a time: while it is the Vercel URL, a local dev server cannot call
 the APIs. `sam deploy` does not keep a parameter's previous value: a parameter left out of
 `--parameter-overrides` takes the value saved in `infra/aws/samconfig.toml`, or else the template
-default. The defaults are therefore the deployed values (the Vercel URL and the detector URL), so a
-deploy that leaves either out no longer switches CORS back to localhost or turns tagging off.
+default. The template defaults are the safe ones, not the deployed ones: `AllowedOrigin` is
+`http://localhost:5173` and `DetectorUrl` is empty. A deploy that leaves `AllowedOrigin` out locks the APIs to the
+local dev server, so the hosted web UI is blocked by CORS, and one that leaves `DetectorUrl` out makes the tagger
+skip every file (they stay `PENDING`). Pass both on every deploy, or keep them in `samconfig.toml`.
 To change the origin, update both clouds:
 
 ```bash
@@ -348,9 +351,9 @@ gcloud run services update ecoguard-search --region australia-southeast1 \
 
 **`samconfig.toml` overrides the template defaults.** `sam deploy --guided` saves the answers it was
 given in `infra/aws/samconfig.toml`, which is not in Git, so every CloudShell that has deployed keeps its
-own copy. Values written there win over the template defaults: an old copy with
-`AllowedOrigin="http://localhost:5173"` and `DetectorUrl=""` switches CORS back to localhost and turns
-tagging off (files stay `PENDING`) on every later `sam deploy`. Check each copy before deploying:
+own copy. Values written there win over the template defaults: an old copy that still holds a previous
+origin, or an empty `DetectorUrl`, points CORS at the wrong site or turns tagging off (files stay `PENDING`)
+on every later `sam deploy`. Check each copy before deploying:
 
 ```bash
 find ~ -name samconfig.toml -path "*infra/aws*" -exec grep -H parameter_overrides {} \;
