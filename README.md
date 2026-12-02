@@ -35,7 +35,7 @@ week", or "e-mail me when a cane toad appears". The hard part is not one model b
 that must not make anyone wait, uploads that must never be stored twice, and two clouds that must trust each other
 without sharing a secret.
 
-*Built with a four-person team: I built the backend and the machine-learning pipeline, then continued the project on my own after the unit. See [My role](#my-role).*
+*Built with a four-person team: I built the backend and the machine-learning pipeline, then continued the project on my own after the group project ended. See [My role](#my-role).*
 
 <p align="center">
   <a href="docs/video/ecoguard-demo.mp4"><img src="docs/images/tour.gif" width="85%" alt="A tour of the web UI: uploading a photo and seeing the detected species, searching by tag, matching a lost cat by photo, and asking the chatbot about foxes"></a>
@@ -60,7 +60,7 @@ without sharing a secret.
 
 Aussie EcoGuard began as a four-person group project (2026).
 
-**During the unit** I built the backend and the machine-learning pipeline:
+**During the group project** I built the backend and the machine-learning pipeline:
 
 - **AWS:** the SAM infrastructure, SHA-256 deduplicated uploads, the event-driven thumbnail, video-frame and tagging
   functions (building on a teammate's first versions of the upload, thumbnail and frame modules), the DynamoDB tag index,
@@ -71,7 +71,7 @@ Aussie EcoGuard began as a four-person group project (2026).
   a teammate.
 - **Web front end:** built mainly by teammates; I also fixed its session handling and accessibility.
 
-**After the unit** I continued the project on my own. I measured the detector on 420 photos, built the browser demo
+**Afterwards** I continued the project on my own. I measured the detector on 420 photos, built the browser demo
 published to GitHub Pages, added the web unit and Playwright tests, the failed-event queue with alarms, database
 backups, coverage and dependency-audit checks in CI, and restructured the documentation.
 
