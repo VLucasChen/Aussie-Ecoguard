@@ -147,7 +147,7 @@ so a photo of your own gets no tags there.
 No cloud account is needed: AWS is mocked with moto and Cognito tokens are signed locally.
 
 ```bash
-make test        # about 330 tests
+make test        # about 340 tests, 90% line coverage (CI fails below 85%)
 make lint        # ruff, and cfn-lint on the template
 make web         # format, lint, type-check, unit tests and build the web UI
 make live-test    # smoke test against a deployed copy (written, not yet run: needs a deployment, see docs/INTEGRATION_TESTS.md)
@@ -199,7 +199,7 @@ All routes except sign-up need a Cognito ID token. Full reference in the [runboo
 | AWS | Cognito, API Gateway (REST), 13 Python Lambda functions, S3, DynamoDB (single table, GSI, Streams, TTL), EventBridge, SNS, Lex V2, SAM |
 | Google Cloud | Cloud Run (detector and search services), Cloud Storage for models, Cloud Build, Artifact Registry |
 | ML | MegaDetector, SpeciesNet, CLIP, PyTorch (CPU), OpenCV |
-| Quality | pytest and moto (about 330 tests), cfn-lint, ruff, GitHub Actions, an [evaluation harness](docs/EVALUATION.md) for the models |
+| Quality | pytest and moto (about 340 tests, 90% coverage), cfn-lint and an offline SAM translation check, ruff, pip-audit and npm audit, GitHub Actions, an [evaluation harness](docs/EVALUATION.md) for the models |
 
 ## Status and limitations
 

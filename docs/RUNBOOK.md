@@ -9,7 +9,7 @@ How to deploy Aussie EcoGuard to your own AWS and Google Cloud accounts, how eac
 - [Deploy Google Cloud](#google-cloud-in-one-step-from-google-cloud-shell)
 - [Deploy the web UI](#deploy-the-web-ui-vercel)
 - [Try every feature](#try-every-feature-from-the-command-line)
-- [Cost](#cost), [Back up and restore](#back-up-and-restore) and [Clean up](#clean-up)
+- [Cost](#cost), [Failures and alarms](#failures-and-alarms), [Back up and restore](#back-up-and-restore) and [Clean up](#clean-up)
 
 ## Deploy the AWS core (from AWS CloudShell)
 
@@ -433,7 +433,7 @@ price pages before you deploy, and set a budget alert in both clouds first.
 |---|---|---|
 | Lambda, API Gateway, EventBridge, SNS, Lex, Cognito | Per request or per monthly active user, with free tiers | Near zero |
 | DynamoDB | On demand: per request, plus storage and point-in-time-recovery backups | Storage only |
-| CloudWatch Logs | Ingestion and storage; Lambda logs expire after `LogRetentionDays` (default 30) | Near zero |
+| CloudWatch Logs and alarms | Three alarms, plus log ingestion and storage; Lambda logs expire after `LogRetentionDays` (default 30) | Near zero |
 | S3 | Storage and requests | The uploaded files and thumbnails |
 | Cloud Run (detector and search) | While an instance is handling requests or kept warm; scales to zero | **Zero at `--min-instances 0`** |
 | Cloud Storage, Artifact Registry | Storage | The 1.1 GB model bucket and the container images (the detector's is several GB) |
@@ -446,6 +446,23 @@ Things that raise the bill:
 - **Inference is CPU-only**, about 7 s per image, so a large batch of uploads keeps the detector busy and billed for
   that long. A 60-frame video takes about seven minutes.
 - **Lex** is charged per request, so a load test against the chatbot costs more than a load test against the REST API.
+
+## Failures and alarms
+
+Thumbnails, video frames, tagging and e-mail alerts run asynchronously, so no caller sees their errors. After their
+retries (two for the functions, three for the stream), a failed event goes to the stack's `FailedEventsQueue` (kept 14
+days) instead of being dropped. Three CloudWatch alarms publish to `OpsAlarmTopic`: a message in that queue, any tagger
+error (files would stay `PENDING`), and five or more API 5xx responses in five minutes. Deploy with
+`--parameter-overrides AlarmEmail=you@example.com` and confirm the subscription e-mail to receive them. To see what failed:
+
+```bash
+QUEUE=$(aws cloudformation describe-stacks --stack-name ecoguard-dev \
+  --query "Stacks[0].Outputs[?OutputKey=='FailedEventsQueueUrl'].OutputValue" --output text)
+aws sqs receive-message --queue-url "$QUEUE" --max-number-of-messages 10
+```
+
+The message holds the original event and the error, so the upload can be retried by sending the event again or by
+uploading the file again.
 
 ## Back up and restore
 

@@ -29,6 +29,14 @@ Parameters:
     AllowedValues: [7, 14, 30, 60, 90]
     Description: Days to keep Lambda logs.
 
+  AlarmEmail:
+    Type: String
+    Default: ""
+    Description: E-mail for operational alarms (failed events, function errors, API 5xx). Empty adds no subscriber.
+
+Conditions:
+  HasAlarmEmail: !Not [!Equals [!Ref AlarmEmail, ""]]
+
 Globals:
   Function:
     Runtime: python3.12
@@ -128,6 +136,7 @@ Resources:
   Api:
     Type: AWS::Serverless::Api
     Properties:
+      Name: !Sub ecoguard-${StageName}-api   # named so the 5xx alarm can find it
       StageName: !Ref StageName
       Cors:
         AllowOrigin: !Sub "'${AllowedOrigin}'"
@@ -334,6 +343,12 @@ Resources:
             - Effect: Allow
               Action: dynamodb:UpdateItem
               Resource: !GetAtt FilesTable.Arn
+      EventInvokeConfig:
+        MaximumRetryAttempts: 2
+        DestinationConfig:
+          OnFailure:
+            Type: SQS   # SAM adds sqs:SendMessage on this queue only
+            Destination: !GetAtt FailedEventsQueue.Arn
       Events:
         ImageUploaded:
           Type: EventBridgeRule
@@ -381,6 +396,12 @@ Resources:
             - Effect: Allow
               Action: dynamodb:UpdateItem
               Resource: !GetAtt FilesTable.Arn
+      EventInvokeConfig:
+        MaximumRetryAttempts: 2
+        DestinationConfig:
+          OnFailure:
+            Type: SQS   # SAM adds sqs:SendMessage on this queue only
+            Destination: !GetAtt FailedEventsQueue.Arn
       Events:
         VideoUploaded:
           Type: EventBridgeRule
@@ -503,6 +524,11 @@ Resources:
           MEDIA_BUCKET: !Ref MediaBucket
       Policies:
         - Statement:
+            # Records that still fail after the stream retries go to FailedEventsQueue.
+            - Effect: Allow
+              Action: sqs:SendMessage
+              Resource: !GetAtt FailedEventsQueue.Arn
+        - Statement:
             - Effect: Allow
               Action: sns:Publish
               Resource: !Ref AlertsTopic
@@ -527,6 +553,9 @@ Resources:
       BatchSize: 10
       MaximumRetryAttempts: 3
       BisectBatchOnFunctionError: true
+      DestinationConfig:
+        OnFailure:
+          Destination: !GetAtt FailedEventsQueue.Arn
       # Only file items; tag index and subscription items never reach the function.
       FilterCriteria:
         Filters:
@@ -589,6 +618,12 @@ Resources:
             - Effect: Allow
               Action: cognito-idp:DescribeUserPoolClient
               Resource: !GetAtt UserPool.Arn
+      EventInvokeConfig:
+        MaximumRetryAttempts: 2
+        DestinationConfig:
+          OnFailure:
+            Type: SQS   # SAM adds sqs:SendMessage on this queue only
+            Destination: !GetAtt FailedEventsQueue.Arn
       Events:
         ImageUploaded:
           Type: EventBridgeRule
@@ -948,6 +983,77 @@ Resources:
           Type: Api
           Properties: { RestApiId: !Ref Api, Path: /chat, Method: post }
 
+
+  # ------------------------------------------------------------------ failure visibility
+  # Asynchronous work (thumbnails, video frames, tagging, e-mail alerts) has no caller to report an error to. After its
+  # retries, a failed event lands in this queue instead of being dropped, and an alarm says so.
+  FailedEventsQueue:
+    Type: AWS::SQS::Queue
+    Properties:
+      MessageRetentionPeriod: 1209600   # 14 days, the maximum
+      SqsManagedSseEnabled: true
+
+  OpsAlarmTopic:
+    Type: AWS::SNS::Topic
+    Properties:
+      DisplayName: Aussie EcoGuard operations
+
+  OpsAlarmSubscription:
+    Type: AWS::SNS::Subscription
+    Condition: HasAlarmEmail
+    Properties:
+      TopicArn: !Ref OpsAlarmTopic
+      Protocol: email
+      Endpoint: !Ref AlarmEmail
+
+  FailedEventsAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmDescription: An upload or alert event failed after its retries; see FailedEventsQueue.
+      Namespace: AWS/SQS
+      MetricName: ApproximateNumberOfMessagesVisible
+      Dimensions:
+        - { Name: QueueName, Value: !GetAtt FailedEventsQueue.QueueName }
+      Statistic: Maximum
+      Period: 300
+      EvaluationPeriods: 1
+      Threshold: 1
+      ComparisonOperator: GreaterThanOrEqualToThreshold
+      TreatMissingData: notBreaching
+      AlarmActions: [!Ref OpsAlarmTopic]
+
+  TaggerErrorsAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmDescription: The tagger failed (detector down, token or permission problem); files stay PENDING.
+      Namespace: AWS/Lambda
+      MetricName: Errors
+      Dimensions:
+        - { Name: FunctionName, Value: !Ref TaggerFunction }
+      Statistic: Sum
+      Period: 300
+      EvaluationPeriods: 1
+      Threshold: 1
+      ComparisonOperator: GreaterThanOrEqualToThreshold
+      TreatMissingData: notBreaching
+      AlarmActions: [!Ref OpsAlarmTopic]
+
+  ApiServerErrorsAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmDescription: The REST API returned 5 or more server errors in 5 minutes.
+      Namespace: AWS/ApiGateway
+      MetricName: 5XXError
+      Dimensions:
+        - { Name: ApiName, Value: !Sub "ecoguard-${StageName}-api" }
+      Statistic: Sum
+      Period: 300
+      EvaluationPeriods: 1
+      Threshold: 5
+      ComparisonOperator: GreaterThanOrEqualToThreshold
+      TreatMissingData: notBreaching
+      AlarmActions: [!Ref OpsAlarmTopic]
+
   # ------------------------------------------------------------------ log retention
   # One log group per function, so logs expire instead of accumulating (and billing) forever.
   # On a stack that already ran, delete the old /aws/lambda/<function> groups first: Lambda creates them on first use.
@@ -1018,6 +1124,8 @@ Resources:
       RetentionInDays: !Ref LogRetentionDays
 
 Outputs:
+  FailedEventsQueueUrl:
+    Value: !Ref FailedEventsQueue
   ApiUrl:
     Value: !Sub "https://${Api}.execute-api.${AWS::Region}.amazonaws.com/${StageName}"
   UserPoolId:

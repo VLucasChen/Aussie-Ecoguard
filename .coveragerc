@@ -1,0 +1,10 @@
+[run]
+source = services, tools
+omit =
+    # a standalone script run by hand, not code the services import
+    tools/security_smoke_check.py
+    services/gcp/detector/gunicorn.conf.py
+
+[report]
+fail_under = 85
+skip_covered = true

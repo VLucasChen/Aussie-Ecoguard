@@ -22,8 +22,12 @@ jobs:
       - run: pip install -r requirements-dev.txt ruff
       - name: Lint (ruff)
         run: ruff check .
-      - name: Unit tests (AWS mocked with moto)
-        run: python -m pytest tests -q
+      - name: Unit tests (AWS mocked with moto), with coverage
+        run: python -m pytest tests -q --cov --cov-report=term
+      - name: Audit Python dependencies
+        run: |
+          pip-audit --progress-spinner off
+          pip-audit --progress-spinner off -r services/gcp/search/requirements.txt
       - name: Validate the CloudFormation template
         run: cfn-lint infra/aws/template.yaml
 
@@ -41,6 +45,8 @@ jobs:
           cache: npm
           cache-dependency-path: web/package-lock.json
       - run: npm ci
+      - name: Audit npm dependencies (high and critical)
+        run: npm audit --audit-level=high
       - run: npx prettier --check src tests
       - run: npx eslint . --max-warnings 0
       - run: npx tsc --noEmit

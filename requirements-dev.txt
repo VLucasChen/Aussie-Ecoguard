@@ -10,3 +10,5 @@ opencv-python-headless>=4.10,<5
 requests~=2.32
 pillow
 ruff
+pytest-cov
+pip-audit
