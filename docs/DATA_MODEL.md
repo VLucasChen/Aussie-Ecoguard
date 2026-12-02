@@ -1,7 +1,7 @@
 # Data model (DynamoDB `FilesTable`)
 
 One table, keyed by `PK` / `SK`, with one global secondary index (`GSI1`). Streams are on
-(`NEW_AND_OLD_IMAGES`) so the notifier can compare tags before and after a change, and `expiresAt` is the TTL attribute.
+(`NEW_AND_OLD_IMAGES`) so the notifier can compare tags before and after a change, and `expiresAt` is the TTL attribute. Point-in-time recovery is on, so the table can be restored to any second in the last 35 days.
 
 ## Items
 

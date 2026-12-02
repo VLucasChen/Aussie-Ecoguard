@@ -23,6 +23,12 @@ Parameters:
     Default: ""
     Description: HTTPS URL of the Cloud Run detector service (empty skips tagging).
 
+  LogRetentionDays:
+    Type: Number
+    Default: 30
+    AllowedValues: [7, 14, 30, 60, 90]
+    Description: Days to keep Lambda logs.
+
 Globals:
   Function:
     Runtime: python3.12
@@ -200,6 +206,8 @@ Resources:
             - { AttributeName: GSI1PK, KeyType: HASH }
             - { AttributeName: GSI1SK, KeyType: RANGE }
           Projection: { ProjectionType: ALL }
+      PointInTimeRecoverySpecification:
+        PointInTimeRecoveryEnabled: true
       StreamSpecification:
         StreamViewType: NEW_AND_OLD_IMAGES
       TimeToLiveSpecification:
@@ -939,6 +947,75 @@ Resources:
         Chat:
           Type: Api
           Properties: { RestApiId: !Ref Api, Path: /chat, Method: post }
+
+  # ------------------------------------------------------------------ log retention
+  # One log group per function, so logs expire instead of accumulating (and billing) forever.
+  # On a stack that already ran, delete the old /aws/lambda/<function> groups first: Lambda creates them on first use.
+  SignUpFunctionLogs:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub "/aws/lambda/${SignUpFunction}"
+      RetentionInDays: !Ref LogRetentionDays
+  MeFunctionLogs:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub "/aws/lambda/${MeFunction}"
+      RetentionInDays: !Ref LogRetentionDays
+  UploadInitFunctionLogs:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub "/aws/lambda/${UploadInitFunction}"
+      RetentionInDays: !Ref LogRetentionDays
+  ThumbnailFunctionLogs:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub "/aws/lambda/${ThumbnailFunction}"
+      RetentionInDays: !Ref LogRetentionDays
+  VideoFramesFunctionLogs:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub "/aws/lambda/${VideoFramesFunction}"
+      RetentionInDays: !Ref LogRetentionDays
+  QueryFunctionLogs:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub "/aws/lambda/${QueryFunction}"
+      RetentionInDays: !Ref LogRetentionDays
+  TagEditFunctionLogs:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub "/aws/lambda/${TagEditFunction}"
+      RetentionInDays: !Ref LogRetentionDays
+  DeleteFunctionLogs:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub "/aws/lambda/${DeleteFunction}"
+      RetentionInDays: !Ref LogRetentionDays
+  NotifierFunctionLogs:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub "/aws/lambda/${NotifierFunction}"
+      RetentionInDays: !Ref LogRetentionDays
+  SubscriptionsFunctionLogs:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub "/aws/lambda/${SubscriptionsFunction}"
+      RetentionInDays: !Ref LogRetentionDays
+  TaggerFunctionLogs:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub "/aws/lambda/${TaggerFunction}"
+      RetentionInDays: !Ref LogRetentionDays
+  ChatFulfilmentFunctionLogs:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub "/aws/lambda/${ChatFulfilmentFunction}"
+      RetentionInDays: !Ref LogRetentionDays
+  ChatFunctionLogs:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub "/aws/lambda/${ChatFunction}"
+      RetentionInDays: !Ref LogRetentionDays
 
 Outputs:
   ApiUrl:

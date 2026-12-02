@@ -9,7 +9,7 @@ How to deploy Aussie EcoGuard to your own AWS and Google Cloud accounts, how eac
 - [Deploy Google Cloud](#google-cloud-in-one-step-from-google-cloud-shell)
 - [Deploy the web UI](#deploy-the-web-ui-vercel)
 - [Try every feature](#try-every-feature-from-the-command-line)
-- [Cost](#cost) and [Clean up](#clean-up)
+- [Cost](#cost), [Back up and restore](#back-up-and-restore) and [Clean up](#clean-up)
 
 ## Deploy the AWS core (from AWS CloudShell)
 
@@ -432,7 +432,8 @@ price pages before you deploy, and set a budget alert in both clouds first.
 | Part | How it is charged | Idle |
 |---|---|---|
 | Lambda, API Gateway, EventBridge, SNS, Lex, Cognito | Per request or per monthly active user, with free tiers | Near zero |
-| DynamoDB | On demand: per request, plus storage | Storage only |
+| DynamoDB | On demand: per request, plus storage and point-in-time-recovery backups | Storage only |
+| CloudWatch Logs | Ingestion and storage; Lambda logs expire after `LogRetentionDays` (default 30) | Near zero |
 | S3 | Storage and requests | The uploaded files and thumbnails |
 | Cloud Run (detector and search) | While an instance is handling requests or kept warm; scales to zero | **Zero at `--min-instances 0`** |
 | Cloud Storage, Artifact Registry | Storage | The 1.1 GB model bucket and the container images (the detector's is several GB) |
@@ -445,6 +446,19 @@ Things that raise the bill:
 - **Inference is CPU-only**, about 7 s per image, so a large batch of uploads keeps the detector busy and billed for
   that long. A 60-frame video takes about seven minutes.
 - **Lex** is charged per request, so a load test against the chatbot costs more than a load test against the REST API.
+
+## Back up and restore
+
+The files table has DynamoDB point-in-time recovery on (35 days). Restoring creates a new table, so the live one is
+never overwritten; point the functions at it (or copy items back) once you have checked it:
+
+```bash
+aws dynamodb restore-table-to-point-in-time --source-table-name <FilesTableName> \
+  --target-table-name ecoguard-files-restored --use-latest-restorable-time
+```
+
+The uploaded files are not versioned: deleting a file deletes the S3 object. Lambda logs expire after
+`LogRetentionDays` (default 30; 7, 14, 30, 60 or 90).
 
 ## Clean up
 
