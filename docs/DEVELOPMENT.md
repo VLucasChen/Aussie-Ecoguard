@@ -15,6 +15,7 @@ services/gcp/common/           token verification shared by both, copied into ea
 web/                           React + TypeScript UI
 tools/auth_cli.py              command-line client for every API
 tests/{aws,gcp,tools}/         unit tests
+tests/integration/             live smoke test of a deployed copy (skipped without credentials)
 eval/                          model evaluation harness
 ```
 
@@ -48,7 +49,8 @@ make test                                   # everything
    actions and the resources; no `*`), and an `Api` event. Routes need a Cognito token unless you opt out, and only
    sign-up opts out.
 3. Check who the caller is with `user_claims(event)`, and check access with `can_view_file` before creating any signed link.
-4. Write the tests, then `make lint` (it runs `cfn-lint` on the template).
+4. Write the tests, then `make lint` (it runs `cfn-lint` on the template). `make test` also translates the template with
+   SAM offline (`tests/aws/test_template_transform.py`), which catches SAM-only mistakes `cfn-lint` misses.
 
 ## Add a species
 

@@ -1,6 +1,6 @@
 # Photo credits
 
-The screenshots in this folder and the [live demo](https://vlucaschen.github.io/Aussie-Ecoguard/demo/) show openly licensed photos from [iNaturalist](https://www.inaturalist.org). The backend in the screenshots is mocked (see `web/scripts/capture-screens.cjs`), so the sightings and match scores are illustrative.
+The screenshots in this folder and the [interactive demo](https://vlucaschen.github.io/Aussie-Ecoguard/demo/) show openly licensed photos from [iNaturalist](https://www.inaturalist.org). The backend in the screenshots is mocked (see `web/scripts/capture-screens.cjs`), so the sightings and match scores are illustrative.
 
 | Photo | Subject | Licence | Credit |
 |---|---|---|---|

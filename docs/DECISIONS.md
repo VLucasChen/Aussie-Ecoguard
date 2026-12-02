@@ -60,8 +60,8 @@ functions also check the key against `^(images|videos)/<sha256>\.<ext>$`, so a m
 
 ## Security
 
-**Default deny, least privilege.** Every route except sign-up needs a token, each Lambda has its own role with no
-wildcard resources, and a presigned URL can do no more than the role that signed it. The upload function can only
+**Default deny, least privilege.** Every route except sign-up needs a token, each Lambda has its own role, and every
+permission written for it names its resources (no `*`; only the standard logging policy is broader), and a presigned URL can do no more than the role that signed it. The upload function can only
 `PutObject`; the tag editor has no S3 access at all.
 
 **Do not store the service secret.** The tagger reads the machine client's secret from Cognito at run time and keeps it
@@ -78,6 +78,14 @@ and the server marks an unreadable file `INVALID` and removes it.
 
 **Allow the detector to fetch from one place.** `/detect` accepts only HTTPS URLs on the project's own bucket host, so it
 cannot be used to reach anything else (SSRF), and it caps each download at 25 MB.
+
+## Operations
+
+**Keep failed events, and say so.** Thumbnails, video frames, tagging and e-mail alerts run asynchronously, so no caller
+sees their errors. After their retries a failed event goes to an SQS queue (kept 14 days) instead of being dropped, and
+CloudWatch alarms fire on that queue, on any tagger error and on API 5xx responses. The files table has point-in-time
+recovery (35 days) and Lambda logs expire after 30 days by default. These were added after the last deployment, so they
+are checked offline (cfn-lint and a test that runs the SAM translation) but not yet deployed. Cost: a few cents a month.
 
 ## Problems found by running it
 

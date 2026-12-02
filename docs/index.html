@@ -136,8 +136,8 @@
     <section>
       <h2>What is verified, and what is not</h2>
       <ul class="clean">
-        <li><b>Verified:</b> about 340 automated tests (90% line coverage) (AWS mocked, tokens signed locally), template validation, lint and a web build on every push; the models measured on 420 photos; the deployed system exercised end to end.</li>
-        <li><b>Not measured:</b> camera-trap footage (these are ordinary photos), box-level counts, and lost-pet matching quality. Twenty-five photos per species is a small sample, so the intervals are wide.</li>
+        <li><b>Verified:</b> about 340 automated tests with 90% line coverage (AWS mocked, tokens signed locally), template validation, lint and a web build on every push; the models measured on 420 photos; the deployed system exercised end to end.</li>
+        <li><b>Not measured:</b> camera-trap footage (these are ordinary photos), box-level counts, and lost-pet matching quality. Fifty photos per species is a small sample, so the intervals are wide.</li>
         <li><b>Known limits:</b> CPU inference at about 7 s per image; video sampled every 10 s; a signed media link works for whoever holds it until it expires (ten minutes in galleries, 60 seconds for "open original").</li>
         <li><b>Models are used as published.</b> MegaDetector, SpeciesNet and CLIP were not trained here; the work is everything around them.</li>
       </ul>

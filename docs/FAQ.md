@@ -66,7 +66,7 @@ and re-uploading older files, because the description is computed when a file is
 search, never in e-mail. Signed links are created only after that check; gallery links last ten minutes and "open original" asks for a fresh 60-second link.
 
 **How is it secured?** Every route except sign-up needs a Cognito token; one least-privilege role per function
-(no wildcard resources); the S3 bucket is private; CORS allows one configured origin; the detector only
+(no wildcard resources in the policies written for them); failed background work is kept in a queue and raises an alarm; the S3 bucket is private; CORS allows one configured origin; the detector only
 downloads from our own bucket; the machine client secret is never stored; short-lived tokens.
 
 **What is the video rule?** One frame per 10 s; a species' count is the largest count seen in
@@ -74,7 +74,8 @@ any single frame, so one fox walking through three frames is one fox. An animal 
 sampled frames is missed; that is a property of the sampling.
 
 **What would you do next?** Stricter evaluation on camera-trap images, a model for pet breeds,
-parallel batches in the tagger for long videos, and a CI pipeline.
+parallel batches in the tagger for long videos, and running the live smoke test
+([INTEGRATION_TESTS.md](INTEGRATION_TESTS.md)) against every deployment.
 
 ## Known limits
 

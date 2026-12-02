@@ -20,4 +20,6 @@ bucket with short-lived signed links minted after an access check, no shared sec
 fetches only from the project's own bucket. Known gaps, such as signed links that work for anyone who holds them until
 they expire, and no CAPTCHA or WAF on sign-up, are listed under "Status and limitations" in the [README](README.md).
 
+CI runs CodeQL, `pip-audit` and `npm audit` on every push, and Dependabot proposes dependency updates.
+
 No keys, passwords or tokens are stored in this repository. If you find one, please report it the same way.

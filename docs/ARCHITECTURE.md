@@ -18,6 +18,7 @@ Source: [`architecture.drawio`](architecture.drawio) (open in [draw.io](https://
 | ML detector | Google Cloud Run | MegaDetector, then SpeciesNet with an Australian geofence, then a CLIP second opinion |
 | Search service | Google Cloud Run | Search by an uploaded file and lost-pet search by photo, without storing the query file |
 | Models | Cloud Storage bucket | About 1.1 GB, mounted read-only and copied to memory at start |
+| Operations | SQS, CloudWatch | Failed background events kept for 14 days; alarms on them, on tagger errors and on API 5xx |
 
 ## Why two clouds
 

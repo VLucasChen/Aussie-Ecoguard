@@ -49,7 +49,7 @@ How to deploy Aussie EcoGuard to your own AWS and Google Cloud accounts, how eac
 2. The file lands in `images/<sha256>.<ext>` or `videos/<sha256>.<ext>`; EventBridge then calls
    - `thumbnail` for images: longest side 256 px, aspect ratio kept, JPEG quality 75, saved as `thumbnails/<sha256>.jpg`;
    - `video_frames` for videos: one frame every 10 s in `frames/<sha256>/`, the first one also as the thumbnail.
-3. `tagger` sends the image (or the video's frames, in batches of 16) to the Google Cloud detector
+3. `tagger` sends the image (or the video's frames, in batches of 4) to the Google Cloud detector
    as presigned links with a Cognito machine token, then saves species and counts (a video counts
    the most animals seen in any one frame), marks the file `READY` and updates the tag index.
    For images it also keeps each animal's box and, for cats and dogs, the colour, breed and CLIP
@@ -290,18 +290,18 @@ instance is billed. `STAGE_MODELS=false` loads from the mount directly.
 After signing in with the CLI (see the authentication demo below; `configure` needs `--search-url`):
 
 ```bash
-python3 tools/auth_cli.py upload fox.jpg  # presigned upload; run it twice -> 409 duplicate
-python3 tools/auth_cli.py upload clip.mp4  # thumbnail + 1 frame / 10 s, 2.1.3 tagging
-python3 tools/auth_cli.py tags '{"fox": 2}'  # counts, AND across species
-python3 tools/auth_cli.py tags '["cat"]'                    #       species only
-python3 tools/auth_cli.py thumbnail <thumbnailUrl>  # 
-python3 tools/auth_cli.py search-file query.jpg  # the query file is not stored
+python3 tools/auth_cli.py upload fox.jpg            # presigned upload; run it twice -> 409 duplicate
+python3 tools/auth_cli.py upload clip.mp4           # thumbnail, one frame every 10 s, then tagging
+python3 tools/auth_cli.py tags '{"fox": 2}'         # at least two foxes (AND across species)
+python3 tools/auth_cli.py tags '["cat"]'            # species only
+python3 tools/auth_cli.py thumbnail <thumbnailUrl>  # the full-size file for a thumbnail
+python3 tools/auth_cli.py search-file query.jpg     # search by a file that is not stored
 python3 tools/auth_cli.py lost-pet --species cat --colour ginger
-python3 tools/auth_cli.py lost-pet-photo my-cat.jpg  # 
-python3 tools/auth_cli.py chat "show me all photos of foxes spotted yesterday"  # 
-python3 tools/auth_cli.py edit-tags --urls <url1> <url2> --tags "fox,2" rabbit --operation 1  # 
-python3 tools/auth_cli.py delete <url1> <url2>  # 
-python3 tools/auth_cli.py subscribe fox "cane toad"  # 
+python3 tools/auth_cli.py lost-pet-photo my-cat.jpg # lost-pet search by photo
+python3 tools/auth_cli.py chat "show me all photos of foxes spotted yesterday"
+python3 tools/auth_cli.py edit-tags --urls <url1> <url2> --tags "fox,2" rabbit --operation 1   # 1 adds, 0 removes
+python3 tools/auth_cli.py delete <url1> <url2>      # files, thumbnails, frames and records
+python3 tools/auth_cli.py subscribe fox "cane toad" # e-mail alerts for these species
 ```
 
 ## Deploy the web UI (Vercel)
@@ -415,7 +415,7 @@ Account and project identifiers are left out of this public copy: replace the pl
 | Project | Aussie EcoGuard |
 | Account ID | `<your AWS account ID>` |
 | Region | `ap-southeast-2` (Asia Pacific, Sydney) |
-| Used for | Cognito, API Gateway, Lambda, S3, DynamoDB, EventBridge, SNS, Lex V2 |
+| Used for | Cognito, API Gateway, Lambda, S3, DynamoDB, EventBridge, SNS, Lex V2, SQS, CloudWatch |
 
 ### Google Cloud
 

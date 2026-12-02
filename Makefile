@@ -6,7 +6,7 @@ BIN    := $(VENV)/bin
 .PHONY: help install test lint web web-e2e live-test demo clean
 help:
 	@echo "make install  create .venv with the development dependencies"
-	@echo "make test     run the unit tests (about 330)"
+	@echo "make test     run the unit tests (about 340)"
 	@echo "make lint     ruff on the Python code, cfn-lint on the CloudFormation template"
 	@echo "make web      format check, lint, type-check, unit tests and build the web UI"
 	@echo "make web-e2e  browser tests of the demo build (Playwright)"

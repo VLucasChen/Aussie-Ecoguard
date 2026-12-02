@@ -8,7 +8,7 @@ Thanks for looking. This is a portfolio project, but fixes and ideas are welcome
 git clone https://github.com/VLucasChen/Aussie-Ecoguard && cd Aussie-Ecoguard
 make test      # unit tests: AWS is mocked and Cognito tokens are signed locally, so no cloud account is needed
 make lint      # ruff on the Python code, cfn-lint on the template
-make web       # type-check, lint and build the web UI
+make web       # format check, lint, type-check, unit tests and build the web UI
 ```
 
 [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) explains how the code and the tests are organised and how to add a function or a
@@ -18,7 +18,8 @@ species.
 
 1. Open an issue first for anything larger than a small fix, so the direction can be agreed.
 2. Keep a change to one concern, and add or update a test for it. A bug fix should come with a test that fails without it.
-3. Run `make test` and `make lint` before you push. CI runs the same checks plus the web build.
+3. Run `make test` and `make lint` before you push. CI runs the same checks plus coverage (at least 85%),
+   dependency audits, CodeQL and the web unit and browser tests.
 4. Write commit messages as [Conventional Commits](https://www.conventionalcommits.org/): `type(scope): description` in
    the imperative, lower case, no full stop, at most 72 characters. Types: `feat`, `fix`, `docs`, `refactor`, `test`,
    `ci`, `build`, `chore`. Scopes: `auth`, `upload`, `thumbnail`, `detector`, `tagger`, `query`, `search`, `chatbot`,

@@ -150,7 +150,7 @@ No cloud account is needed: AWS is mocked with moto and Cognito tokens are signe
 make test        # about 340 tests, 90% line coverage (CI fails below 85%)
 make lint        # ruff, and cfn-lint on the template
 make web         # format, lint, type-check, unit tests and build the web UI
-make live-test    # smoke test against a deployed copy (written, not yet run: needs a deployment, see docs/INTEGRATION_TESTS.md)
+make live-test   # smoke test against a deployed copy (written, not yet run: needs a deployment, see docs/INTEGRATION_TESTS.md)
 make web-e2e     # Playwright tests: upload, duplicate, search, lost pet, chatbot, alerts (demo build)
 ```
 
@@ -195,21 +195,22 @@ All routes except sign-up need a Cognito ID token. Full reference in the [runboo
 
 | Layer | Choice |
 |---|---|
-| Web UI | React, TypeScript, Vite, AWS Amplify, hosted on Vercel |
-| AWS | Cognito, API Gateway (REST), 13 Python Lambda functions, S3, DynamoDB (single table, GSI, Streams, TTL), EventBridge, SNS, Lex V2, SAM |
+| Web UI | React, TypeScript, Vite, AWS Amplify; a static site (deployed on Vercel in the runbook) |
+| AWS | Cognito, API Gateway (REST), 13 Python Lambda functions, S3, DynamoDB (single table, GSI, Streams, TTL), EventBridge, SNS, Lex V2, SQS and CloudWatch alarms for failed events, SAM |
 | Google Cloud | Cloud Run (detector and search services), Cloud Storage for models, Cloud Build, Artifact Registry |
 | ML | MegaDetector, SpeciesNet, CLIP, PyTorch (CPU), OpenCV |
-| Quality | pytest and moto (about 340 tests, 90% coverage), cfn-lint and an offline SAM translation check, ruff, pip-audit and npm audit, GitHub Actions, an [evaluation harness](docs/EVALUATION.md) for the models |
+| Quality | pytest and moto (about 340 tests, 90% coverage), Vitest and Playwright for the UI, cfn-lint and an offline SAM translation check, ruff, pip-audit and npm audit, GitHub Actions, an [evaluation harness](docs/EVALUATION.md) for the models |
 
 ## Status and limitations
 
 - **The models are used as published.** MegaDetector, SpeciesNet and CLIP were not trained or fine-tuned here; the work
   is the system around them. Accuracy is measured on 420 ordinary photos (see [Evaluation](#evaluation)); it has not been
   measured on camera-trap footage. **Next:** the same comparison on public camera-trap data, and a box-level check of counts.
-- **No test has run against a live deployment yet.** The backend is tested with mocked AWS (moto), the UI with Vitest and
-  Playwright against a simulated backend. [A live smoke test](docs/INTEGRATION_TESTS.md) is written, but it has not been run
-  against a real deployment, and the hosted demo has no real backend (it is simulated in the browser). **Next:** deploy a
-  copy, run the smoke test, and add it to the release checklist.
+- **No automated test has run against a live deployment yet.** The system was deployed and exercised by hand (the
+  figures under [Engineering decisions](#engineering-decisions) come from that); the automated tests use mocked AWS
+  (moto) and, for the UI, a backend simulated in the browser. [A live smoke test](docs/INTEGRATION_TESTS.md) is written
+  but not yet run, the failed-event queue, alarms and backups were added after the last deployment, and the hosted demo
+  has no real backend. **Next:** deploy a copy and run the smoke test.
 - **Inference is CPU-only**, about 7 s per image. GPUs, batching across requests or a quantised model would speed it up.
 - **Video is sampled once every 10 s**, so an animal visible only between samples is missed.
 - **Lost-pet search covers cats and dogs** and ranks by similarity of appearance; it does not identify an animal.

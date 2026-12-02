@@ -68,11 +68,11 @@ Native animals: 120 photos, **0** wrongly given a target tag, with and without C
 
 ```bash
 pip install torch torchvision speciesnet transformers pillow matplotlib     # CPU is enough
-python eval/fetch_dataset.py          # downloads the photos in manifest.csv (about 30 MB)
+python eval/fetch_dataset.py          # downloads the photos in manifest.csv (about 55 MB)
 MODEL_DIR=<SpeciesNet 4.0.3a folder> CLIP_DIR=<clip-vit-base-patch32 folder> python eval/run_eval.py
 python eval/score.py && python eval/plot_results.py
 ```
 
-On four CPU cores it takes about 1.9 s per photo, so the full run is about seven minutes. The models are downloaded as
+On four CPU cores it takes about 2.5 s per photo, so the full run of 420 photos is about 18 minutes. The models are downloaded as
 described in the [runbook](RUNBOOK.md). Predictions for every photo are in
 [`eval/results/predictions.json`](../eval/results/predictions.json).
