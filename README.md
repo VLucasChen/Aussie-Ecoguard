@@ -58,7 +58,7 @@ without sharing a secret.
 
 ## My role
 
-Aussie EcoGuard began as a four-person university group project (2026).
+Aussie EcoGuard began as a four-person group project (2026).
 
 **During the unit** I built the first version of the backend and the machine-learning pipeline:
 
