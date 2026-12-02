@@ -7,7 +7,7 @@
 </p>
 
 <p align="center">
-  <a href="https://vlucaschen.github.io/Aussie-Ecoguard/demo/"><b>Live demo</b></a> ·
+  <a href="https://vlucaschen.github.io/Aussie-Ecoguard/demo/"><b>Interactive demo</b> (simulated backend)</a> ·
   <a href="https://vlucaschen.github.io/Aussie-Ecoguard/"><b>Project page</b></a> ·
   <a href="docs/video/ecoguard-demo.mp4"><b>Demo video</b></a> ·
   <a href="#run-the-tests"><b>Run it</b></a> ·
