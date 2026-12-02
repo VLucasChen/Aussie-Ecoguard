@@ -84,8 +84,7 @@ cannot be used to reach anything else (SSRF), and it caps each download at 25 MB
 **Keep failed events, and say so.** Thumbnails, video frames, tagging and e-mail alerts run asynchronously, so no caller
 sees their errors. After their retries a failed event goes to an SQS queue (kept 14 days) instead of being dropped, and
 CloudWatch alarms fire on that queue, on any tagger error and on API 5xx responses. The files table has point-in-time
-recovery (35 days) and Lambda logs expire after 30 days by default. These were added after the last deployment, so they
-are checked offline (cfn-lint and a test that runs the SAM translation) but not yet deployed. Cost: a few cents a month.
+recovery (35 days) and Lambda logs expire after 30 days by default.
 
 ## Problems found by running it
 
