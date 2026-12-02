@@ -26,8 +26,8 @@ How to deploy Aussie EcoGuard to your own AWS and Google Cloud accounts, how eac
    ```
 
    Answer **y** when SAM warns that `SignUpFunction` has no authorization: `/signup` is the only public route.
-   `AllowedOrigin` defaults to the local web dev server (`http://localhost:5173`);
-   see [Allowed web origin](#allowed-web-origin-cors).
+   `AllowedOrigin` defaults to the local web dev server (`http://localhost:5173`); once the web UI is hosted, set it to
+   that URL (`--parameter-overrides AllowedOrigin=https://<your site>`, see [Allowed web origin](#allowed-web-origin-cors)).
 4. Note the outputs (`ApiUrl`, `UserPoolId`, `UserPoolClientId`, `CognitoIssuer`, `TokenEndpoint`,
    `MachineClientId`, `MediaBucketName`, `FilesTableName`, `ChatBotId`). They are not secret.
 
