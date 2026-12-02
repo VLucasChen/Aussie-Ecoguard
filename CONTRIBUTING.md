@@ -21,9 +21,9 @@ species.
 3. Run `make test` and `make lint` before you push. CI runs the same checks plus coverage (at least 85%),
    dependency audits, CodeQL and the web unit and browser tests.
 4. Write commit messages as [Conventional Commits](https://www.conventionalcommits.org/): `type(scope): description` in
-   the imperative, lower case, no full stop, at most 72 characters. Types: `feat`, `fix`, `docs`, `refactor`, `test`,
-   `ci`, `build`, `chore`. Scopes: `auth`, `upload`, `thumbnail`, `detector`, `tagger`, `query`, `search`, `chatbot`,
-   `notify`, `tools`, `ui`, `infra`, `eval`.
+   the imperative, lower case, no full stop, at most 72 characters (Dependabot's own titles are exempt). Types: `feat`,
+   `fix`, `docs`, `style`, `refactor`, `test`, `ci`, `build`, `chore`. Scopes: `auth`, `upload`, `thumbnail`, `detector`,
+   `tagger`, `query`, `search`, `chatbot`, `notify`, `tools`, `ui`, `infra`, `eval`, `site` (the GitHub Pages page), `deps`.
 5. Do not commit keys, passwords, tokens, `.env` files or cloud account identifiers.
 
 ## Reporting a security problem
