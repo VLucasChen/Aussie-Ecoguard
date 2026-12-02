@@ -60,7 +60,7 @@ without sharing a secret.
 
 Aussie EcoGuard began as a four-person group project (2026).
 
-**During the unit** I built the first version of the backend and the machine-learning pipeline:
+**During the unit** I built the backend and the machine-learning pipeline:
 
 - **AWS:** the SAM infrastructure, SHA-256 deduplicated uploads, the event-driven thumbnail, video-frame and tagging
   functions (building on a teammate's first versions of the upload, thumbnail and frame modules), the DynamoDB tag index,
@@ -71,12 +71,9 @@ Aussie EcoGuard began as a four-person group project (2026).
   a teammate.
 - **Web front end:** built mainly by teammates; I also fixed its session handling and accessibility.
 
-My teammates also designed the initial architecture, built the first versions of the upload and media modules, and led
-user testing and the report.
-
-**After the unit** I continued the project on my own, and this repository is that version. I measured the detector on 420
-photos, built the browser demo published to GitHub Pages, added the web unit and Playwright tests, the failed-event queue
-with alarms, database backups, coverage and dependency-audit checks in CI, and restructured the documentation.
+**After the unit** I continued the project on my own. I measured the detector on 420 photos, built the browser demo
+published to GitHub Pages, added the web unit and Playwright tests, the failed-event queue with alarms, database
+backups, coverage and dependency-audit checks in CI, and restructured the documentation.
 
 ## How it works
 
