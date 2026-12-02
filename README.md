@@ -35,6 +35,8 @@ week", or "e-mail me when a cane toad appears". The hard part is not one model b
 that must not make anyone wait, uploads that must never be stored twice, and two clouds that must trust each other
 without sharing a secret.
 
+*A four-person university group project (2026), continued by me afterwards. See [My role](#my-role) for who built what.*
+
 <p align="center">
   <a href="docs/video/ecoguard-demo.mp4"><img src="docs/images/tour.gif" width="85%" alt="A tour of the web UI: uploading a photo and seeing the detected species, searching by tag, matching a lost cat by photo, and asking the chatbot about foxes"></a>
   <br><sub>Upload, search, lost-pet matching and the chatbot in the web UI (backend mocked, see <a href="#screens">Screens</a>).</sub>
@@ -43,6 +45,38 @@ without sharing a secret.
 <p align="center">
   <img src="docs/architecture.png" width="100%" alt="Architecture: the browser talks to API Gateway and S3 on AWS; EventBridge fans each upload out to thumbnail, video-frame and tagging functions; the tagger calls a detector on Google Cloud Run with a Cognito machine token; results go to DynamoDB, and DynamoDB Streams drive e-mail alerts through SNS. A search service on Cloud Run handles search by uploaded file and lost-pet search by photo.">
 </p>
+
+## Highlights
+
+- **Two clouds, no shared secret.** AWS handles uploads, data and alerts; Google Cloud Run runs the models and verifies
+  Cognito tokens with their public keys.
+- **Cold start cut from about 7 minutes to about 1** by copying the 1.1 GB of models to in-memory disk behind a startup
+  probe.
+- **Cane toad recall from 0% to 74%** by adding a constrained CLIP second opinion, measured on 420 photos, with 95% to 100%
+  precision across the six target species.
+- **About 340 tests at 90% line coverage**, with AWS mocked by moto, plus Playwright tests for the web UI.
+
+## My role
+
+Aussie EcoGuard began as a four-person university group project (2026).
+
+**During the unit** I built the first version of the backend and the machine-learning pipeline:
+
+- **AWS:** the SAM infrastructure, SHA-256 deduplicated uploads, the event-driven thumbnail, video-frame and tagging
+  functions (building on a teammate's first versions of the upload, thumbnail and frame modules), the DynamoDB tag index,
+  SNS species alerts and the Lex chatbot.
+- **Google Cloud:** the Cloud Run detector (MegaDetector, SpeciesNet, CLIP), the search service and the lost-pet search.
+- **Deployment and testing:** deployment on both clouds, and automated tests written with teammates.
+- **Authentication, API authorisation and IAM controls**, including the checks between the two clouds: built together with
+  a teammate.
+- **Web front end:** built mainly by teammates; I also fixed its session handling and accessibility.
+
+My teammates also designed the initial architecture, built the first versions of the upload and media modules, and led
+user testing and the report.
+
+**After the unit** I continued the project on my own, and this repository is that version. I measured the detector on 420
+photos, built the browser demo published to GitHub Pages, added the web unit and Playwright tests, the failed-event queue
+with alarms, database backups, coverage and dependency-audit checks in CI, and restructured the documentation.
 
 ## How it works
 
