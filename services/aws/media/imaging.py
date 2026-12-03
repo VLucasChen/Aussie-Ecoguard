@@ -1,6 +1,6 @@
 """Helpers shared by the thumbnail and video-frame functions.
 
-Adapted from the team's original thumbnail module (modules/file-processing/thumbnail):
+Builds on a teammate's first version of the thumbnail module:
 aspect-preserving resize with INTER_AREA and JPEG compression.
 """
 import os

@@ -2,7 +2,7 @@
 
 Frames are written to frames/<sha256>/<n>.jpg (frame n is at n * 10 s) and listed on the
 file item, so the tagger can run the image model on them. The first frame also becomes
-the video's thumbnail. Adapted from the team's original thumbnail module.
+the video's thumbnail. Builds on a teammate's first version of the thumbnail module.
 """
 import json
 import logging
