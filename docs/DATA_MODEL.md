@@ -22,7 +22,8 @@ The SHA-256 of the content is the file ID, so a duplicate upload maps to the sam
 | `contentType`, `fileName`, `size` | `image/jpeg`, `fox.jpg`, `1234` | |
 | `s3Key` | `images/<sha256>.jpg` | Final location, chosen at upload time (never moved) |
 | `fileUrl` | `https://<bucket>.s3.ap-southeast-2.amazonaws.com/images/<sha256>.jpg` | Canonical, unsigned |
-| `thumbnailUrl` | `.../thumbnails/<sha256>.jpg` | Images only; the path is derived from the SHA-256 |
+| `thumbnailUrl` | `.../thumbnails/<sha256>.jpg` | Images and videos (for a video, the first extracted frame); the path is derived from the SHA-256 |
+| `frameKeys`, `frameCount`, `frameIntervalSeconds` | `["frames/<sha256>/0000.jpg", ...]`, `6`, `10` | Videos only: one frame every 10 s, written by the video-frames function |
 | `tags` | `{"fox": 2, "rabbit": 1}` | Species → count, mirrored by the tag index items |
 | `tagVersion` | `3` | Incremented by every tag change; a stale write fails (optimistic locking) |
 | `ownerSub`, `visibility` | Cognito `sub`, `public` / `private` | Chosen at upload (default `public`). Private files are visible to their owner only (tag queries, chatbot), are not searched by lost-pet search and are never e-mailed; a record without a visibility counts as private |
