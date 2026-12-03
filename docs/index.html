@@ -106,7 +106,7 @@
     <section>
       <h2>Architecture</h2>
       <p class="sub">A browser uploads straight to S3; EventBridge fans each file out to thumbnail, video-frame and tagging functions; the tagger calls the detector on Cloud Run; DynamoDB Streams drive e-mail alerts.</p>
-      <div class="diagram"><img src="architecture.png" alt="Architecture diagram: browser, API Gateway, Lambda functions, S3, EventBridge, DynamoDB, SNS and Lex on AWS; detector and search services on Google Cloud Run"></div>
+      <div class="diagram"><img src="architecture.png" alt="Architecture diagram: browser, API Gateway, Lambda functions, S3, EventBridge, DynamoDB, SNS, Lex, an SQS dead-letter queue and CloudWatch alarms on AWS; detector and search services on Google Cloud Run"></div>
     </section>
 
     <section>

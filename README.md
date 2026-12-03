@@ -43,7 +43,7 @@ without sharing a secret.
 </p>
 
 <p align="center">
-  <img src="docs/architecture.png" width="100%" alt="Architecture: the browser talks to API Gateway and S3 on AWS; EventBridge fans each upload out to thumbnail, video-frame and tagging functions; the tagger calls a detector on Google Cloud Run with a Cognito machine token; results go to DynamoDB, and DynamoDB Streams drive e-mail alerts through SNS. A search service on Cloud Run handles search by uploaded file and lost-pet search by photo.">
+  <img src="docs/architecture.png" width="100%" alt="Architecture: the browser talks to API Gateway and S3 on AWS; EventBridge fans each upload out to thumbnail, video-frame and tagging functions; the tagger calls a detector on Google Cloud Run with a Cognito machine token; results go to DynamoDB, and DynamoDB Streams drive e-mail alerts through SNS. Failed asynchronous events go to an SQS dead-letter queue watched by CloudWatch alarms. A search service on Cloud Run handles search by uploaded file and lost-pet search by photo.">
 </p>
 
 ## Highlights
