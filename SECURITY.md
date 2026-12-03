@@ -16,7 +16,7 @@ Any deployment of it is run by whoever deployed it, so reports about a particula
 
 The design choices are written up in [docs/DECISIONS.md](docs/DECISIONS.md#security) and
 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): default-deny routes, one least-privilege role per function, a private
-bucket with short-lived signed links minted after an access check, no shared secret between clouds, and a detector that
+bucket with short-lived signed links minted after an access check, no long-lived shared secret between clouds, and a detector that
 fetches only from the project's own bucket. Known gaps, such as signed links that work for anyone who holds them until
 they expire, and no CAPTCHA or WAF on sign-up, are listed under "Status and limitations" in the [README](README.md).
 

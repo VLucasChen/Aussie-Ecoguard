@@ -48,8 +48,8 @@ without sharing a secret.
 
 ## Highlights
 
-- **Two clouds, no shared secret.** AWS handles uploads, data and alerts; Google Cloud Run runs the models and verifies
-  Cognito tokens with their public keys.
+- **Two clouds, no long-lived shared secret.** AWS handles uploads, data and alerts; Google Cloud Run runs the models and
+  verifies Cognito tokens with their public keys.
 - **Cold start cut from about 7 minutes to about 1** by copying the 1.1 GB of models to in-memory disk behind a startup
   probe.
 - **Cane toad recall from 0% to 74%** by adding a constrained CLIP second opinion, measured on 420 photos, with 95% to 100%
@@ -135,8 +135,9 @@ Each value below came from running the deployed services; [DECISIONS.md](docs/DE
   a client cannot claim one hash and upload other bytes.
 - **Tags stored twice, changed in one transaction.** A map answers "what is in this file", an index answers "which files
   have at least two foxes", and an optimistic version check keeps them in step under concurrent edits.
-- **No shared secret between clouds.** Google Cloud verifies Cognito's JWTs with its public keys; service calls use an
-  OAuth client-credentials token whose secret is read at run time and never stored.
+- **No long-lived shared secret between clouds.** Google Cloud verifies Cognito's JWTs with its public keys. For service
+  calls the Lambda reads its OAuth client secret from Cognito at run time and exchanges it for a short-lived token;
+  nothing is hard-coded or sent to Google Cloud.
 - **Short-lived media links, minted after the access check.** Gallery links last ten minutes; "open original" asks for a
   fresh 60-second link at click time.
 
@@ -158,7 +159,8 @@ animals that must not get a target tag. [Method, limits and how to reproduce](do
 | dog | 60% | 60% | 100% |
 
 - **The second opinion earns its place.** SpeciesNet never named a cane toad (0 of 50); with CLIP the pipeline finds 37 of
-  50. The cost is small: across all 420 photos CLIP added 3 wrong tags (two dogs named fox, one cat named cane toad).
+  50. The cost is small: across the 300 target-animal photos CLIP added 3 wrong tags (two dogs named fox, one cat named cane
+  toad), and across the 120 native-animal photos it added none.
 - **It rarely names the wrong animal; it misses some.** Precision is 95% to 100%, and most misses are photos where the
   detector found no animal at all. None of the 120 native-animal photos got a target tag.
 - Only 50 photos per species, and they are ordinary photos rather than camera-trap frames, so the intervals are wide

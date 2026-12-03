@@ -12,7 +12,7 @@ Questions people usually ask about the design, with honest answers. The reasonin
    - Google Cloud: the machine learning on Cloud Run. It needs more memory and disk than a Lambda
      comfortably gives (PyTorch and about 1.1 GB of models; Lambda zips are limited to 250 MB), and it can
      scale to zero.
-3. **How the clouds trust each other, with no shared secret.** Cognito signs its tokens; Google Cloud
+3. **How the clouds trust each other, with no long-lived shared secret.** Cognito signs its tokens; Google Cloud
    checks them with Cognito's public keys (JWKS). Users send their own token. The tagger Lambda
    uses a machine-to-machine token (client credentials, its own scope) whose secret it reads at runtime.
 4. **One upload, end to end.** Browser hashes the file (SHA-256) → presigned URL, S3 checks the hash →

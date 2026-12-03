@@ -49,8 +49,9 @@ corruption is permanent.
 
 ## How the clouds trust each other
 
-There is no shared secret. Cognito signs its tokens with a private key and publishes the public keys (JWKS), and Google
-Cloud verifies them itself.
+There is no long-lived shared secret between the clouds. Cognito signs its tokens with a private key and publishes the
+public keys (JWKS), and Google Cloud verifies them itself. The tagger Lambda reads its own OAuth client secret from
+Cognito at run time and exchanges it for a short-lived machine token.
 
 | | User token | Machine token |
 |---|---|---|

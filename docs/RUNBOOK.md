@@ -20,7 +20,7 @@ How to deploy Aussie EcoGuard to your own AWS and Google Cloud accounts, how eac
    (if CloudShell has no SAM CLI: `pip install aws-sam-cli`):
 
    ```bash
-   cd aussie-ecoguard/infra/aws
+   cd Aussie-Ecoguard/infra/aws
    bash build_layers.sh  # once, and again only if opencv-layer-requirements.txt changes
    sam deploy --guided   # stack name: ecoguard-dev, region: ap-southeast-2
    ```
@@ -36,8 +36,10 @@ How to deploy Aussie EcoGuard to your own AWS and Google Cloud accounts, how eac
 1. `POST /uploads` with `{sha256, contentType, size, fileName}` (the browser hashes the file;
    optional `"visibility": "private"` makes the file visible to its uploader only, see
    [Who can see what](#who-can-see-what)).
-   A duplicate returns **409** with the existing URLs; otherwise the response holds a presigned
-   `PUT` URL and the exact headers to send. S3 checks the content against the SHA-256 in the URL.
+   A duplicate returns **409**. Its response carries the existing URLs only when that file is public or belongs to the
+   caller; for another user's private file it holds just a generic "already uploaded" message. Files are de-duplicated by
+   SHA-256 across all users, so a private file someone else has uploaded makes the same content return 409 without a link.
+   Otherwise the response holds a presigned `PUT` URL and the exact headers to send. S3 checks the content against the SHA-256 in the URL.
    A record whose upload never arrives expires after an hour (DynamoDB TTL); once the object is in
    S3 the media function removes that expiry, so a slow detector cannot lose a real upload.
    A file that is still untagged after 10 minutes (say the detector was down or not configured) is
