@@ -11,6 +11,7 @@ import boto3
 from botocore.exceptions import ClientError
 from imaging import (
     decode_image,
+    delete_media,
     encode_jpeg,
     make_thumbnail,
     object_url,
@@ -31,19 +32,31 @@ JPEG_QUALITY = int(os.environ.get("THUMBNAIL_JPEG_QUALITY", "75"))
 
 
 def save_thumbnail(sha256, bucket, key, width, height):
-    """Record the thumbnail on the file item; skip quietly if the item no longer exists."""
+    """Record the thumbnail on the file item; True if recorded.
+
+    Skips quietly if the item no longer exists, and never touches a record already marked INVALID
+    (clearing its expiry would keep a rejected file's record forever).
+    """
     try:
         table.update_item(
             Key={"PK": f"FILE#{sha256}", "SK": "META"},
             UpdateExpression=("SET thumbnailKey = :k, thumbnailUrl = :u, thumbnailWidth = :w, thumbnailHeight = :h "
                               "REMOVE expiresAt"),
-            ConditionExpression="attribute_exists(PK)",
-            ExpressionAttributeValues={":k": key, ":u": object_url(bucket, key), ":w": width, ":h": height},
+            ConditionExpression="attribute_exists(PK) AND #status <> :invalid",
+            ExpressionAttributeNames={"#status": "status"},
+            ExpressionAttributeValues={":k": key, ":u": object_url(bucket, key), ":w": width, ":h": height,
+                                       ":invalid": "INVALID"},
         )
     except ClientError as err:
         if err.response["Error"]["Code"] != "ConditionalCheckFailedException":
             raise
-        logger.warning("No file record for %s; thumbnail kept but not linked", sha256)
+        return False
+    return True
+
+
+def is_invalid(sha256):
+    item = table.get_item(Key={"PK": f"FILE#{sha256}", "SK": "META"}, ConsistentRead=True).get("Item") or {}
+    return item.get("status") == "INVALID"
 
 
 def handler(event, context):
@@ -66,6 +79,12 @@ def handler(event, context):
     s3.put_object(Bucket=bucket, Key=out_key, Body=encode_jpeg(thumbnail, JPEG_QUALITY), ContentType="image/jpeg")
 
     height, width = thumbnail.shape[:2]
-    save_thumbnail(sha256, bucket, out_key, width, height)
+    if not save_thumbnail(sha256, bucket, out_key, width, height):
+        if is_invalid(sha256):
+            # The tagger rejected the file while this thumbnail was being made: remove what is left.
+            delete_media(s3, bucket, key, sha256)
+            logger.warning("%s was rejected meanwhile; thumbnail removed", key)
+            return {"invalid": key}
+        logger.warning("No file record for %s; thumbnail kept but not linked", sha256)
     logger.info("Thumbnail %s (%dx%d) for %s", out_key, width, height, key)
     return {"thumbnailKey": out_key, "width": width, "height": height}

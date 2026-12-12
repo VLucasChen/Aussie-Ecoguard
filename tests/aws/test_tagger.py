@@ -168,6 +168,39 @@ def test_an_image_the_detector_cannot_read_is_rejected_as_corrupted(tagger, monk
     assert "GSI1PK" not in record
 
 
+def test_a_rejected_image_and_its_thumbnail_are_deleted(tagger, monkeypatch):
+    # OpenCV could read it (so a thumbnail exists) but the detector cannot: only the tagger rejects it.
+    module, table = tagger
+    key, thumb = f"images/{SHA}.jpg", f"thumbnails/{SHA}.jpg"
+    s3 = boto3.client("s3")
+    for k in (key, thumb):
+        s3.put_object(Bucket=BUCKET, Key=k, Body=b"x")
+    table.update_item(Key={"PK": f"FILE#{SHA}", "SK": "META"}, UpdateExpression="SET thumbnailUrl = :u",
+                      ExpressionAttributeValues={":u": f"https://{BUCKET}/{thumb}"})
+    detector = FakeDetector({key: {"tags": {}, "animals": [], "error": "The image could not be processed."}})
+    monkeypatch.setattr(module.urllib.request, "urlopen", detector)
+
+    module.handler(image_event(key), None)
+
+    assert "Contents" not in s3.list_objects_v2(Bucket=BUCKET)
+    assert item(table)["status"] == "INVALID" and "thumbnailUrl" not in item(table)
+
+
+def test_the_image_is_deleted_even_if_the_thumbnail_function_rejected_it_first(tagger, monkeypatch):
+    module, table = tagger
+    key = f"images/{SHA}.jpg"
+    s3 = boto3.client("s3")
+    s3.put_object(Bucket=BUCKET, Key=key, Body=b"x")
+    table.update_item(Key={"PK": f"FILE#{SHA}", "SK": "META"}, UpdateExpression="SET #s = :i",
+                      ExpressionAttributeNames={"#s": "status"}, ExpressionAttributeValues={":i": "INVALID"})
+    detector = FakeDetector({key: {"tags": {}, "animals": [], "error": "The image could not be processed."}})
+    monkeypatch.setattr(module.urllib.request, "urlopen", detector)
+
+    assert module.handler(image_event(key), None) == {"sha256": SHA, "invalid": True}
+
+    assert "Contents" not in s3.list_objects_v2(Bucket=BUCKET)
+
+
 def test_a_download_failure_is_not_treated_as_corruption(tagger, monkeypatch):
     module, table = tagger
     key = f"images/{SHA}.jpg"

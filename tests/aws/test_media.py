@@ -159,6 +159,40 @@ def test_an_image_that_was_already_tagged_is_not_rejected(media):
     assert record(table, sha)["status"] == "PENDING" and object_exists(s3, key)
 
 
+def test_a_corrupted_image_is_deleted_even_if_the_tagger_rejected_it_first(media):
+    s3, table, thumbnail, _ = media
+    sha, key = put_upload(s3, table, "images", "jpg", b"garbage", status="INVALID")
+
+    assert thumbnail.handler(s3_event(key), None) == {"invalid": key}
+
+    assert not object_exists(s3, key)
+    assert record(table, sha)["expiresAt"] == 123                       # the tagger's expiry is left alone
+
+
+def test_a_thumbnail_made_after_the_tagger_rejected_the_image_is_removed(media):
+    # OpenCV can read the file but the detector could not, and the tagger finished first.
+    s3, table, thumbnail, _ = media
+    ok, jpg = cv2.imencode(".jpg", sample_image(400, 300))
+    sha, key = put_upload(s3, table, "images", "jpg", jpg.tobytes(), status="INVALID")
+
+    assert thumbnail.handler(s3_event(key), None) == {"invalid": key}
+
+    assert not object_exists(s3, key) and not object_exists(s3, f"thumbnails/{sha}.jpg")
+    item = record(table, sha)
+    assert item["expiresAt"] == 123 and "thumbnailUrl" not in item     # the rejected record still expires
+
+
+def test_a_thumbnail_without_a_record_is_kept(media):
+    s3, table, thumbnail, _ = media
+    ok, jpg = cv2.imencode(".jpg", sample_image(400, 300))
+    sha, key = put_upload(s3, table, "images", "jpg", jpg.tobytes())
+    table.delete_item(Key={"PK": f"FILE#{sha}", "SK": "META"})
+
+    assert thumbnail.handler(s3_event(key), None)["thumbnailKey"] == f"thumbnails/{sha}.jpg"
+
+    assert object_exists(s3, key) and object_exists(s3, f"thumbnails/{sha}.jpg")
+
+
 def test_bmp_images_get_thumbnails(media):
     s3, table, thumbnail, _ = media
     ok, bmp = cv2.imencode(".bmp", sample_image(1200, 600))

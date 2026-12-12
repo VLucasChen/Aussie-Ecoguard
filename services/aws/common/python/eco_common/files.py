@@ -224,7 +224,7 @@ def mark_invalid(sha256, reason, now=None):
         table().update_item(
             Key=file_key(sha256),
             UpdateExpression=("SET #status = :invalid, invalidReason = :reason, expiresAt = :ttl "
-                              "REMOVE GSI1PK, GSI1SK, animals"),
+                              "REMOVE GSI1PK, GSI1SK, animals, thumbnailKey, thumbnailUrl"),
             ConditionExpression=("attribute_exists(PK) AND #status <> :invalid "
                                  "AND (attribute_not_exists(tags) OR size(tags) = :zero)"),
             ExpressionAttributeNames={"#status": "status"},
@@ -236,6 +236,19 @@ def mark_invalid(sha256, reason, now=None):
             raise
         return False
     return True
+
+
+def reject_media(sha256, reason):
+    """Mark an unusable upload INVALID; True when the record is INVALID afterwards.
+
+    Two functions can find the same bad file at once (the thumbnail and the tagger both read every
+    image), and only one of them wins mark_invalid. Each caller deletes the stored objects whenever
+    this returns True, so the objects go whichever function got there first.
+    """
+    if mark_invalid(sha256, reason):
+        return True
+    item = table().get_item(Key=file_key(sha256), ConsistentRead=True).get("Item") or {}
+    return item.get("status") == "INVALID"
 
 
 def describe_file(s3, item):

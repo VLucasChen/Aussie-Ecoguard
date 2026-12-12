@@ -19,7 +19,7 @@ from decimal import Decimal
 import boto3
 from botocore.config import Config
 from eco_common import m2m
-from eco_common.files import MEDIA_PATH_RE, ConcurrentUpdate, file_key, mark_invalid, table, write_tags
+from eco_common.files import MEDIA_PATH_RE, ConcurrentUpdate, file_key, reject_media, table, write_tags
 
 logger = logging.getLogger()
 logger.setLevel(logging.INFO)
@@ -40,6 +40,12 @@ MAX_ATTEMPTS = 3
 def presigned(key):
     return s3.generate_presigned_url("get_object", Params={"Bucket": os.environ["MEDIA_BUCKET"], "Key": key},
                                      ExpiresIn=URL_SECONDS)
+
+
+def delete_rejected(key, sha256):
+    """Delete a rejected image and any thumbnail already made for it."""
+    s3.delete_objects(Bucket=os.environ["MEDIA_BUCKET"],
+                      Delete={"Objects": [{"Key": key}, {"Key": f"thumbnails/{sha256}.jpg"}], "Quiet": True})
 
 
 def call_detector(keys):
@@ -137,7 +143,8 @@ def handler(event, context):
     results = call_detector(keys)
     if "frameKeys" not in event and len(results) == 1 and results[0].get("error") == UNREADABLE:
         # A single image the detector cannot read is a corrupted upload, not a species-free photo.
-        mark_invalid(sha256, "it is not a readable image")
+        if reject_media(sha256, "it is not a readable image"):
+            delete_rejected(keys[0], sha256)
         return {"sha256": sha256, "invalid": True}
     tags = save(sha256, results)
     logger.info("Tagged %s from %d image(s): %s", sha256, len(keys), tags)

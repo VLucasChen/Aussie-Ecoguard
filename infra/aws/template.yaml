@@ -336,12 +336,15 @@ Resources:
             - Effect: Allow
               Action: s3:PutObject
               Resource: !Sub "${MediaBucket.Arn}/thumbnails/*"
-            # Only to remove an upload that turns out not to be a readable image.
+            # Only to remove an upload that turns out not to be a readable image, and its thumbnail.
             - Effect: Allow
               Action: s3:DeleteObject
-              Resource: !Sub "${MediaBucket.Arn}/images/*"
+              Resource:
+                - !Sub "${MediaBucket.Arn}/images/*"
+                - !Sub "${MediaBucket.Arn}/thumbnails/*"
+            # GetItem: to see whether another function already rejected the file.
             - Effect: Allow
-              Action: dynamodb:UpdateItem
+              Action: [dynamodb:GetItem, dynamodb:UpdateItem]
               Resource: !GetAtt FilesTable.Arn
       EventInvokeConfig:
         MaximumRetryAttempts: 2
@@ -393,8 +396,9 @@ Resources:
               Resource:
                 - !Sub "${MediaBucket.Arn}/frames/*"
                 - !Sub "${MediaBucket.Arn}/thumbnails/*"
+            # GetItem: to see whether the file was already rejected.
             - Effect: Allow
-              Action: dynamodb:UpdateItem
+              Action: [dynamodb:GetItem, dynamodb:UpdateItem]
               Resource: !GetAtt FilesTable.Arn
       EventInvokeConfig:
         MaximumRetryAttempts: 2
@@ -610,6 +614,12 @@ Resources:
               Resource:
                 - !Sub "${MediaBucket.Arn}/images/*"
                 - !Sub "${MediaBucket.Arn}/frames/*"
+            # Only to remove an image the detector cannot read, and any thumbnail made for it.
+            - Effect: Allow
+              Action: s3:DeleteObject
+              Resource:
+                - !Sub "${MediaBucket.Arn}/images/*"
+                - !Sub "${MediaBucket.Arn}/thumbnails/*"
             # Tags map + tag index + status change together in TransactWriteItems.
             - Effect: Allow
               Action: [dynamodb:GetItem, dynamodb:UpdateItem, dynamodb:PutItem, dynamodb:DeleteItem]

@@ -62,12 +62,22 @@ def encode_jpeg(image, quality):
 
 
 def reject_upload(s3, bucket, key, sha256, reason):
-    """The upload is not usable media: mark its record INVALID and delete the stored object.
+    """The upload is not usable media: mark its record INVALID and delete the stored objects.
 
-    Corruption is permanent, so this returns normally (an error would only make Lambda retry).
+    The objects are deleted even when another function marked the record first. Corruption is
+    permanent, so this returns normally (an error would only make Lambda retry).
     """
-    from eco_common.files import mark_invalid
-    if mark_invalid(sha256, reason):
-        s3.delete_object(Bucket=bucket, Key=key)
+    from eco_common.files import reject_media
+    if reject_media(sha256, reason):
+        delete_media(s3, bucket, key, sha256)
         return True
     return False
+
+
+def delete_media(s3, bucket, key, sha256):
+    """Delete a rejected upload and, for an image, its thumbnail (a missing key is not an error).
+
+    A video is rejected before any frame or thumbnail is written, so only the video goes.
+    """
+    keys = [key, thumbnail_key(sha256)] if key.startswith("images/") else [key]
+    s3.delete_objects(Bucket=bucket, Delete={"Objects": [{"Key": k} for k in keys], "Quiet": True})
